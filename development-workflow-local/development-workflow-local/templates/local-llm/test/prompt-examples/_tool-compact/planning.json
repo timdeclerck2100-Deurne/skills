@@ -1,0 +1,198 @@
+{
+ "summary": null,
+ "older": [
+  {
+   "role": "user",
+   "text": "We're planning the launch of our bakery's online shop. Budget is 4,000 euro and the launch date is 1 March."
+  },
+  {
+   "role": "assistant",
+   "text": "Good. With 4,000 euro and a 1 March launch, I'd split the budget into the shop platform, photography and a launch campaign. Shall we start with the platform?"
+  },
+  {
+   "role": "user",
+   "text": "Use Shopify, we already have an account. Monthly plan is 39 euro."
+  },
+  {
+   "role": "assistant",
+   "text": "Shopify Basic at 39 euro a month fits. That leaves about 3,960 euro for the first months. Next: product photos."
+  },
+  {
+   "role": "user",
+   "text": "My cousin Lotte can do photos for 600 euro, 40 products."
+  },
+  {
+   "role": "assistant",
+   "text": "600 euro for 40 products is 15 euro a photo, a fair price. I'll pencil Lotte in for the week of 10 February so photos are ready two weeks before launch."
+  },
+  {
+   "role": "user",
+   "text": "We decided no delivery, only pick-up in the shop in Mechelen."
+  },
+  {
+   "role": "assistant",
+   "text": "Pick-up only in Mechelen keeps it simple: no shipping rates or couriers. Shopify's local pickup option handles this."
+  },
+  {
+   "role": "user",
+   "text": "What about the launch campaign? I don't like Facebook ads."
+  },
+  {
+   "role": "assistant",
+   "text": "Then let's skip paid social. Options: a flyer in every pick-up bag, an Instagram countdown, and a local newspaper notice in Gazet van Antwerpen."
+  },
+  {
+   "role": "user",
+   "text": "The newspaper notice costs 450 euro. OK. Flyers 120 euro for 2000."
+  },
+  {
+   "role": "assistant",
+   "text": "Noted: newspaper 450 euro, flyers 120 euro. Running total spent: 39 + 600 + 450 + 120 = 1,209 euro of 4,000."
+  },
+  {
+   "role": "user",
+   "text": "Open question: do we offer gift cards from day one?"
+  },
+  {
+   "role": "assistant",
+   "text": "Shopify supports gift cards on Basic. I'd say yes, since Mother's Day falls in May, but it's your call; I've marked it open."
+  },
+  {
+   "role": "user",
+   "text": "My partner Jens will handle orders on weekdays, I do weekends."
+  },
+  {
+   "role": "assistant",
+   "text": "Jens on weekdays, you on weekends. I'll add order notifications for both of you."
+  },
+  {
+   "role": "user",
+   "text": "We're planning the launch of our bakery's online shop. Budget is 4,000 euro and the launch date is 1 March."
+  },
+  {
+   "role": "assistant",
+   "text": "Good. With 4,000 euro and a 1 March launch, I'd split the budget into the shop platform, photography and a launch campaign. Shall we start with the platform?"
+  },
+  {
+   "role": "user",
+   "text": "Use Shopify, we already have an account. Monthly plan is 39 euro."
+  },
+  {
+   "role": "assistant",
+   "text": "Shopify Basic at 39 euro a month fits. That leaves about 3,960 euro for the first months. Next: product photos."
+  },
+  {
+   "role": "user",
+   "text": "My cousin Lotte can do photos for 600 euro, 40 products."
+  },
+  {
+   "role": "assistant",
+   "text": "600 euro for 40 products is 15 euro a photo, a fair price. I'll pencil Lotte in for the week of 10 February so photos are ready two weeks before launch."
+  },
+  {
+   "role": "user",
+   "text": "We decided no delivery, only pick-up in the shop in Mechelen."
+  },
+  {
+   "role": "assistant",
+   "text": "Pick-up only in Mechelen keeps it simple: no shipping rates or couriers. Shopify's local pickup option handles this."
+  },
+  {
+   "role": "user",
+   "text": "What about the launch campaign? I don't like Facebook ads."
+  },
+  {
+   "role": "assistant",
+   "text": "Then let's skip paid social. Options: a flyer in every pick-up bag, an Instagram countdown, and a local newspaper notice in Gazet van Antwerpen."
+  },
+  {
+   "role": "user",
+   "text": "The newspaper notice costs 450 euro. OK. Flyers 120 euro for 2000."
+  },
+  {
+   "role": "assistant",
+   "text": "Noted: newspaper 450 euro, flyers 120 euro. Running total spent: 39 + 600 + 450 + 120 = 1,209 euro of 4,000."
+  },
+  {
+   "role": "user",
+   "text": "Open question: do we offer gift cards from day one?"
+  },
+  {
+   "role": "assistant",
+   "text": "Shopify supports gift cards on Basic. I'd say yes, since Mother's Day falls in May, but it's your call; I've marked it open."
+  },
+  {
+   "role": "user",
+   "text": "My partner Jens will handle orders on weekdays, I do weekends."
+  },
+  {
+   "role": "assistant",
+   "text": "Jens on weekdays, you on weekends. I'll add order notifications for both of you."
+  },
+  {
+   "role": "user",
+   "text": "We're planning the launch of our bakery's online shop. Budget is 4,000 euro and the launch date is 1 March."
+  },
+  {
+   "role": "assistant",
+   "text": "Good. With 4,000 euro and a 1 March launch, I'd split the budget into the shop platform, photography and a launch campaign. Shall we start with the platform?"
+  },
+  {
+   "role": "user",
+   "text": "Use Shopify, we already have an account. Monthly plan is 39 euro."
+  },
+  {
+   "role": "assistant",
+   "text": "Shopify Basic at 39 euro a month fits. That leaves about 3,960 euro for the first months. Next: product photos."
+  },
+  {
+   "role": "user",
+   "text": "My cousin Lotte can do photos for 600 euro, 40 products."
+  },
+  {
+   "role": "assistant",
+   "text": "600 euro for 40 products is 15 euro a photo, a fair price. I'll pencil Lotte in for the week of 10 February so photos are ready two weeks before launch."
+  },
+  {
+   "role": "user",
+   "text": "We decided no delivery, only pick-up in the shop in Mechelen."
+  },
+  {
+   "role": "assistant",
+   "text": "Pick-up only in Mechelen keeps it simple: no shipping rates or couriers. Shopify's local pickup option handles this."
+  },
+  {
+   "role": "user",
+   "text": "What about the launch campaign? I don't like Facebook ads."
+  },
+  {
+   "role": "assistant",
+   "text": "Then let's skip paid social. Options: a flyer in every pick-up bag, an Instagram countdown, and a local newspaper notice in Gazet van Antwerpen."
+  },
+  {
+   "role": "user",
+   "text": "The newspaper notice costs 450 euro. OK. Flyers 120 euro for 2000."
+  },
+  {
+   "role": "assistant",
+   "text": "Noted: newspaper 450 euro, flyers 120 euro. Running total spent: 39 + 600 + 450 + 120 = 1,209 euro of 4,000."
+  },
+  {
+   "role": "user",
+   "text": "Open question: do we offer gift cards from day one?"
+  },
+  {
+   "role": "assistant",
+   "text": "Shopify supports gift cards on Basic. I'd say yes, since Mother's Day falls in May, but it's your call; I've marked it open."
+  },
+  {
+   "role": "user",
+   "text": "My partner Jens will handle orders on weekdays, I do weekends."
+  },
+  {
+   "role": "assistant",
+   "text": "Jens on weekdays, you on weekends. I'll add order notifications for both of you."
+  }
+ ],
+ "appRole": "a small-business planning assistant"
+}

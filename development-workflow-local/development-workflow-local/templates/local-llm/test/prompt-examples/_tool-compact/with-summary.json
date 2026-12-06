@@ -1,0 +1,85 @@
+{
+ "summary": "The user is renovating a 1930s terraced house in Ghent with a budget of 85,000 euro. They chose a heat pump over a gas boiler, decided to keep the original oak floors, and hired contractor Van Damme for the roof (12,400 euro, start 3 June). Open question: whether to insulate the facade from inside or outside.",
+ "older": [
+  {
+   "role": "user",
+   "text": "Van Damme moved the roof start to 17 June."
+  },
+  {
+   "role": "assistant",
+   "text": "Updated: roof start is now 17 June. That pushes the facade work to July."
+  },
+  {
+   "role": "user",
+   "text": "We'll insulate from the inside, the city won't allow outside insulation on our street."
+  },
+  {
+   "role": "assistant",
+   "text": "Inside insulation it is, since outside isn't allowed on your street. Expect to lose about 8 cm per outer wall."
+  },
+  {
+   "role": "user",
+   "text": "Kitchen quote came in: 18,900 euro from Keukens Maes."
+  },
+  {
+   "role": "assistant",
+   "text": "Kitchen 18,900 euro from Keukens Maes. Committed so far: roof 12,400 + kitchen 18,900 = 31,300 of 85,000."
+  },
+  {
+   "role": "user",
+   "text": "Remind me what we said about the floors?"
+  },
+  {
+   "role": "assistant",
+   "text": "You decided to keep and restore the original oak floors."
+  },
+  {
+   "role": "user",
+   "text": "Electrician starts after the roof, early July. 6,200 euro."
+  },
+  {
+   "role": "assistant",
+   "text": "Electrician early July, 6,200 euro. Committed now 37,500 euro."
+  },
+  {
+   "role": "user",
+   "text": "Van Damme moved the roof start to 17 June."
+  },
+  {
+   "role": "assistant",
+   "text": "Updated: roof start is now 17 June. That pushes the facade work to July."
+  },
+  {
+   "role": "user",
+   "text": "We'll insulate from the inside, the city won't allow outside insulation on our street."
+  },
+  {
+   "role": "assistant",
+   "text": "Inside insulation it is, since outside isn't allowed on your street. Expect to lose about 8 cm per outer wall."
+  },
+  {
+   "role": "user",
+   "text": "Kitchen quote came in: 18,900 euro from Keukens Maes."
+  },
+  {
+   "role": "assistant",
+   "text": "Kitchen 18,900 euro from Keukens Maes. Committed so far: roof 12,400 + kitchen 18,900 = 31,300 of 85,000."
+  },
+  {
+   "role": "user",
+   "text": "Remind me what we said about the floors?"
+  },
+  {
+   "role": "assistant",
+   "text": "You decided to keep and restore the original oak floors."
+  },
+  {
+   "role": "user",
+   "text": "Electrician starts after the roof, early July. 6,200 euro."
+  },
+  {
+   "role": "assistant",
+   "text": "Electrician early July, 6,200 euro. Committed now 37,500 euro."
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+  "TEXT_TO_IMAGE": {
+    "script": "generate_images.example.py",
+    "workflows": [
+      "flux.json",
+      "krea2.json"
+    ],
+    "input_images": 0,
+    "required_job_fields": [
+      "task_type",
+      "name",
+      "prompt",
+      "aspect_ratio"
+    ],
+    "optional_job_fields": [
+      "model",
+      "use_lora",
+      "remove_background"
+    ]
+  },
+  "EDIT_ONE_IMAGE": {
+    "script": "edit_flux_1_image.example.py",
+    "workflows": [
+      "flux-image-edit.json"
+    ],
+    "input_images": 1,
+    "required_job_fields": [
+      "task_type",
+      "name",
+      "prompt",
+      "aspect_ratio",
+      "input_images"
+    ],
+    "optional_job_fields": [
+      "use_lora",
+      "remove_background"
+    ]
+  },
+  "COMBINE_TWO_IMAGES": {
+    "script": "edit_flux_2_images.example.py",
+    "workflows": [
+      "flux-2-image-edit.json"
+    ],
+    "input_images": 2,
+    "required_job_fields": [
+      "task_type",
+      "name",
+      "prompt",
+      "aspect_ratio",
+      "input_images"
+    ],
+    "optional_job_fields": [
+      "use_lora",
+      "remove_background"
+    ]
+  },
+  "COMBINE_THREE_IMAGES": {
+    "script": "edit_flux_3_images.example.py",
+    "workflows": [
+      "flux-3-image-edit.json"
+    ],
+    "input_images": 3,
+    "required_job_fields": [
+      "task_type",
+      "name",
+      "prompt",
+      "aspect_ratio",
+      "input_images"
+    ],
+    "optional_job_fields": [
+      "use_lora",
+      "remove_background"
+    ]
+  },
+  "MUSIC_GENERATION": {
+    "script": "generate_music_yue2.example.py",
+    "workflows": [
+      "audio_yue2_text2music.json"
+    ],
+    "input_images": 0,
+    "required_job_fields": [
+      "task_type",
+      "name",
+      "style",
+      "lyrics"
+    ],
+    "optional_job_fields": [
+      "abc_planning",
+      "planning_mode",
+      "max_duration",
+      "seed"
+    ]
+  },
+  "LTX23_IMAGE_TO_VIDEO": {
+    "script": "generate_ltx23_image_to_video.example.py",
+    "workflows": [
+      "LTX23_Image2video.json"
+    ],
+    "input_images": 1,
+    "required_job_fields": [
+      "task_type",
+      "name",
+      "prompt",
+      "negative_prompt",
+      "width",
+      "height",
+      "duration_seconds",
+      "model",
+      "input_images"
+    ],
+    "optional_job_fields": [
+      "use_lora"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "text": "Hi, what can you do?",
+ "fields": [
+  {
+   "name": "count",
+   "description": "How many images",
+   "type": "number"
+  },
+  {
+   "name": "ratio",
+   "description": "Aspect ratio",
+   "values": [
+    "1:1",
+    "16:9",
+    "9:16",
+    "4:3",
+    "3:4"
+   ]
+  },
+  {
+   "name": "model",
+   "description": "Image model",
+   "values": [
+    "flux",
+    "krea2"
+   ]
+  },
+  {
+   "name": "subject",
+   "description": "What the image shows"
+  }
+ ],
+ "required": [
+  "count",
+  "ratio",
+  "model",
+  "subject"
+ ]
+}
