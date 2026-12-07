@@ -427,3 +427,13 @@ Recorded per phase. None changes a section 1 decision.
 - `checkCapabilities(cfg, task, { model?, useLora? })`: with `useLora: false` the optional LoRA file isn't required. Only nodes the output nodes depend on are checked, which is what ComfyUI validates. Model files are the inputs whose value ends in a model extension and whose `/object_info` input has an option list (old `[[…]]` and new `["COMBO", {options}]` formats).
 - Client: `/prompt` returning HTTP 400 is `rejected` (ComfyUI's validation answer), not `http`. A 200 whose body is broken JSON is `unavailable` (transient), except on `/prompt`, where it is `rejected`.
 - Test helper extras: `makePng`, `STUB_MP4` and `STUB_MP3` from `@/lib/comfyui/testing`.
+
+**Phase 2 (TS runner)**
+- `ComfyJob.build` never carries image names: `uploads` (role order) become `images`/`image` in the runner. A `build` with `images`/`image` is a `config` error, so an app can't bypass the upload order.
+- Retries wrap one HTTP operation at a time (upload, queue, each history/queue poll, each download). `onAttempt(1)` fires at the start and `onAttempt(n, error)` before every retry; `JobResult.attempts` = 1 + retries used. `execution` and `wait-limit` errors are classified (transient or not) for the app's Retry/resume decision but never retried inside `runJob`, because both happen after a prompt ID exists and a retry would re-render or just wait longer.
+- `waitLimitMs` below 600 000 for a video job is a `config` error (skill rule: video timeouts under 500 s are configuration errors), not silently raised.
+- Missing job: two consecutive polls where the ID is in neither history nor queue. This applies to resumed and fresh jobs alike.
+- Greenscreen: `JobResult.background = [{ original, transparent }]` per image; `files` keeps the originals. No detectable green screen is `invalid-output` with `problems: ['No green screen detected']`. The prompt gets the skill's clause (11-game-assets-clearframe.md, "Greenscreen prompt treatment") appended in code. `background` on video or music is `config`.
+- WebSocket progress hooks are serialised and their errors ignored, because a progress hook must never fail a job. The awaited hooks (`onUploaded`, `onPromptId`, `onStatus` from polling, `onAttempt`) propagate errors: a failing `onPromptId` stops the run before waiting.
+- `outputs.ts` (new file, not in table 5): `selectOutputs`, `validateOutput` and `imageInfo`, shared logic for the runner and the Python parity.
+- `newClientId()` helper. ClearFrame port checked byte-identical to `clearframe.example.ts` on a test image.

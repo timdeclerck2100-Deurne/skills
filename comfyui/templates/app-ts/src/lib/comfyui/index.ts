@@ -52,3 +52,18 @@ export {
   type MusicInput,
 } from './workflows';
 export { checkCapabilities, capabilityProblems, type CapabilityOptions } from './capabilities';
+export { runJob, cancelJob, buildJob, newClientId, DEFAULT_WAIT_LIMIT_MS, MIN_VIDEO_WAIT_LIMIT_MS, DEFAULT_POLL_MS, type ComfyJob, type JobBuildInputs, type RunHooks, type RunOptions as ComfyRunOptions, type JobResult, type ComfyFile } from './runner';
+export { selectOutputs, validateOutput, imageInfo } from './outputs';
+export {
+  applyBackgroundTreatment,
+  removeGreenScreen,
+  NoGreenScreenDetectedError,
+  GREENSCREEN_CLAUSE,
+  detectKeyColor,
+  computeAlpha,
+  suppressSpill,
+  decontaminate,
+  featherAlpha,
+  type BackgroundMode,
+  type KeyColor,
+} from './background';
