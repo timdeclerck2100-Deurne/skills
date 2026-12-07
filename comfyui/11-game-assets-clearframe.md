@@ -1,12 +1,34 @@
 # Game assets and character images — dark-green isolation + ClearFrame
 
-Use this file whenever the requested output is a **game asset** or a **character image**. This rule applies to both new-image generation and image-edit workflows.
+Read this file whenever the requested output is a **game asset** or a **character image**, for both new-image generation and image-edit workflows. The greenscreen + ClearFrame pipeline it describes is **optional**: the consuming project's `AGENTS.md` decides whether it is required.
+
+## When the pipeline applies
+
+Look for a greenscreen / ClearFrame / transparent-background rule in the consuming project's `AGENTS.md` (the nearest one to the files being produced, normally the project root):
+
+| `AGENTS.md` says | Do |
+| --- | --- |
+| greenscreen + ClearFrame (or transparent backgrounds) is required for these assets | apply the full pipeline below; every rule in it is then mandatory |
+| it must not be used, or assets keep a normal/opaque background | do not use it; write a normal prompt and leave `remove_background` out |
+| nothing, or there is no `AGENTS.md` | do not use it by default. Use it only when the current request explicitly asks for a transparent, cut-out or isolated result |
+
+`AGENTS.md` may scope the rule (for example only sprites, not portraits or backgrounds); follow that scope. If the current request conflicts with `AGENTS.md`, follow `AGENTS.md` and tell the user about the conflict.
+
+Example `AGENTS.md` rule a project can add:
+
+```markdown
+## Image assets
+Game assets and character images must use the comfyui skill's dark-green greenscreen + ClearFrame pipeline
+(`remove_background: True`); the transparent PNG is the final asset.
+```
+
+Everything below applies **only when the pipeline applies**.
 
 This is an output-treatment rule, not a new ComfyUI task type. Keep using the atomic `TEXT_TO_IMAGE`, `EDIT_ONE_IMAGE`, `COMBINE_TWO_IMAGES`, or `COMBINE_THREE_IMAGES` route selected by `10-task-isolation.md`.
 
-## Mandatory game-asset pipeline
+## Game-asset pipeline
 
-Every game asset or character image must follow this pipeline:
+When the pipeline applies, every affected game asset or character image follows these steps:
 
 1. Generate or edit the subject in ComfyUI against a **solid dark-green chroma-key greenscreen (DarkGreen-like, approximately `#006400`)**.
 2. The greenscreen must be **matte, seamless, flat, uniform, textureless, and evenly lit**.
@@ -18,7 +40,7 @@ Every game asset or character image must follow this pipeline:
 
 Do not consider the asset-generation pipeline complete until ClearFrame has successfully produced the transparent PNG, unless the user explicitly asks to keep the greenscreen version.
 
-## Mandatory greenscreen prompt treatment
+## Greenscreen prompt treatment
 
 Append or integrate directions equivalent to all of the following into the final image-generation/edit prompt:
 
@@ -85,7 +107,7 @@ Processing order: per-pixel alpha from green excess, then a 1 px feather confine
 - `False` or omitted: no background removal.
 - The value must be a real boolean. A non-boolean raises `TypeError` before anything is queued.
 
-For game assets and character images, **always** set `remove_background` to `True` and use the greenscreen prompt treatment above. The field does not change the task type: it stays on the same atomic script/workflow pair.
+Whenever the pipeline applies, set `remove_background` to `True` and use the greenscreen prompt treatment above; otherwise leave it `False` or omitted. The field does not change the task type: it stays on the same atomic script/workflow pair.
 
 ### Direct use from Python
 
@@ -129,7 +151,7 @@ If `NoGreenScreenDetectedError` is raised, do not pretend transparency succeeded
 
 ## Application integration rule
 
-An application that uses this skill for game assets or character assets must expose the result of the **full pipeline**, not only the raw ComfyUI image, and it runs the whole pipeline itself:
+When the pipeline applies, an application that uses this skill for game assets or character assets must expose the result of the **full pipeline**, not only the raw ComfyUI image, and it runs the whole pipeline itself:
 
 ```text
 ComfyUI generate/edit (remove_background=True)

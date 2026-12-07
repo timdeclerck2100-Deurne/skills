@@ -36,7 +36,7 @@ JOB = {
     "aspect_ratio": "16:9",
     "model": "flux",  # Exactly "flux" or "krea2".
     "use_lora": True,  # Set False to bypass the bundled optional LoRA.
-    "remove_background": False,  # True for game assets / character images (dark-green greenscreen).
+    "remove_background": False,  # True only when the project's AGENTS.md requires greenscreen + ClearFrame.
 }
 
 SIZES = {

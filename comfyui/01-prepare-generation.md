@@ -28,7 +28,7 @@ Use only `generate_images.example.py` with `flux.json` or `krea2.json`. This is 
 - `aspect_ratio`: one of `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `9:16`, or `16:9`.
 - `model`: `flux` or `krea2`.
 - `use_lora`: optional boolean. `True` uses the bundled LoRA; `False` safely bypasses it. See `11-lora-toggle.md`.
-- `remove_background`: optional boolean, default `False`. `True` runs the bundled in-process ClearFrame component on every downloaded image and also writes `<stem>-transparent.png`. Required for game assets and character images. See `11-game-assets-clearframe.md`.
+- `remove_background`: optional boolean, default `False`. `True` runs the bundled in-process ClearFrame component on every downloaded image and also writes `<stem>-transparent.png`. Set it for game assets and character images only when the project's `AGENTS.md` requires greenscreen/ClearFrame (or the request explicitly asks for transparency). See `11-game-assets-clearframe.md`.
 - Do not enter custom width or height values.
 
 Use `00-write-flux-prompt.md` or `00-write-krea2-prompt.md`. The runtime guard rejects edit fields, mismatched workflows, and mixed entry points.

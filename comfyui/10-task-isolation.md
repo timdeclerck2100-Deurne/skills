@@ -83,4 +83,4 @@ Before queueing `/prompt`, verify:
 - no node IDs or fields from another workflow are present;
 - no second entry point was copied, imported, or merged;
 - when `use_lora=False`, only the documented optional LoRA for the selected workflow is bypassed;
-- `remove_background` appears only on the four image task types, is a real boolean, and is `True` for game assets and character images.
+- `remove_background` appears only on the four image task types, is a real boolean, and is `True` only when the greenscreen/ClearFrame pipeline applies (see `11-game-assets-clearframe.md`).

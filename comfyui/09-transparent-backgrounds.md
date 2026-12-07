@@ -8,7 +8,7 @@ Do not tell the user that these workflows can directly generate a dependable tra
 
 ## Green-screen alternative
 
-When the user needs an ordinary isolated subject, generate it against a chroma-key background. For **game assets and character images**, this path is mandatory and must follow `11-game-assets-clearframe.md`:
+When the user needs an ordinary isolated subject, generate it against a chroma-key background. For **game assets and character images**, this path is optional; when the project's `AGENTS.md` requires it (see `11-game-assets-clearframe.md`), follow that file:
 
 - use a solid **dark-green** chroma-key backdrop (DarkGreen-like, approximately `#006400`) for game assets and character images;
 - uniform saturated green backdrop for ordinary isolation requests;
@@ -26,4 +26,4 @@ Example direction:
 
 Transparency must be created in a separate post-processing step after the ComfyUI image is downloaded. The bundled ClearFrame component is the chroma-key step for this skill. Preserve the original generated image as a fallback because fine hair, glass, smoke, motion blur, and translucent materials are difficult to key cleanly.
 
-For **game assets and character images**, the required post-processing step is the bundled **ClearFrame component** (`clearframe.example.py`, or `clearframe.example.ts` for Node apps). It runs in-process inside the application, without a separate server. Set `"remove_background": True` on the image job, or call the component directly. Use the transparent PNG it produces as the final asset and keep the original dark-green image as a fallback/debug artifact. See `11-game-assets-clearframe.md`.
+When the greenscreen pipeline applies to **game assets and character images**, the post-processing step is the bundled **ClearFrame component** (`clearframe.example.py`, or `clearframe.example.ts` for Node apps). It runs in-process inside the application, without a separate server. Set `"remove_background": True` on the image job, or call the component directly. Use the transparent PNG it produces as the final asset and keep the original dark-green image as a fallback/debug artifact. See `11-game-assets-clearframe.md`.

@@ -70,7 +70,7 @@ Every edit entry point uses this shape, with the exact task type and exact numbe
 }
 ```
 
-`use_lora` and `remove_background` are the only optional edit-job fields. `use_lora` defaults to `True`; set it to `False` when the application user disables the bundled LoRA. `remove_background` defaults to `False`; set it to `True` for game assets and character images so the bundled ClearFrame component writes a transparent `<stem>-transparent.png` next to each result (see `11-game-assets-clearframe.md`). The shared guard rejects a wrong script, wrong workflow, wrong task type, other extra fields, or incorrect image count. Do not catch or bypass that failure. See `11-lora-toggle.md`.
+`use_lora` and `remove_background` are the only optional edit-job fields. `use_lora` defaults to `True`; set it to `False` when the application user disables the bundled LoRA. `remove_background` defaults to `False`; set it to `True` for game assets and character images when the project's `AGENTS.md` requires greenscreen/ClearFrame (or the request explicitly asks for transparency), so the bundled ClearFrame component writes a transparent `<stem>-transparent.png` next to each result (see `11-game-assets-clearframe.md`). The shared guard rejects a wrong script, wrong workflow, wrong task type, other extra fields, or incorrect image count. Do not catch or bypass that failure. See `11-lora-toggle.md`.
 
 
 ## Storyboard and character-continuity rule

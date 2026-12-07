@@ -1,15 +1,15 @@
 ---
 name: comfyui
-description: Generate new images, game assets, character images, edit one to three existing images, create LTX-2.3 image-to-video clips, and create music or audio through a local ComfyUI Server API using the bundled workflows and Python examples. Game assets and character images use a mandatory dark-green greenscreen followed by the bundled in-process ClearFrame background-removal component.
+description: Generate new images, game assets, character images, edit one to three existing images, create LTX-2.3 image-to-video clips, and create music or audio through a local ComfyUI Server API using the bundled workflows and Python examples. Optional dark-green greenscreen plus bundled in-process ClearFrame background removal, switched on per project by AGENTS.md.
 compatibility: requires Python 3, network access to a local ComfyUI server, and the workflow models and custom nodes installed in ComfyUI
 metadata:
-  version: "5.0"
+  version: "5.1"
   category: "media-generation"
 ---
 
 # ComfyUI Local Media Generation Skill
 
-Use a local ComfyUI Server API to generate images, edit one or more existing images, create LTX-2.3 image-to-video clips, or generate songs and instrumental music with YuE2. Game assets and character images use a mandatory dark-green greenscreen + ClearFrame background-removal pipeline. ClearFrame is bundled as a shared component (`clearframe.example.py`, plus `clearframe.example.ts` for Node apps) that runs inside the application. No separate ClearFrame server is needed.
+Use a local ComfyUI Server API to generate images, edit one or more existing images, create LTX-2.3 image-to-video clips, or generate songs and instrumental music with YuE2. An optional dark-green greenscreen + ClearFrame background-removal pipeline is available for game assets and character images; the consuming project's `AGENTS.md` decides whether it is required. ClearFrame is bundled as a shared component (`clearframe.example.py`, plus `clearframe.example.ts` for Node apps) that runs inside the application. No separate ClearFrame server is needed.
 
 
 ## Mandatory execution isolation
@@ -27,7 +27,7 @@ Before reading an operation-specific file, read `10-task-isolation.md` and class
 
 Do not rebuild workflow graphs. Load the supplied API-format JSON and change only the documented inputs. For supported image/video workflows, an application may expose the optional boolean `use_lora`; read `11-lora-toggle.md`.
 
-If the requested image is a **game asset** or a **character image**, additionally read `11-game-assets-clearframe.md`. This does not change the atomic ComfyUI task type; it adds mandatory dark-green greenscreen prompting and `"remove_background": True` on the job, which runs the bundled ClearFrame component on the downloaded result.
+If the requested image is a **game asset** or a **character image**, additionally read `11-game-assets-clearframe.md` and check the project's `AGENTS.md` greenscreen policy. Only when that policy requires it (or the current request explicitly asks for a transparent/cut-out result) add dark-green greenscreen prompting and `"remove_background": True` on the job, which runs the bundled ClearFrame component on the downloaded result. Otherwise generate the asset normally. This never changes the atomic ComfyUI task type.
 
 ## Routing
 
@@ -79,7 +79,7 @@ Use `02-materialize-templates.md`, `05-errors-and-validation.md`, `06-aspect-rat
 
 ## Important transparency limitation
 
-The supplied ComfyUI image workflows produce ordinary RGB images and **do not directly generate a dependable transparent alpha background**. Never promise direct alpha output from these workflows. For ordinary isolated-image requests, a green-screen plus separate removal step may be used. For **game assets and character images**, the green-screen path is mandatory: generate against a **solid matte dark-green greenscreen**, explicitly prevent green reflection, bounce, spill, edge contamination, rim light, halos, and green tint on the subject, then set `"remove_background": True` so the bundled **ClearFrame component** keys the downloaded image in-process. The transparent `<stem>-transparent.png` it writes is the final game asset; the greenscreen original is kept. Read `09-transparent-backgrounds.md` and `11-game-assets-clearframe.md`.
+The supplied ComfyUI image workflows produce ordinary RGB images and **do not directly generate a dependable transparent alpha background**. Never promise direct alpha output from these workflows. When subject isolation is needed, a green-screen plus separate removal step may be used. For **game assets and character images**, the green-screen path is **optional** and is decided by the consuming project's `AGENTS.md` (see `11-game-assets-clearframe.md`). When it applies: generate against a **solid matte dark-green greenscreen**, explicitly prevent green reflection, bounce, spill, edge contamination, rim light, halos, and green tint on the subject, then set `"remove_background": True` so the bundled **ClearFrame component** keys the downloaded image in-process. The transparent `<stem>-transparent.png` it writes is then the final game asset; the greenscreen original is kept. Read `09-transparent-backgrounds.md` and `11-game-assets-clearframe.md`.
 
 ## Image sizes
 
