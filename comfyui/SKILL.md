@@ -1,16 +1,35 @@
 ---
 name: comfyui
-description: Generate new images, game assets, character images, edit one to three existing images, create LTX-2.3 image-to-video clips, and create music or audio through a local ComfyUI Server API using the bundled workflows and Python examples. Optional dark-green greenscreen plus bundled in-process ClearFrame background removal, switched on per project by AGENTS.md.
+description: Generate new images, game assets, character images, edit one to three existing images, create LTX-2.3 image-to-video clips, and create music or audio through a local ComfyUI Server API using the bundled workflows and Python examples. Also ships a copy-unchanged ComfyUI app module (TypeScript and Python: client, builders, job runner, prompt checks, prompt-writing tasks) for applications. Optional dark-green greenscreen plus bundled in-process ClearFrame background removal, switched on per project by AGENTS.md.
 compatibility: requires Python 3, network access to a local ComfyUI server, and the workflow models and custom nodes installed in ComfyUI
 metadata:
-  version: "5.2"
+  version: "6.0"
   category: "media-generation"
 ---
 
 # ComfyUI Local Media Generation Skill
 
-Use a local ComfyUI Server API to generate images, edit one or more existing images, create LTX-2.3 image-to-video clips, or generate songs and instrumental music with YuE2. An optional dark-green greenscreen + ClearFrame background-removal pipeline is available for game assets and character images; the consuming project's `AGENTS.md` decides whether it is required. ClearFrame is bundled as a shared component (`clearframe.example.py`, plus `clearframe.example.ts` for Node apps) that runs inside the application. No separate ClearFrame server is needed.
+Use a local ComfyUI Server API to generate images, edit one or more existing images, create LTX-2.3 image-to-video clips, or generate songs and instrumental music with YuE2. An optional dark-green greenscreen + ClearFrame background-removal pipeline is available for game assets and character images; the consuming project's `AGENTS.md` decides whether it is required. ClearFrame is bundled as a shared component (`clearframe.example.py`, or `background.ts` in the app module for Node apps) that runs inside the application. No separate ClearFrame server is needed.
 
+
+## App module
+
+Two ways to use this skill:
+
+| Who calls ComfyUI | Use | Notes |
+|---|---|---|
+| An **agent operating ComfyUI directly** (this file's routing below) | The runners: `*.example.py` with the `00-write-*.md` and `0x-*.md` guides | Unchanged job fields and behaviour; now thin wrappers over `templates/app-py/comfyui_app` |
+| A **TypeScript application** (Next.js, Node 22+) | `templates/app-ts`: client, workflow builders, capability check, stateless job runner, prompt checks, `background.ts` (greenscreen + ClearFrame) and prompt-writing tasks for the app's own LLM through the shared LLM module (`@/lib/llm`, version 2.8.0 or newer) | Read `templates/app-ts/README.md` |
+| A **Python application** | `templates/app-py`: everything except LLM calls (client, builders, runner, checks, sizes, LoRA, ClearFrame); standard library only, Python 3.10+ | Read `templates/app-py/README.md` |
+
+Rules for the app module:
+
+- **Copied unchanged, never edited in a project.** A needed change is a new comfyui skill version and a fresh copy. Each module carries a `MANIFEST.json` (path → sha256) that the development-workflow audit checks against the project copy.
+- **Stateless.** The module builds, submits, watches, recovers by a known prompt ID, downloads, validates and returns bytes. The app keeps its own task table, approvals and UI, and saves state through the runner's hooks (`onPromptId` before waiting).
+- **One builder per atomic task** (`TEXT_TO_IMAGE`, `EDIT_ONE_IMAGE`, `COMBINE_TWO_IMAGES`, `COMBINE_THREE_IMAGES`, `LTX23_IMAGE_TO_VIDEO`, `MUSIC_GENERATION`), the same isolation as `task-routing.json`. Workflows are loaded byte-identical and only the documented inputs are patched; there is no universal builder.
+- **Policy is code.** Background treatment (greenscreen off by default), LoRA on or off, retry attempts, sizes and the fixed LTX negative are options the app passes in code, never prompt text.
+- **Prompt writing for an app's own LLM** (TypeScript only): `writeImagePrompt`, `writeEditPrompt`, `writeVideoPrompt`, `writeMusicPrompt`. Edited or hand-written prompts go through `validateSubmittedPrompt` before submission.
+- Moving an existing app to the module: `templates/app-ts/README.md` → Migrating an existing app. Changes since 5.2: `CHANGES.md`.
 
 ## Mandatory execution isolation
 
@@ -86,7 +105,11 @@ When an application lets its **own language model** write ComfyUI prompts (for e
 | New image (Flux) | `flux.json` | `model-prompt-flux-image.md` |
 | Image edit with 1–3 references | `flux-image-edit.json`, `flux-2-image-edit.json`, `flux-3-image-edit.json` | `model-prompt-flux-edit.md` |
 | Image-to-video | `LTX23_Image2video.json` | `model-prompt-ltx23-video.md` |
+| New image (Krea2) | `krea2.json` | `model-prompt-krea2-image.md` |
 | Instrumental music | `audio_yue2_text2music.json` | `model-prompt-yue2-instrumental.md` |
+| Songs with vocals | `audio_yue2_text2music.json` | `model-prompt-yue2-song.md` |
+
+Applications that use `templates/app-ts` get all six guides through the `_comfy-*` prompt tasks (copied to `prompts/supplied/comfyui/`, included verbatim by the task templates), so they never assemble a system prompt by hand. The guides are the `model-prompt-*.md` files at this skill's root; the app module's copies are made by `scripts/sync-templates.mjs`.
 
 The `00-write-*.md` files and the `*-system-prompt-reference.md` files are guides for the **agent operating this skill**. They mention routing, other files, job fields and the optional greenscreen pipeline, so never include them in an application model's prompt. Project policy, such as background treatment, numbered-image roles the request doesn't use, or fixed negative prompts, is applied by the application's code and stays out of the app model's prompt.
 
@@ -109,10 +132,11 @@ The helper `comfyui_api.example.py` implements this shared flow and the safe opt
 
 ## Shared components
 
-- `comfyui_api.example.py`: the ComfyUI HTTP flow and the LoRA-bypass helper.
+- `templates/app-py/comfyui_app`: the Python module (client, builders, runner, checks, ClearFrame). The runners below are thin wrappers over it, with the same job fields, behaviour and graphs as before (checked against golden graphs in `tests/`).
+- `comfyui_api.example.py`: the ComfyUI HTTP flow and the LoRA-bypass helper; re-exports the old names from the package.
 - `task_guard.example.py`: runtime task-isolation guard.
-- `clearframe.example.py`: ClearFrame green-screen background removal, in-process and standard-library only. The image entry points use it when `remove_background=True`; applications may also call it directly or from the command line.
-- `clearframe.example.ts`: the same ClearFrame engine for Node.js/Next.js applications (requires `sharp`).
+- `clearframe.example.py`: ClearFrame green-screen background removal, in-process and standard-library only (re-exported from the package's `background.py`). The image entry points use it when `remove_background=True`; applications may also call it directly or from the command line.
+- `clearframe.example.ts`: **deprecated**, kept unchanged for one major version because existing apps copied it. New TypeScript code uses `removeGreenScreen` from the app module's `background.ts` (same engine, byte-identical output; requires `sharp`).
 
 ## Context discipline
 

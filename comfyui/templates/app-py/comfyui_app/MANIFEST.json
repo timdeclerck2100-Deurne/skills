@@ -1,6 +1,6 @@
 {
   "module": "comfyui-app-py",
-  "version": "5.2.0",
+  "version": "6.0.0",
   "note": "Skill-owned files: never edit in a project (comfyui skill).",
   "files": {
     "comfyui_app/__init__.py": "5fb8cfe45c3cb97249aa768ab637ed970dfdcf98fb77d3ccbe61de01de5a9b4e",

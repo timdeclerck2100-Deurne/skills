@@ -1,5 +1,7 @@
 # Write a Flux Prompt
 
+Applications: use `templates/app-ts` (`write…Prompt`) or `templates/app-py` instead of these steps; see SKILL.md → App module.
+
 Use this file only after the user selects **Flux**.
 
 Transform the user's image request into one cohesive prompt compatible with the supplied Flux workflow. Follow the complete rules in `flux-system-prompt-reference.md`.

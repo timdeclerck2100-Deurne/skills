@@ -1,5 +1,7 @@
 # YuE2 Text-to-Music Prompt Guide
 
+Applications: use `templates/app-ts` (`write…Prompt`) or `templates/app-py` instead of these steps; see SKILL.md → App module.
+
 Use this guide only for `MUSIC_GENERATION` with `audio_yue2_text2music.json`.
 
 YuE2 uses two primary text inputs:

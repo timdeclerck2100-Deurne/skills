@@ -1,6 +1,6 @@
 # Supplied instructions: comfyui
 
-Library: comfyui skill 5.2. Original paths: the skill root (`comfyui/<file>`).
+Library: comfyui skill 6.0. Original paths: the skill root (`comfyui/<file>`).
 Byte-for-byte copies of the skill's model-facing guides; never edit them. Update by copying the
 ComfyUI app module again from a newer comfyui skill version.
 

@@ -1,6 +1,6 @@
 {
   "module": "comfyui-app-ts",
-  "version": "5.2.0",
+  "version": "6.0.0",
   "note": "Skill-owned files: never edit in a project (comfyui skill).",
   "files": {
     "prompts/_comfy-edit-flux.md": "0bf39cb24de995e675df919964869e93d4beef7e8cadd68e6bd2bff59c89d929",
@@ -9,7 +9,7 @@
     "prompts/_comfy-music-instrumental.md": "d8e717891a59915115c1f3235f865f98e1b2b055a316a50215f694460db547c2",
     "prompts/_comfy-music-song.md": "46c5e5fb672c70112c692b3010dd7c9db35650b7142b2d737aa541934ef3ce32",
     "prompts/_comfy-video-ltx23.md": "b65c5ecdf8760847e31893203317024d23aa40b7665f8d42bf85b5a386dd680d",
-    "prompts/supplied/comfyui/SOURCE.md": "893335c99da1937d9ce311c2d891d49226c1715969b5543c6aa8d6d2772b8340",
+    "prompts/supplied/comfyui/SOURCE.md": "1d743a92975316cfa706017766aaa4d30d566869180f1d32df4bde43e1809948",
     "prompts/supplied/comfyui/model-prompt-flux-edit.md": "e2668031075e312c9551057da21ce3b312ccb490ff4ee7333dd025bd29de0677",
     "prompts/supplied/comfyui/model-prompt-flux-image.md": "a2f980d7f5be9b50ed8eda9eb36d5f7b17c5f7662f4f7c369d53a7530c873edb",
     "prompts/supplied/comfyui/model-prompt-krea2-image.md": "5fd15f20eb5d5a32eea8f1d931dfaa9f182810545513aeaf0ed03de2135a5cfa",

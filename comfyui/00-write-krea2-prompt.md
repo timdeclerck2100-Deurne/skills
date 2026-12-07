@@ -1,5 +1,7 @@
 # Write a Krea2 Prompt
 
+Applications: use `templates/app-ts` (`write…Prompt`) or `templates/app-py` instead of these steps; see SKILL.md → App module.
+
 Use this file only after the user selects **Krea2**.
 
 Transform the user's image request into one cohesive natural-language prompt compatible with the supplied Krea2 Turbo workflow. Follow the complete rules in `krea2-system-prompt-reference.md`.

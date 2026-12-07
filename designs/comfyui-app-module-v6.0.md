@@ -465,3 +465,7 @@ Recorded per phase. None changes a section 1 decision.
 - `references/comfyui.md` is byte-identical in both skills, and the new audit block is identical in both `workflow-audit.mjs` (same sha256).
 - The audit finds every `src/lib/comfyui/MANIFEST.json` and `comfyui_app/MANIFEST.json` (skipping node_modules, .git, venvs, `__pycache__`). It reports missing or changed files as `[comfyui-module-edited]` (judgement, like `llm-module-edited`); extra files are not reported. Verified on scratch TS and Python projects (clean → no finding; edited `runner.ts`, deleted `_comfy-edit-flux.md`, edited `checks.py` → reported) with both skills' scripts.
 - Beyond section 11: development-workflow's `AGENTS.md` / `AGENTS.local-ai.md` templates gained a short optional "ComfyUI integration" block, because the rules take retry attempts and background policy from `AGENTS.md`.
+
+**Phase 6 (skill docs)**
+- SKILL.md 6.0 has an "App module" section and the extended guide table. Both READMEs are written: app-ts covers the API, an input mapping per task and the migration guide (section 14); app-py has a parity table. Also CHANGES.md, VERSION 6.0, FILE-INVENTORY (generated from `git ls-files`), one pointer line in each `00-write-*` guide, and a deprecation header on `clearframe.example.ts` (code unchanged for one major version).
+- All 16 TS snippets in the app-ts README compile against the real API, and the Python snippets ran against the stub server.

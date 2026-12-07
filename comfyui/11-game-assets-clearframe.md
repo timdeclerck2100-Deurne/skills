@@ -89,7 +89,7 @@ ClearFrame is a **shared component of this skill**, not a separate service. The 
 | File | For | Dependencies |
 |---|---|---|
 | `clearframe.example.py` | Python applications and the bundled entry points | Python 3 standard library only (Pillow is used for decoding if installed, which also allows JPEG/WebP input) |
-| `clearframe.example.ts` | Node.js / Next.js applications | `sharp` (Node runtime, not Edge) |
+| `clearframe.example.ts` (deprecated; or the app module's `background.ts`) | Node.js / Next.js applications | `sharp` (Node runtime, not Edge) |
 
 Both files contain the same engine and give byte-identical output. It auto-detects the key colour from a 5% border band of every image, so there is no manual threshold, colour picker or hardcoded key colour. The output width and height always equal the input: the engine never resizes or crops.
 

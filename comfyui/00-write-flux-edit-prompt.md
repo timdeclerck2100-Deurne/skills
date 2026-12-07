@@ -1,5 +1,7 @@
 # Write a FLUX.2 Klein Image-Edit Prompt
 
+Applications: use `templates/app-ts` (`write…Prompt`) or `templates/app-py` instead of these steps; see SKILL.md → App module.
+
 Use this file for all FLUX.2 Klein image-edit workflows. The final ComfyUI prompt must explicitly refer to the supplied reference images as `image 1`, `image 2`, and `image 3` according to the selected workflow.
 
 Read `flux2-klein-9b-image-edit-system-prompt.md` and use its preservation rules. The user’s original edit request remains the controlling intent.

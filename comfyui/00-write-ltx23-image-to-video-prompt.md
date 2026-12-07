@@ -1,5 +1,7 @@
 # Write LTX-2.3 Image-to-Video Prompts
 
+Applications: use `templates/app-ts` (`write…Prompt`) or `templates/app-py` instead of these steps; see SKILL.md → App module.
+
 This file applies only to `LTX23_IMAGE_TO_VIDEO` using `LTX23_Image2video.json`.
 
 ## LTX-2.3 model selection

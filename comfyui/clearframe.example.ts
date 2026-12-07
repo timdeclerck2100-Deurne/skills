@@ -1,4 +1,10 @@
 /**
+ * DEPRECATED (comfyui skill 6.0): kept unchanged for one major version because existing apps copied it.
+ * New code: use `removeGreenScreen` from `background.ts` in the ComfyUI app module
+ * (`templates/app-ts`, imported from `@/lib/comfyui`); same engine, byte-identical output.
+ * See SKILL.md -> App module.
+ */
+/**
  * ClearFrame green-screen background removal — shared, in-process component (Node.js / Next.js).
  *
  * Same engine as `clearframe.example.py` (byte-identical output). Copy this file into the
