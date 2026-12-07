@@ -16,7 +16,7 @@ Describe the picture in this order, as one paragraph:
 4. Camera: framing, angle, perspective and focus.
 5. Lighting, atmosphere, colour and mood.
 
-Write only what can be seen. Turn character, story and mood into visible things: expression, posture, clothing, props, setting and light. A name, a relationship or a plan tells the image model nothing, so describe the person instead.
+Write only what can be seen in this one moment. Turn character and mood into visible things: expression, posture, clothing, props, setting and light. A name, a relationship or a plan tells the image model nothing, so describe the person instead.
 
 Describe what should be in the picture in positive, concrete terms. Leave unwanted things out instead of naming them.
 
