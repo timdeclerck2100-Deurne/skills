@@ -143,17 +143,22 @@ For the LTX models:
 - `LtxModel` is `'10Eros_v1-Q4_K_M.gguf' | 'ltx-2.3-22b-dev-Q4_K_M.gguf'`, with the first as default; other filenames are rejected.
 - `negativePrompt` defaults to the skill's fixed typical list. An app may pass its own fixed text; it is never written by the LLM.
 
-### 6.2 Node contract (authoritative: the skill runners; the implementer re-verifies in phase 0)
+### 6.2 Node contract (authoritative: the skill runners; verified in phase 0, 2026-12-08)
 
 | Workflow | Prompt | Seed | Size | Prefix | Images | LoRA (`use_lora`) | Other |
 |---|---|---|---|---|---|---|---|
-| `flux.json` (wrapped, raw numeric placeholders) | 95 | 106 | 97 | 105 | — | 103 | — |
-| `krea2.json` | 4 | 6 | 7 | 11 | — | 3 | Negative 5 unchanged |
-| `flux-image-edit.json` | 5 | 9 | 18 | 11 | 4 | 16 | — |
-| `flux-2-image-edit.json` | 107 | 127 | 130 | 94 | 76, 81 | 126 | — |
-| `flux-3-image-edit.json` | 107 | 127 | 130 | 94 | 76, 81, 136 | 126 | — |
-| `LTX23_Image2video.json` | Placeholder | Placeholder | 1280×720 | Date/time placeholders | Placeholder | 184 only; 132 always on | Frames = round(d × 24); model → node 187 |
-| `audio_yue2_text2music.json` | 33:36 style, 33:37 lyrics | 33:34 | — | — | — | No LoRA field | 33:31 ABC, 33:24/33:25 mode, 33:25 max_duration |
+| `flux.json` (wrapped in `prompt`; raw numeric placeholders for width, height, seed) | 95 | 106 | 97 | 105 | — | 103 | — |
+| `krea2.json` (wrapped in `prompt`; raw numeric placeholders for width, height, seed) | 4 | 6 | 7 | 11 | — | 3 | Negative 5 unchanged |
+| `flux-image-edit.json` (plain graph; quoted placeholders) | 5 | 9 | 18 | 11 | 4 | 16 | — |
+| `flux-2-image-edit.json` (plain graph; quoted placeholders) | 107 | 127 | 130 | 94 | 76, 81 | 126 | — |
+| `flux-3-image-edit.json` (plain graph; quoted placeholders) | 107 | 127 | 130 | 94 | 76, 81, 136 | 126 | — |
+| `LTX23_Image2video.json` (plain graph; raw numeric placeholders for width, height, frames, seed) | 121 (negative: 110) | 114 and 115 (same seed) | 111, 1280×720 | 75 | 191 | 184 only; 132 always on | Frames node 112 = round(d × 24), at least 1; model → node 187 |
+| `audio_yue2_text2music.json` (plain graph; no placeholders) | 33:36 style, 33:37 lyrics | 33:34 | — | — | — | No LoRA field | 33:31 ABC; 33:24/33:25 mode (set only when ABC planning is on, as in the runner); 33:25 max_duration |
+
+Placeholders per workflow (each must occur exactly as often as listed; any other `<...>` left in the template is fatal):
+- `flux.json`, `krea2.json`: `<Enter text prompt>`, `<Enter width>`, `<enter height>`, `<enter seed>`, `< enter current date format YYYY-MM-DD>`, `<enter time in hours and minutes>`, once each.
+- `flux-image-edit.json`, `flux-2-image-edit.json`, `flux-3-image-edit.json`: `<PROMPT>`, `<SEED>`, `<WIDTH>`, `<HEIGHT>`, `<DATE>`, `<TIME>`, and `<COMFYUI_INPUT_IMAGE_1>` … `<COMFYUI_INPUT_IMAGE_n>`, once each.
+- `LTX23_Image2video.json`: the ten placeholders of the runner, once each, except `<enter seed>` twice (nodes 114 and 115).
 
 **Output selection:**
 - Images: SaveImage outputs of type `output`.
@@ -329,7 +334,7 @@ Identical rule text in both.
   - review and manual prompts go through `validateSubmittedPrompt`;
   - a needed module change is a question for the user and a new comfyui skill version.
 - **`references/llm.md`:** one line saying `_comfy-*` tasks are skill-owned like `_tool-*` (never edited, examples kept).
-- **SKILL.md:** a pointer to `references/comfyui.md`, plus the compatibility pin "comfyui app module 6.x needs LLM module ≥ 2.7.0 (supplied includes)". The implementer verifies the exact minimum in phase 0.
+- **SKILL.md:** a pointer to `references/comfyui.md`, plus the compatibility pin "comfyui app module 6.x needs LLM module ≥ 2.8.0 (supplied includes and `runExample`)". Verified in phase 0 (section 15, item 1).
 - **Agents:**
   - the developer copies and uses the module;
   - the reviewer flags MAJOR: edited module files, graphs built by hand, ComfyUI calls outside the module, prompt ID not persisted before waiting, policy in prompts, `_comfy-*` edits, prompts submitted without `validateSubmittedPrompt`;
@@ -402,6 +407,8 @@ Phases 1–4 and 5 can overlap after phase 1 is stable. Phase 7 comes after phas
 ## 15. Open points for the implementation session
 
 1. Confirm in phase 0 the minimum LLM module version for supplied includes (Kimchi Romance Ramen runs 2.7.0 with includes).
+   - **Phase 0 result (2026-12-08):** supplied includes (`{{> supplied/…}}`) exist since module **2.4.0**. The comfyui prompt tasks also need `LlmTask.runExample` (module **2.8.0**), so `llm-prompt-check.ts` runs each example through the complete `write*Prompt` function (its context-dependent checks included) instead of rendering the example as raw placeholder values. **Minimum: LLM module 2.8.0.** The compatibility pin in section 11 reads "comfyui app module 6.x needs LLM module ≥ 2.8.0". Kimchi Romance Ramen (2.7.0) copies module 2.8.0 again in its migration CR.
+   - **Phase 0 node check:** table 6.2 corrected: `krea2.json` is wrapped with raw numeric placeholders like `flux.json`; the LTX placeholders now have their node IDs (prompt 121, negative 110, size 111, frames 112, seed 114 + 115, model 187, image 191, prefix 75); a placeholder list per workflow was added. Output nodes confirmed: SaveImage (type `output`) for images, node 75 `SaveVideo` (`format: mp4`), node 10 `SaveAudioAdvanced` (`format: mp3`).
 2. Krea2's negative node 5 is fixed (`anime`) in the workflow. Keep it unchanged unless the owner decides otherwise.
 3. WebSocket in Node 22 is built in. Python has no stdlib WebSocket client, so Python progress is polling only, unless a later decision adds a dependency.
 4. Song lyrics: when the user supplies exact lyrics, the app passes them as fields and skips `writeMusicPrompt`. The checks still run.
