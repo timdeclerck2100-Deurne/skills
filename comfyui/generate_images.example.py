@@ -1,14 +1,20 @@
-"""TEXT_TO_IMAGE only. Never merge this entry point with image-edit scripts."""
+"""TEXT_TO_IMAGE only. Never merge this entry point with image-edit scripts.
+
+The graph is built by the app module (templates/app-py, comfyui_app.build_text_to_image); this
+runner keeps the job fields, defaults, task guard, prints and output handling.
+"""
 from __future__ import annotations
 
 import importlib.util
-import json
 import secrets
+import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "templates" / "app-py"))
+
+from comfyui_app import ASPECT_RATIOS, build_text_to_image  # noqa: E402
 
 
 def load(name: str, filename: str):
@@ -39,75 +45,18 @@ JOB = {
     "remove_background": False,  # True only when the project's AGENTS.md requires greenscreen + ClearFrame.
 }
 
-SIZES = {
-    "1:1": (1008, 1008),
-    "2:3": (832, 1248),
-    "3:2": (1248, 832),
-    "3:4": (864, 1152),
-    "4:3": (1152, 864),
-    "9:16": (752, 1328),
-    "16:9": (1328, 752),
-}
-
-MODEL_CONFIGS: dict[str, dict[str, Any]] = {
-    "flux": {
-        "workflow": "flux.json",
-        "prompt_node": "95",
-        "sampler_node": "106",
-        "latent_node": "97",
-        "save_node": "105",
-        "filename_root": "Flux-image",
-        "lora_node": "103",
-    },
-    "krea2": {
-        "workflow": "krea2.json",
-        "prompt_node": "4",
-        "sampler_node": "6",
-        "latent_node": "7",
-        "save_node": "11",
-        "filename_root": "Krea2_turbo",
-        "lora_node": "3",
-    },
-}
-
-# The bundled text-to-image templates contain raw numeric placeholders and must
-# be normalized before json.loads(). This is the only structural difference
-# from the image-edit examples, whose workflow files are already valid JSON.
-WIDTH_PLACEHOLDER = "<Enter width>"
-HEIGHT_PLACEHOLDER = "<enter height>"
-SEED_PLACEHOLDER = "<enter seed>"
-
-
-def load_workflow_template(path: Path) -> dict[str, Any]:
-    text = path.read_text(encoding="utf-8")
-    for placeholder, temporary_value in (
-        (WIDTH_PLACEHOLDER, "1"),
-        (HEIGHT_PLACEHOLDER, "1"),
-        (SEED_PLACEHOLDER, "1"),
-    ):
-        if text.count(placeholder) != 1:
-            raise ValueError(
-                f"Expected {placeholder!r} exactly once in {path.name}; "
-                "do not merge or rewrite the workflow template."
-            )
-        text = text.replace(placeholder, temporary_value)
-
-    payload = json.loads(text)
-    workflow = payload.get("prompt", payload)
-    if not isinstance(workflow, dict) or not workflow:
-        raise ValueError(f"Workflow {path.name} does not contain a valid prompt graph.")
-    return workflow
+# Workflow file per model (the module's builder reads its own byte copy of the same file).
+WORKFLOWS = {"flux": "flux.json", "krea2": "krea2.json"}
 
 
 def main() -> None:
     model = JOB.get("model")
-    if model not in MODEL_CONFIGS:
+    if model not in WORKFLOWS:
         raise ValueError("model must be exactly 'flux' or 'krea2'.")
-    if JOB.get("aspect_ratio") not in SIZES:
+    if JOB.get("aspect_ratio") not in ASPECT_RATIOS:
         raise ValueError(f"Unsupported aspect ratio: {JOB.get('aspect_ratio')!r}")
 
-    config = MODEL_CONFIGS[model]
-    workflow_path = HERE / config["workflow"]
+    workflow_path = HERE / WORKFLOWS[model]
 
     guard.assert_task_contract(
         task_type=TASK_TYPE,
@@ -117,18 +66,21 @@ def main() -> None:
     )
 
     remove_background = clearframe.validate_remove_background(JOB.get("remove_background", False))
-    width, height = SIZES[JOB["aspect_ratio"]]
-    workflow = load_workflow_template(workflow_path)
     now = datetime.now()
     seed = secrets.randbelow(2**31)
 
-    api.set_optional_lora_enabled(workflow, config["lora_node"], JOB.get("use_lora", True))
-    workflow[config["prompt_node"]]["inputs"]["text"] = JOB["prompt"]
-    workflow[config["sampler_node"]]["inputs"]["seed"] = seed
-    workflow[config["latent_node"]]["inputs"].update(width=width, height=height)
-    workflow[config["save_node"]]["inputs"]["filename_prefix"] = (
-        f"{config['filename_root']}/{now:%Y-%m-%d}/{now:%H%M}"
-    )
+    # The module fills the workflow's documented placeholders, applies the LoRA choice and the
+    # workflow's own filename prefix (<root>/<date>/<time>); see templates/app-py.
+    workflow = build_text_to_image(
+        {
+            "model": model,
+            "prompt": JOB["prompt"],
+            "aspect_ratio": JOB["aspect_ratio"],
+            "seed": seed,
+            "use_lora": JOB.get("use_lora", True),
+            "now": now,
+        }
+    ).graph
 
     prompt_id = api.queue_prompt(SERVER_URL, workflow)
     outputs = api.wait_for_outputs(SERVER_URL, prompt_id)

@@ -1,14 +1,21 @@
-"""LTX-2.3 image-to-video runner for the bundled ComfyUI API workflow."""
+"""LTX-2.3 image-to-video runner for the bundled ComfyUI API workflow.
+
+The graph is built by the app module (templates/app-py, comfyui_app.build_image_to_video); this
+runner keeps the job fields, defaults, task guard, prints and output handling.
+"""
 from __future__ import annotations
 
 import importlib.util
-import json
 import os
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR / "templates" / "app-py"))
+
+from comfyui_app import LTX_SIZE, build_image_to_video  # noqa: E402
 
 def load_module(name: str, filename: str):
     spec = importlib.util.spec_from_file_location(name, SCRIPT_DIR / filename)
@@ -25,7 +32,6 @@ SERVER_URL = "http://127.0.0.1:8140"
 WORKFLOW_PATH = SCRIPT_DIR / "LTX23_Image2video.json"
 OUTPUT_DIR = Path("public/comfyui-results")
 TASK_TYPE = "LTX23_IMAGE_TO_VIDEO"
-FPS = 24
 MAX_DURATION_SECONDS = 15.0
 # 15-second LTX-2.3 generations can take up to about 500 seconds.
 # Never configure an app or wrapper timeout below 500 seconds. This runner uses 600 seconds.
@@ -54,18 +60,6 @@ JOBS = [
 ]
 
 SAFE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
-PLACEHOLDERS = {
-    "<Enter positive prompt>",
-    "<enter negative prompt>",
-    "<Enter width>",
-    "<enter height>",
-    "<total frames calculated runtime in seconds multiplied by 24 frames per second>",
-    "<enter seed>",
-    "<Enter LTX-2.3 model filename>",
-    "< enter current date format YYYY-MM-DD>",
-    "<enter time in hours and minutes>",
-    "<location of imput image 1 after uploading it to comfyui. location will be in response from comfyui>",
-}
 
 
 def validate_job(job: dict) -> None:
@@ -100,47 +94,7 @@ def validate_job(job: dict) -> None:
         raise FileNotFoundError(source)
 
 
-def load_template() -> str:
-    text = WORKFLOW_PATH.read_text(encoding="utf-8")
-    for placeholder in PLACEHOLDERS:
-        count = text.count(placeholder)
-        if placeholder == "<enter seed>":
-            if count != 2:
-                raise ValueError(f"Expected {placeholder!r} twice, found {count}")
-        elif count != 1:
-            raise ValueError(f"Expected {placeholder!r} once, found {count}")
-    return text
-
-
-def fill_workflow(template: str, job: dict, uploaded_image: str, seed: int) -> dict:
-    now = datetime.now()
-    frames = max(1, round(float(job["duration_seconds"]) * FPS))
-    replacements = {
-        "<Enter positive prompt>": json.dumps(job["prompt"], ensure_ascii=False)[1:-1],
-        "<enter negative prompt>": json.dumps(job["negative_prompt"], ensure_ascii=False)[1:-1],
-        "<Enter width>": str(job["width"]),
-        "<enter height>": str(job["height"]),
-        "<total frames calculated runtime in seconds multiplied by 24 frames per second>": str(frames),
-        "<enter seed>": str(seed),
-        "<Enter LTX-2.3 model filename>": json.dumps(job["model"], ensure_ascii=False)[1:-1],
-        "< enter current date format YYYY-MM-DD>": now.strftime("%Y-%m-%d"),
-        "<enter time in hours and minutes>": now.strftime("%H%M"),
-        "<location of imput image 1 after uploading it to comfyui. location will be in response from comfyui>": json.dumps(uploaded_image)[1:-1],
-    }
-    filled = template
-    for key, value in replacements.items():
-        filled = filled.replace(key, value)
-    unresolved = re.findall(r"<[^<>]+>", filled)
-    if unresolved:
-        raise ValueError(f"Unresolved workflow placeholders: {sorted(set(unresolved))}")
-    graph = json.loads(filled)
-    if not isinstance(graph, dict) or not graph:
-        raise ValueError("Workflow template did not produce an API-format graph")
-    return graph
-
-
 def main() -> None:
-    template = load_template()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     for index, job in enumerate(JOBS, 1):
         validate_job(job)
@@ -149,9 +103,24 @@ def main() -> None:
         print(f"[{index}/{len(JOBS)}] LTX-2.3 image-to-video: {job['name']}")
         print(f"  Model: {SUPPORTED_MODELS[job['model']]} [{job['model']}]")
         uploaded = api.upload_image(SERVER_URL, source, subfolder="ai-agent-ltx23")
-        workflow = fill_workflow(template, job, uploaded, seed)
-        # LTX node 132 is the distilled LoRA and stays enabled. Node 184 is explicitly optional.
-        api.set_optional_lora_enabled(workflow, "184", job.get("use_lora", True))
+        # The module fills the workflow placeholders. LTX node 132 is the distilled LoRA and stays
+        # enabled; use_lora toggles only node 184 ("Optional LoRAs").
+        workflow = build_image_to_video(
+            {
+                "prompt": job["prompt"],
+                "negative_prompt": job["negative_prompt"],
+                "duration_seconds": float(job["duration_seconds"]),
+                "model": job["model"],
+                "seed": seed,
+                "use_lora": job.get("use_lora", True),
+                "image": uploaded,
+                "now": datetime.now(),
+            }
+        ).graph
+        # The job's width and height are required fields (task-routing.json); the module's default
+        # is 1280x720. Only a different size changes the EmptyImage node (111).
+        if (job["width"], job["height"]) != (LTX_SIZE["width"], LTX_SIZE["height"]):
+            workflow["111"]["inputs"].update(width=job["width"], height=job["height"])
         prompt_id = api.queue_prompt(SERVER_URL, workflow)
         print(f"  Queued: {prompt_id}")
         outputs = api.wait_for_outputs(

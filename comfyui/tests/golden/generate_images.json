@@ -1,0 +1,576 @@
+{
+ "flux-default": [
+  {
+   "91": {
+    "inputs": {
+     "samples": [
+      "106",
+      0
+     ],
+     "vae": [
+      "94",
+      0
+     ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+     "title": "VAE Decode"
+    }
+   },
+   "93": {
+    "inputs": {
+     "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+     "type": "flux2",
+     "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+     "title": "Load CLIP"
+    }
+   },
+   "94": {
+    "inputs": {
+     "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+     "title": "Load VAE"
+    }
+   },
+   "95": {
+    "inputs": {
+     "text": "A cinematic landscape with natural lighting and detailed atmospheric depth.",
+     "clip": [
+      "93",
+      0
+     ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+     "title": "Text"
+    }
+   },
+   "96": {
+    "inputs": {
+     "unet_name": "flux-2-klein-9b.safetensors",
+     "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+     "title": "Load Diffusion Model"
+    }
+   },
+   "97": {
+    "inputs": {
+     "width": 1328,
+     "height": 752,
+     "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+     "title": "Empty Flux 2 Latent"
+    }
+   },
+   "103": {
+    "inputs": {
+     "lora_name": "klein_snofs_v1_4.safetensors",
+     "strength_model": 1,
+     "model": [
+      "96",
+      0
+     ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+     "title": "Load LoRA"
+    }
+   },
+   "105": {
+    "inputs": {
+     "filename_prefix": "Flux-image/2026-01-02/0304",
+     "images": [
+      "91",
+      0
+     ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+     "title": "Save Image"
+    }
+   },
+   "106": {
+    "inputs": {
+     "seed": 123456789,
+     "steps": 4,
+     "cfg": 1,
+     "sampler_name": "euler",
+     "scheduler": "simple",
+     "denoise": 1,
+     "model": [
+      "103",
+      0
+     ],
+     "positive": [
+      "95",
+      0
+     ],
+     "negative": [
+      "107",
+      0
+     ],
+     "latent_image": [
+      "97",
+      0
+     ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+     "title": "KSampler"
+    }
+   },
+   "107": {
+    "inputs": {
+     "conditioning": [
+      "95",
+      0
+     ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+     "title": "ConditioningZeroOut"
+    }
+   }
+  }
+ ],
+ "flux-no-lora": [
+  {
+   "91": {
+    "inputs": {
+     "samples": [
+      "106",
+      0
+     ],
+     "vae": [
+      "94",
+      0
+     ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+     "title": "VAE Decode"
+    }
+   },
+   "93": {
+    "inputs": {
+     "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+     "type": "flux2",
+     "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+     "title": "Load CLIP"
+    }
+   },
+   "94": {
+    "inputs": {
+     "vae_name": "flux2-vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+     "title": "Load VAE"
+    }
+   },
+   "95": {
+    "inputs": {
+     "text": "A cinematic landscape with natural lighting and detailed atmospheric depth.",
+     "clip": [
+      "93",
+      0
+     ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+     "title": "Text"
+    }
+   },
+   "96": {
+    "inputs": {
+     "unet_name": "flux-2-klein-9b.safetensors",
+     "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+     "title": "Load Diffusion Model"
+    }
+   },
+   "97": {
+    "inputs": {
+     "width": 1328,
+     "height": 752,
+     "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+     "title": "Empty Flux 2 Latent"
+    }
+   },
+   "103": {
+    "inputs": {
+     "lora_name": "klein_snofs_v1_4.safetensors",
+     "strength_model": 1,
+     "model": [
+      "96",
+      0
+     ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+     "title": "Load LoRA"
+    }
+   },
+   "105": {
+    "inputs": {
+     "filename_prefix": "Flux-image/2026-01-02/0304",
+     "images": [
+      "91",
+      0
+     ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+     "title": "Save Image"
+    }
+   },
+   "106": {
+    "inputs": {
+     "seed": 123456789,
+     "steps": 4,
+     "cfg": 1,
+     "sampler_name": "euler",
+     "scheduler": "simple",
+     "denoise": 1,
+     "model": [
+      "96",
+      0
+     ],
+     "positive": [
+      "95",
+      0
+     ],
+     "negative": [
+      "107",
+      0
+     ],
+     "latent_image": [
+      "97",
+      0
+     ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+     "title": "KSampler"
+    }
+   },
+   "107": {
+    "inputs": {
+     "conditioning": [
+      "95",
+      0
+     ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+     "title": "ConditioningZeroOut"
+    }
+   }
+  }
+ ],
+ "krea2-default": [
+  {
+   "1": {
+    "inputs": {
+     "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+     "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+     "title": "Load Diffusion Model"
+    }
+   },
+   "2": {
+    "inputs": {
+     "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+     "type": "krea2",
+     "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+     "title": "Load CLIP"
+    }
+   },
+   "3": {
+    "inputs": {
+     "lora_name": "MysticXXX_KREA2_v3.safetensors",
+     "strength_model": 1,
+     "model": [
+      "1",
+      0
+     ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+     "title": "Load LoRA"
+    }
+   },
+   "4": {
+    "inputs": {
+     "text": "A cinematic landscape with natural lighting and detailed atmospheric depth.",
+     "clip": [
+      "2",
+      0
+     ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+     "title": "Positive"
+    }
+   },
+   "5": {
+    "inputs": {
+     "text": "anime",
+     "clip": [
+      "2",
+      0
+     ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+     "title": "Negative"
+    }
+   },
+   "6": {
+    "inputs": {
+     "seed": 123456789,
+     "steps": 8,
+     "cfg": 1,
+     "sampler_name": "euler",
+     "scheduler": "simple",
+     "denoise": 1,
+     "model": [
+      "3",
+      0
+     ],
+     "positive": [
+      "4",
+      0
+     ],
+     "negative": [
+      "5",
+      0
+     ],
+     "latent_image": [
+      "7",
+      0
+     ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+     "title": "KSampler"
+    }
+   },
+   "7": {
+    "inputs": {
+     "width": 1328,
+     "height": 752,
+     "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+     "title": "Empty Latent Image"
+    }
+   },
+   "9": {
+    "inputs": {
+     "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+     "title": "Load VAE"
+    }
+   },
+   "10": {
+    "inputs": {
+     "samples": [
+      "6",
+      0
+     ],
+     "vae": [
+      "9",
+      0
+     ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+     "title": "VAE Decode"
+    }
+   },
+   "11": {
+    "inputs": {
+     "filename_prefix": "Krea2_turbo/2026-01-02/0304",
+     "images": [
+      "10",
+      0
+     ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+     "title": "Save Image"
+    }
+   }
+  }
+ ],
+ "krea2-no-lora-9x16": [
+  {
+   "1": {
+    "inputs": {
+     "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+     "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+     "title": "Load Diffusion Model"
+    }
+   },
+   "2": {
+    "inputs": {
+     "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+     "type": "krea2",
+     "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+     "title": "Load CLIP"
+    }
+   },
+   "3": {
+    "inputs": {
+     "lora_name": "MysticXXX_KREA2_v3.safetensors",
+     "strength_model": 1,
+     "model": [
+      "1",
+      0
+     ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+     "title": "Load LoRA"
+    }
+   },
+   "4": {
+    "inputs": {
+     "text": "A cinematic landscape with natural lighting and detailed atmospheric depth.",
+     "clip": [
+      "2",
+      0
+     ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+     "title": "Positive"
+    }
+   },
+   "5": {
+    "inputs": {
+     "text": "anime",
+     "clip": [
+      "2",
+      0
+     ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+     "title": "Negative"
+    }
+   },
+   "6": {
+    "inputs": {
+     "seed": 123456789,
+     "steps": 8,
+     "cfg": 1,
+     "sampler_name": "euler",
+     "scheduler": "simple",
+     "denoise": 1,
+     "model": [
+      "1",
+      0
+     ],
+     "positive": [
+      "4",
+      0
+     ],
+     "negative": [
+      "5",
+      0
+     ],
+     "latent_image": [
+      "7",
+      0
+     ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+     "title": "KSampler"
+    }
+   },
+   "7": {
+    "inputs": {
+     "width": 752,
+     "height": 1328,
+     "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+     "title": "Empty Latent Image"
+    }
+   },
+   "9": {
+    "inputs": {
+     "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+     "title": "Load VAE"
+    }
+   },
+   "10": {
+    "inputs": {
+     "samples": [
+      "6",
+      0
+     ],
+     "vae": [
+      "9",
+      0
+     ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+     "title": "VAE Decode"
+    }
+   },
+   "11": {
+    "inputs": {
+     "filename_prefix": "Krea2_turbo/2026-01-02/0304",
+     "images": [
+      "10",
+      0
+     ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+     "title": "Save Image"
+    }
+   }
+  }
+ ]
+}

@@ -3,6 +3,18 @@
   "version": "5.2.0",
   "note": "Skill-owned files: never edit in a project (comfyui skill).",
   "files": {
+    "comfyui_app/__init__.py": "5fb8cfe45c3cb97249aa768ab637ed970dfdcf98fb77d3ccbe61de01de5a9b4e",
+    "comfyui_app/background.py": "041604c2eac5b0433afea1ac5375e29b3a65b863a5ec3f315ee164783150ca7f",
+    "comfyui_app/capabilities.py": "aaa7c4f11d4bad5b707d701ce9ef30db8fd04d1619e9e7a5f6b8a6015ad4d7e8",
+    "comfyui_app/checks.py": "ff99a6c05679378f0c1f6193910d9dc842e83b29e3d7397dc662c0e047282638",
+    "comfyui_app/client.py": "b0cb527cd28c4321cc65c06c0e3aa8b7d4b85c9d0d6c23adddb4a1be4175a826",
+    "comfyui_app/config.py": "34f6a40a91b733df92e4e0ce725b986374af6486eab8b2481a9cceec90c54ef3",
+    "comfyui_app/errors.py": "9c7895de96e5655d45470583ab59344c9f2b09d6f70fdd2e10dacc1707e31449",
+    "comfyui_app/lora.py": "901cc8bdf8e3c637852fc18de08cc3774040cbe51c4e3a978f6c2b8936c217f4",
+    "comfyui_app/outputs.py": "4109f3959551f4efa8b0617b88268f2fde1e45128db32cfb279082b7f46bb1d4",
+    "comfyui_app/runner.py": "4874256f88f9f6693830dfcb732a8b6cb11d18ee00e8f5b4a99c7b792b2b46a5",
+    "comfyui_app/sizes.py": "ebec95bd8d3c845b7927540cf72f8d6f346ccff9d157da9627224c06cb1683a3",
+    "comfyui_app/testing.py": "5c72e2cd7d5915235e876cefb818bf55a78878e9d630f72dead110de556705f4",
     "comfyui_app/workflows/LTX23_Image2video.json": "82f5306f028ae314841832099f4f15070f6dcf46623440e7ae960d685657efb8",
     "comfyui_app/workflows/audio_yue2_text2music.json": "e5c57cfbe590695c9a0e83b6499e6371d05ce05243e5316dcb8e52ffd7cbfbb6",
     "comfyui_app/workflows/flux-2-image-edit.json": "a4c03be0a5d2ab614529292be32b9ef4a3b84e19acafce195cb243be459e188a",
@@ -10,7 +22,9 @@
     "comfyui_app/workflows/flux-image-edit.json": "a6dce1faf5e1cf05cfa6cdee494e7046874c08a3862facc399634d1e219ad6b0",
     "comfyui_app/workflows/flux.json": "6bd0881ad6e88a88e3eac35c7e5cf77d780fe0b991980502016cb862c1922ba9",
     "comfyui_app/workflows/krea2.json": "ef9e3684ec4e524b1880247dc8517ebb1c229155bb55e5542e7540cc22cd3688",
+    "comfyui_app/workflows.py": "62c41d19b6a95a034b5b749ff311ba3eade2a8139a62095868042fc141ebb8f9",
     "tests/fixtures/comfyui/builders.json": "49f7489c615dbaf492a53593ac4f61a7417a1b85e3dca7099b1ca47e33ac650e",
-    "tests/fixtures/comfyui/checks.json": "e424efe8830a0702d5e10ea85548e3112197a1273b82f89a3f367790458442ea"
+    "tests/fixtures/comfyui/checks.json": "e424efe8830a0702d5e10ea85548e3112197a1273b82f89a3f367790458442ea",
+    "tests/test_comfyui_app.py": "5168de3a2dbd7ce075d7510df0777ddc8531a4f50e3c28c3fc5078d7bb61ed6f"
   }
 }

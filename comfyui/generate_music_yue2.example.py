@@ -1,13 +1,20 @@
-"""YuE2 text-to-music runner for the bundled ComfyUI API workflow."""
+"""YuE2 text-to-music runner for the bundled ComfyUI API workflow.
+
+The graph is built by the app module (templates/app-py, comfyui_app.build_music); this runner keeps
+the job fields, defaults, task guard, prints and output handling.
+"""
 from __future__ import annotations
 
 import importlib.util
-import json
 import os
 import re
+import sys
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR / "templates" / "app-py"))
+
+from comfyui_app import build_music  # noqa: E402
 
 
 def load_module(name: str, filename: str):
@@ -77,25 +84,17 @@ def validate_job(job: dict) -> None:
 
 
 def load_workflow(job: dict, seed: int) -> dict:
-    graph = json.loads(WORKFLOW_PATH.read_text(encoding="utf-8"))
-    required_nodes = {"10", "33:15", "33:24", "33:25", "33:31", "33:34", "33:36", "33:37"}
-    missing = required_nodes - set(graph)
-    if missing:
-        raise ValueError(f"YuE2 workflow is missing required nodes: {sorted(missing)}")
-
-    graph["33:36"]["inputs"]["value"] = job["style"]
-    graph["33:37"]["inputs"]["value"] = job["lyrics"]
-    graph["33:34"]["inputs"]["seed"] = seed
-
-    planning = job.get("abc_planning", True)
-    mode = job.get("planning_mode", "full")
-    graph["33:31"]["inputs"]["value"] = planning
-    if planning:
-        graph["33:24"]["inputs"]["mode"] = mode
-        graph["33:25"]["inputs"]["mode"] = mode
-
-    graph["33:25"]["inputs"]["max_duration"] = job.get("max_duration", 120)
-    return graph
+    """The module's builder checks the workflow's nodes and sets the documented inputs."""
+    return build_music(
+        {
+            "style": job["style"],
+            "lyrics": job["lyrics"],
+            "abc_planning": job.get("abc_planning", True),
+            "planning_mode": job.get("planning_mode", "full"),
+            "max_duration_seconds": job.get("max_duration", 120),
+            "seed": seed,
+        }
+    ).graph
 
 
 def main() -> None:
