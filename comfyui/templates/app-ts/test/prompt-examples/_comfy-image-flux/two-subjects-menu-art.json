@@ -1,0 +1,24 @@
+{
+  "purpose": "a cover illustration for a cooking game's start screen",
+  "subjects": [
+    {
+      "label": "Joon",
+      "age": "19",
+      "facts": "Slim young man with messy dark hair and round glasses; wears a white cook's jacket with rolled sleeves; shy smile; Mira's younger brother"
+    },
+    {
+      "label": "Mira",
+      "age": "27",
+      "facts": "Woman with a sharp black bob; navy apron over a cream shirt; confident posture"
+    }
+  ],
+  "setting": "A tiny ramen kitchen with steaming pots and hanging lanterns.",
+  "scene": "The two cook side by side.",
+  "direction": "They hold a big bowl of ramen together and smile at the viewer.",
+  "framing": "square, both from the waist up",
+  "avoidTerms": [
+    "Dae",
+    "chapter",
+    "route"
+  ]
+}

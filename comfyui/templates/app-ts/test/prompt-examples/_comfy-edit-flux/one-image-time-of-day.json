@@ -1,0 +1,20 @@
+{
+  "purpose": "a variation of an existing visual-novel background",
+  "references": [
+    {
+      "role": "image 1",
+      "contributes": "the whole room, its layout and furniture",
+      "known": "A small ramen bar interior in warm daylight: a wooden counter with six stools, hanging lanterns, steamed-up windows."
+    }
+  ],
+  "subjects": [],
+  "setting": "A rainy harbour town.",
+  "scene": "The shop at closing time.",
+  "direction": "Make it late at night, with the lanterns glowing and rain on the windows.",
+  "framing": "wide landscape",
+  "avoidTerms": [
+    "Mira",
+    "Joon",
+    "chapter"
+  ]
+}

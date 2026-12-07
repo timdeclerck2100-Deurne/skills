@@ -1,0 +1,11 @@
+{
+  "purpose": "a menu loop for a cooking game",
+  "setting": "A busy ramen kitchen.",
+  "scene": "The main menu, before the game starts.",
+  "direction": "Upbeat, playful lo-fi with a gentle groove.",
+  "durationSeconds": 120,
+  "avoidTerms": [
+    "Dae",
+    "chapter"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "purpose": "a cleaner background for a game scene",
+  "references": [
+    {
+      "role": "image 1",
+      "contributes": "the layout of the street",
+      "known": "A harbour street with parked bicycles, crates and a closed shop front, daytime."
+    }
+  ],
+  "subjects": [],
+  "setting": "A harbour town.",
+  "scene": "Empty street.",
+  "direction": "Remove the bicycles and add soft evening fog.",
+  "framing": "wide landscape",
+  "avoidTerms": [
+    "Mira",
+    "Joon"
+  ]
+}

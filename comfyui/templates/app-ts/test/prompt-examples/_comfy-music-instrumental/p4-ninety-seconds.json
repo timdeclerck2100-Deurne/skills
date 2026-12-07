@@ -1,0 +1,13 @@
+{
+  "purpose": "a quiet scene underscore for a visual novel",
+  "setting": "A rainy harbour town at night. Tone: bittersweet and cosy for the 12-chapter route.",
+  "scene": "Two siblings share a late bowl of ramen after closing.",
+  "direction": "Soft and intimate, a little melancholy, slowly warming towards the end.",
+  "durationSeconds": 90,
+  "avoidTerms": [
+    "Mira",
+    "Joon",
+    "chapter",
+    "route"
+  ]
+}

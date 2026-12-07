@@ -1,0 +1,14 @@
+{
+  "purpose": "a background for a visual-novel scene",
+  "subjects": [],
+  "setting": "A rainy harbour town at night. Tone: bittersweet and cosy for the 12-chapter route.",
+  "scene": "Nobody is in the room; the shop has just closed.",
+  "direction": "The empty ramen bar interior at night, with steam still rising from the pots.",
+  "framing": "wide landscape, whole room visible",
+  "avoidTerms": [
+    "Mira",
+    "Joon",
+    "chapter",
+    "route"
+  ]
+}

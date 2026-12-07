@@ -1,0 +1,26 @@
+{
+  "purpose": "a short clip for a visual novel",
+  "firstFrame": {
+    "known": "A slim young man with round glasses in a white cook's jacket stirring a pot of broth in a small kitchen.",
+    "subjectLabels": [
+      "Joon"
+    ]
+  },
+  "subjects": [
+    {
+      "label": "Joon",
+      "age": "19",
+      "facts": "Slim, round glasses, white cook's jacket with rolled sleeves; shy; Mira's younger brother; dreams of opening his own shop (planning note: pays off in chapter 12)"
+    }
+  ],
+  "setting": "A tiny ramen kitchen at night. Tone: warm, for the 12-chapter route.",
+  "scene": "He tastes the broth.",
+  "direction": "He tastes the broth, thinks for a moment and smiles.",
+  "durationSeconds": 8,
+  "avoidTerms": [
+    "Mira",
+    "chapter",
+    "route",
+    "planning"
+  ]
+}

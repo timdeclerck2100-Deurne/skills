@@ -1,0 +1,17 @@
+{
+  "purpose": "an item illustration for a cooking game",
+  "subjects": [
+    {
+      "label": "Ramen bowl",
+      "facts": "Deep red kimchi broth with a soft egg, scallions, sesame seeds and thin pork slices; chipped blue-and-white ceramic bowl"
+    }
+  ],
+  "setting": "A wooden counter lit by a paper lantern.",
+  "scene": "The bowl has just been set down.",
+  "direction": "A close view of the bowl with a worn paper sign reading \"Open Tonight\" behind it.",
+  "framing": "square close-up",
+  "avoidTerms": [
+    "Mira",
+    "Dae"
+  ]
+}

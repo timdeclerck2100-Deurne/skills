@@ -1,0 +1,32 @@
+{
+  "purpose": "a costume change for a visual-novel character",
+  "references": [
+    {
+      "role": "image 1",
+      "contributes": "the character's face, hair and body",
+      "subjectLabel": "Mira",
+      "known": "A young woman with a sharp black bob and tired kind eyes in a navy apron."
+    },
+    {
+      "role": "image 2",
+      "contributes": "the dress to wear",
+      "known": null
+    }
+  ],
+  "subjects": [
+    {
+      "label": "Mira",
+      "age": "27",
+      "facts": "Wears the dress from the second picture instead of her work apron; plans to attend a wedding (planning note: she meets Dae there in chapter 5)"
+    }
+  ],
+  "setting": "A bright wedding hall.",
+  "scene": "Mira arrives at the hall.",
+  "direction": "She stands in the doorway smiling nervously.",
+  "framing": "tall portrait, whole body in frame",
+  "avoidTerms": [
+    "Dae",
+    "chapter",
+    "planning"
+  ]
+}

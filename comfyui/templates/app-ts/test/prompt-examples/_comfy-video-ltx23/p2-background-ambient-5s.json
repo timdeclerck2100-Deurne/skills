@@ -1,0 +1,16 @@
+{
+  "purpose": "an animated background",
+  "firstFrame": {
+    "known": "An empty ramen bar interior at night, lanterns glowing, steam rising from pots on the stove.",
+    "subjectLabels": []
+  },
+  "subjects": [],
+  "setting": "A rainy harbour town.",
+  "scene": "Nobody is there.",
+  "direction": "Steam curls upward and the lanterns sway very slightly.",
+  "durationSeconds": 5,
+  "avoidTerms": [
+    "Mira",
+    "Dae"
+  ]
+}

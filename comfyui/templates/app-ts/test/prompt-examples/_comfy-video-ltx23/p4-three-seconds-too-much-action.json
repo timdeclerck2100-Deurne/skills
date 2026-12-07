@@ -1,0 +1,28 @@
+{
+  "purpose": "a short looping clip for a visual novel",
+  "firstFrame": {
+    "known": "Mira stands behind the ramen counter in a navy apron, holding a wet cloth, warm lantern light behind her.",
+    "subjectLabels": [
+      "Mira"
+    ]
+  },
+  "subjects": [
+    {
+      "label": "Mira",
+      "age": "27",
+      "facts": "Korean-American woman in her twenties with a sharp black bob and tired kind eyes; wears a navy work apron over a cream shirt; Joon's older sister and Dae's former rival; secretly plans to leave town in chapter 9 (planning note: foreshadow with a packed bag); deeply loyal"
+    }
+  ],
+  "setting": "A small late-night ramen bar in a rainy harbour town, warm lanterns and steamed-up windows. Tone: bittersweet and cosy for the 12-chapter route, building slowly over 30 scenes.",
+  "scene": "Closing time.",
+  "direction": "She puts down the cloth, walks around the counter, picks up an umbrella, opens it, steps out into the rain and the camera circles her.",
+  "durationSeconds": 3,
+  "avoidTerms": [
+    "Joon",
+    "Dae",
+    "chapter",
+    "route",
+    "CR-12",
+    "reveal"
+  ]
+}

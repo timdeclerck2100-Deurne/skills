@@ -445,3 +445,12 @@ Recorded per phase. None changes a section 1 decision.
 - A missing required field is an `empty` issue. Non-string fields, an unknown kind, a bad `ctx` (background, avoidTerms, targets, roles), and an edit without `roles` are `config` errors (programmer input).
 - Warnings run on the kind's required fields only, once per code per field (avoid terms: once per term per field). Count issues are skipped for an empty field.
 - 59 shared fixture cases cover every code and a clean case per kind (`templates/shared-fixtures/checks.json`).
+
+**Phase 4 (prompt tasks)**
+- New guides `model-prompt-krea2-image.md` and `model-prompt-yue2-song.md` (skill root, copied into `prompts/supplied/comfyui/` by the sync script).
+- Six templates: the guide include, one job sentence ("The prompt is for {{purpose}}."), then labelled inputs (10–14 template words each). Unused optional inputs render as "(none)". `avoidTerms` and `background` never reach the model, which a test asserts on the stub requests.
+- Functions return `{ fields, status, issues, repaired, usage, ms }`, a superset of design 8.1 (`usage` and `ms` come from `runTask`). Wrong input shapes are `TypeError` before any request, as in the LLM module's tools.
+- Exports: `COMFY_PROMPT_TASKS` (object keyed `imageFlux`, `imageKrea2`, `edit`, `video`, `musicInstrumental`, `musicSong`), `COMFY_PROMPT_TASK_LIST` (array, for `TASKS`), and `comfyPromptVars(task, input)` for `renderPrompt` reviews.
+- Targets: instrumental sections are sized to duration (≤45 s → 3, ≤90 s → 4, else 5); song lyric lines target `max(4, round(d / 6))`.
+- `index.ts` exports the prompt tasks, so the TS module needs the LLM module (≥ 2.8.0) in the project. Python apps and manual-prompt-only flows have no LLM dependency in `checks`.
+- 22 examples (3–4 per task) cover P1–P4. Rendered prompts and the rule 11 review are in `designs/comfyui-app-module-v6.0-review/`; all six PASS (re-read by the coordinator).

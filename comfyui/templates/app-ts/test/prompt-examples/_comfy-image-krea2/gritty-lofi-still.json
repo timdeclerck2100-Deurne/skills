@@ -1,0 +1,20 @@
+{
+  "purpose": "a mood still for a visual-novel flashback",
+  "subjects": [
+    {
+      "label": "Dae",
+      "age": "30",
+      "facts": "Broad-shouldered man with a short beard and a scar through his left eyebrow; grey work jacket; tired eyes; Mira's rival (planning note: he betrays her in chapter 7)"
+    }
+  ],
+  "setting": "A harbour at dawn, wet concrete and fishing crates.",
+  "scene": "He waits alone by the water.",
+  "direction": "A raw, grainy lo-fi VHS look, harsh light, like an old home video.",
+  "framing": "wide portrait, waist up",
+  "avoidTerms": [
+    "Mira",
+    "chapter",
+    "betrays",
+    "planning"
+  ]
+}

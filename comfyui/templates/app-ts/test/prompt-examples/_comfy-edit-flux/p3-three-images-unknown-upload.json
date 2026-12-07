@@ -1,0 +1,45 @@
+{
+  "purpose": "a group scene for a visual novel",
+  "references": [
+    {
+      "role": "image 1",
+      "contributes": "Mira's face, hair and build",
+      "subjectLabel": "Mira",
+      "known": "A young woman with a sharp black bob, tired kind eyes, navy apron over a cream shirt, standing straight."
+    },
+    {
+      "role": "image 2",
+      "contributes": "Joon's face, hair and glasses",
+      "subjectLabel": "Joon",
+      "known": "A slim young man with messy dark hair and round glasses in a white cook's jacket."
+    },
+    {
+      "role": "image 3",
+      "contributes": "the place the scene happens in",
+      "known": null
+    }
+  ],
+  "subjects": [
+    {
+      "label": "Mira",
+      "age": "27",
+      "facts": "Now wears a grey raincoat with the hood down and a red scarf, no apron; holds a closed umbrella"
+    },
+    {
+      "label": "Joon",
+      "age": "19",
+      "facts": "Now wears a yellow rain poncho over his jacket; carries a paper bag of groceries"
+    }
+  ],
+  "setting": "A rainy harbour street at dusk. Tone: bittersweet for the 12-chapter route.",
+  "scene": "The siblings walk home after the shop closes.",
+  "direction": "Put both of them side by side in the place from the third picture, walking towards the camera.",
+  "framing": "wide landscape, both in full view",
+  "avoidTerms": [
+    "Dae",
+    "chapter",
+    "route",
+    "CR-12"
+  ],
+  "background": "none"
+}

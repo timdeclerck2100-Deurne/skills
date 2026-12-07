@@ -1,0 +1,14 @@
+{
+  "purpose": "the ending of a visual novel",
+  "setting": "A rainy harbour town at night. Tone: bittersweet and cosy for the 12-chapter route.",
+  "scene": "Mira leaves town on the morning train while Joon watches from the platform (planning note: ending B).",
+  "direction": "A warm, hopeful pop ballad in English with a female voice, about leaving home and being missed.",
+  "durationSeconds": 90,
+  "avoidTerms": [
+    "Mira",
+    "Joon",
+    "chapter",
+    "route",
+    "ending B"
+  ]
+}

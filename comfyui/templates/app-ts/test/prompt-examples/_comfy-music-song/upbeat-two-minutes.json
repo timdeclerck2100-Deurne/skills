@@ -1,0 +1,11 @@
+{
+  "purpose": "the title screen of a cooking game",
+  "setting": "A cheerful ramen kitchen.",
+  "scene": "The opening title.",
+  "direction": "Bright indie pop in English, male voice, about stirring a pot and sharing a meal.",
+  "durationSeconds": 120,
+  "avoidTerms": [
+    "Dae",
+    "chapter"
+  ]
+}

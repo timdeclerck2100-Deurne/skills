@@ -1,0 +1,11 @@
+{
+  "purpose": "a short reveal sting",
+  "setting": "A tense moment at the harbour.",
+  "scene": "A letter is opened.",
+  "direction": "Sudden, suspenseful, ends unresolved.",
+  "durationSeconds": 30,
+  "avoidTerms": [
+    "Mira",
+    "reveal"
+  ]
+}

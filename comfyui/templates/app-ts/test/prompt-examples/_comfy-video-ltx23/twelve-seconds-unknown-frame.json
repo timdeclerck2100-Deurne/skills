@@ -1,0 +1,17 @@
+{
+  "purpose": "a menu loop for a cooking game",
+  "firstFrame": {
+    "known": null,
+    "subjectLabels": []
+  },
+  "subjects": [],
+  "setting": "A rainy harbour town at night.",
+  "scene": "A closed ramen bar with lanterns.",
+  "direction": "Steam drifts from the vents, rain falls on the lantern light and the camera slowly pushes in towards the door.",
+  "durationSeconds": 12,
+  "avoidTerms": [
+    "Mira",
+    "Joon",
+    "chapter"
+  ]
+}

@@ -79,3 +79,23 @@ export {
   type CheckIssue,
   type CheckCode,
 } from './checks';
+export {
+  writeImagePrompt,
+  writeEditPrompt,
+  writeVideoPrompt,
+  writeMusicPrompt,
+  comfyPromptVars,
+  COMFY_PROMPT_TASKS,
+  COMFY_PROMPT_TASK_LIST,
+  type ComfyPromptTaskName,
+  type ImagePromptInput,
+  type EditPromptInput,
+  type VideoPromptInput,
+  type MusicPromptInput,
+  type PromptSubject,
+  type PromptReference,
+  type PromptResult,
+  type PromptField,
+  type InstrumentalFields,
+  type SongFields,
+} from './prompt-tasks';

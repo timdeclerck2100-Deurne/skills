@@ -1,0 +1,11 @@
+{
+  "purpose": "the credits scene of a visual novel",
+  "setting": "A quiet night at the harbour.",
+  "scene": "The shop lights go out one by one.",
+  "direction": "A gentle lullaby in Korean for a soft female voice and a guitar.",
+  "durationSeconds": 60,
+  "avoidTerms": [
+    "Mira",
+    "chapter"
+  ]
+}
