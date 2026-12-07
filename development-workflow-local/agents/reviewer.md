@@ -65,6 +65,14 @@ On a verification leaf, check first that "run it like the user" passed on the re
 
    Don't ask for stricter validation of model output than the bands. On a verification leaf, read the saved samples in `.tmp/M<n>.V/samples/` yourself; a content defect reported as passing is MAJOR.
 
+7. **ComfyUI** (when the app uses it, `references/comfyui.md` → Review checklist). Each of these is MAJOR:
+   - an edited, missing or extra module file, or an edited `_comfy-*` prompt or example (the audit compares with the module's `MANIFEST.json`);
+   - a workflow graph built by hand, or a ComfyUI call outside the module;
+   - a prompt ID not persisted before waiting;
+   - retry attempts not from the risk level, or a retry loop of the app's own;
+   - background policy in a prompt instead of code from `AGENTS.md`;
+   - a prompt submitted to `runJob` without `validateSubmittedPrompt`, a used prompt task missing from `TASKS`, or a fallback prompt after an LLM failure.
+
 ## Design fidelity (only when `design_contract.md` exists)
 
 For leaves with **Screens** and for verification leaves, apply the skill's `references/design.md` §8. Each of these is MAJOR: an owned screen without a comparison row; a correction row or a value outside tolerance; screens merged, split or moved against the screen map; hard-coded values instead of contract tokens or a hand-built control where a mapped primitive exists; sample art, sample text or invented metrics shipped; a design conflict resolved inside the leaf. Open the baseline and the app capture for at least one row per screen (more when a row looks doubtful) and judge the contract's qualitative items yourself; don't trust the ledger alone. Real-data differences listed in the ledger are not findings. On a plan or contract review, check the contract against `references/planning.md` (or `references/project-start.md` → Step 1D).

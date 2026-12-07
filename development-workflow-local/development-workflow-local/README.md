@@ -1,4 +1,4 @@
-# development-workflow-local (v2.17)
+# development-workflow-local (v2.18)
 
 Development workflow for local AI models with a 120k-token context, based on `development-workflow` v3.9. For new projects started from Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `AGENTS.md`).
 
@@ -27,6 +27,7 @@ What's different from `development-workflow`:
 - `references/planning.md`: small leaves, designing to the risk level, testing strategy, leaf splits
 - `references/design.md`: design sources (design document, visual reference): the design contract, screen map, measures, baselines, comparison and review
 - `references/llm.md`: the shared LLM module and the LLM rules (tolerant validation, one repair, prompt checks, content review)
+- `references/comfyui.md`: apps that use ComfyUI: the comfyui skill's app module copied unchanged, prompt tasks, prompt-ID persistence, review checklist
 - `references/testing.md`, `lan.md`, `change-requests.md`: as in v3.9 (change requests produce only S leaves); testing uses the module's HTTP stub and prompt-check script
 - `scripts/workflow-audit.mjs`: milestone audit; also flags non-S leaves, milestones over about 12 leaves, agent files without a `model:` line, and (v2.0) edits to the shared LLM module, model calls outside it, and AI tasks without a prompt template or example set
 - `templates/`: `project_start.md`, `dev_plan.md`, `milestone.md`, `release_gate.md`, `current_task.md`, `history.md`, `change_request.md`, `design_contract.md`, `research_package.md`

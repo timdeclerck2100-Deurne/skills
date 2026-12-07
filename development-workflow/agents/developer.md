@@ -39,6 +39,10 @@ Implement the current leaf. Read the real code first; plans can be out of date. 
   - **Prompts:** one task per call; send only the needed facts with short labels, never IDs or whole records; never fix a model problem by adding prompt rules. Write the template for the model, not for the reviewer (rule 11): no mention of techniques, pipelines, settings, inputs or tasks that don't apply to this call, no restated code checks or project policy, no override or precedence lists. Include a supplied guide only when it fits the task as it stands; otherwise return a `QUESTION:`. Save the rendered prompt of every new or changed task to `.tmp/<leaf>/prompts/<task>.md` and read it as the model will.
   - **Unit tests** stub the HTTP boundary with `createLlmStub` and never assert exact model output.
   - **At milestone verification,** run `npx tsx scripts/llm-prompt-check.ts <changed tasks> --out .tmp/M<n>.V`, read every sample it saves and review it against rule 10. A content defect is a defect even when the output is valid; small variations within the bands are not.
+- When the app uses ComfyUI, follow `references/comfyui.md`:
+  - **Copy and use the comfyui skill's app module** (`templates/app-ts` or `app-py`) unchanged, as its README says, in the first leaf that needs it. Never edit its files, the `_comfy-*` prompts or their examples.
+  - **ComfyUI only through the module:** no hand-built graphs, no direct `fetch`/`urllib` to ComfyUI. Persist the prompt ID from `onPromptId` before waiting. Retry attempts come from the risk level and `background` ('none' | 'greenscreen') from `AGENTS.md`, set in code, never in a prompt.
+  - **Prompts:** take the prompt tasks from `COMFY_PROMPT_TASKS` into `TASKS`; write `purpose` and select the subjects per request. Run review and manual prompts through `validateSubmittedPrompt` before `runJob`. An LLM failure is *failed* with **Retry**, no fallback prompt. A needed module change is a question for the user.
 - If a missing design decision blocks you, stop and recommend `architect` or `planner`.
 
 ## Design contract (only when `design_contract.md` exists)

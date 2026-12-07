@@ -1,14 +1,14 @@
 ---
 name: development-workflow-local
-description: Development workflow for local AI models with a 120k-token context (v2.17, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
+description: Development workflow for local AI models with a 120k-token context (v2.18, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
 compatibility: OpenCode 1.x agents with local models; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "2.17"
+  version: "2.18"
   based-on: "development-workflow 3.9"
 ---
 
-# Development Workflow — Local AI v2.17
+# Development Workflow — Local AI v2.18
 
 The goal is working, simple code delivered by local models that have a limited context (about 120k tokens). Three rules make that work and override anything else in this skill:
 
@@ -52,6 +52,10 @@ When the app calls a language model, follow `references/llm.md`:
 - **JSON the Open WebUI way.** Structured answers are read from the first `{` to the last `}` and checked against the task's schema.
 - Code enforces what code can; one task per call; only the needed context; a small schema; short prompts in one template per task; one request at a time per model server; no automatic retries; one repair only for a completed, non-empty invalid answer, then *failed* with **Retry**; logs never hold generated content.
 - Milestone verification runs the prompt-check script and a content review of real samples.
+
+## ComfyUI integration
+
+When the app generates images, video or music through ComfyUI, follow `references/comfyui.md`: Foundation (or the first leaf that needs it) copies the comfyui skill's app module (`templates/app-ts` or `app-py`) unchanged; every ComfyUI call goes through it (no hand-built graphs, no direct requests); the app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy from `AGENTS.md`, never from prompts; prompt tasks come from `COMFY_PROMPT_TASKS`; review and manual prompts go through `validateSubmittedPrompt`. Compatibility: comfyui app module 6.x needs LLM module ≥ 2.8.0 (supplied includes and `runExample`).
 
 ## Design sources
 

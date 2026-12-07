@@ -1,3 +1,29 @@
+# development-workflow-local v2.18
+
+## Why
+
+The ComfyUI skill 6.0 ships an app module (`templates/app-ts`, `templates/app-py`) with graph builders, a stateless runner, output validation and prompt tasks. Apps that bypass it rebuild graphs by hand, call ComfyUI directly, lose prompt IDs on restart and write image prompts in templates of their own. development-workflow-local now says how projects use the module and checks that nobody edits it.
+
+## What changed
+
+- **New `references/comfyui.md`:**
+  - The first leaf that needs ComfyUI copies the app module unchanged; module files and `_comfy-*` prompts and examples are never edited in a project.
+  - All ComfyUI calls go through the module: no hand-built graphs, no direct `fetch`/`urllib`.
+  - The app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy (`none` / `greenscreen`) from `AGENTS.md`, set in code, never in prompts.
+  - Prompt tasks come from `COMFY_PROMPT_TASKS` into `TASKS`; the app writes `purpose` and selects subjects per request; review and manual prompts go through `validateSubmittedPrompt`; an LLM failure is *failed* with **Retry**, no fallback.
+  - A needed module change is a question for the user and a new comfyui skill version.
+  - Compatibility: comfyui app module 6.x needs LLM module ≥ 2.8.0. Includes Planning and a MAJOR review checklist.
+- **`references/llm.md`:** one line: `_comfy-*` tasks are skill-owned like `_tool-*`.
+- **SKILL.md, README:** version, a ComfyUI integration section pointing to `references/comfyui.md`.
+- **Agents:** developer copies and uses the module; reviewer flags MAJOR edited module files, hand-built graphs, ComfyUI calls outside the module, prompt ID not persisted before waiting, policy in prompts, `_comfy-*` edits and prompts submitted without `validateSubmittedPrompt`; planner plans media leaves around the module; auditor lists the manifest check.
+- **`workflow-audit.mjs`:** compares project copies of the module with the `MANIFEST.json` that travels with them (`src/lib/comfyui/` and any `comfyui_app/`, including nested Python packages) and reports edited or missing files as `comfyui-module-edited`. It needs no path to the comfyui skill. Projects without the module get no findings.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. The shared LLM module is unchanged. Projects that already use ComfyUI: copy the comfyui skill's app module as its README says and replace hand-built graphs and direct calls with it in the next leaf that touches ComfyUI; until then the audit reports nothing, because there is no manifest.
+
+---
+
 # development-workflow-local v2.17
 
 ## Why

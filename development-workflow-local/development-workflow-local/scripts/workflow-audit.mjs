@@ -272,6 +272,35 @@ if (exists("prompts/supplied")) {
   if (problems.length) add("judgement", "llm-supplied-instructions", `supplied LLM instructions must stay verbatim copies listed with their sha256 in SOURCE.md (llm.md): ${problems.slice(0, 5).join("; ")}`);
 }
 
+// ---- ComfyUI app module (references/comfyui.md) ----------------------------
+// The module's MANIFEST.json travels with the copy (src/lib/comfyui/ for TypeScript, comfyui_app/ for
+// Python) and lists every skill-owned file with its sha256, relative to the folder that contains the
+// manifest's top folder (the project root for TypeScript, the folder holding comfyui_app/ for Python).
+{
+  const manifests = walkFiles(root, [".json"], new Set([...SKIP, ".venv", "venv", "__pycache__"]))
+    .map((f) => path.relative(root, f).split(path.sep).join("/"))
+    .filter((f) => /(^|\/)src\/lib\/comfyui\/MANIFEST\.json$/.test(f) || /(^|\/)comfyui_app\/MANIFEST\.json$/.test(f));
+  const comfyProblems = [];
+  for (const m of manifests) {
+    const base = m.endsWith("src/lib/comfyui/MANIFEST.json") ? m.slice(0, -"src/lib/comfyui/MANIFEST.json".length) : m.slice(0, -"comfyui_app/MANIFEST.json".length);
+    let listed;
+    try { listed = JSON.parse(read(m) || "").files; } catch { listed = null; }
+    if (!listed || typeof listed !== "object") { comfyProblems.push(`${m}: unreadable manifest`); continue; }
+    for (const [rel, want] of Object.entries(listed)) {
+      const abs = path.join(root, base, rel);
+      if (!fs.existsSync(abs)) { comfyProblems.push(`${base}${rel} (missing)`); continue; }
+      const got = crypto.createHash("sha256").update(fs.readFileSync(abs)).digest("hex");
+      if (got !== String(want).toLowerCase()) comfyProblems.push(`${base}${rel} (changed)`);
+    }
+  }
+  metrics.comfyuiModules = manifests.length;
+  metrics.comfyuiModuleChanged = comfyProblems.length;
+  if (comfyProblems.length) {
+    add("judgement", "comfyui-module-edited",
+      `ComfyUI app module files differ from their MANIFEST.json: ${comfyProblems.slice(0, 6).join(", ")}${comfyProblems.length > 6 ? ` (+${comfyProblems.length - 6} more)` : ""} → restore them, or move the change into the comfyui skill as a new version (references/comfyui.md)`);
+  }
+}
+
 // ---- Design sources (references/design.md) --------------------------------
 {
   const contract = read("design_contract.md");

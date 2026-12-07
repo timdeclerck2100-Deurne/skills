@@ -40,6 +40,10 @@ Implement the current leaf. Every leaf is small (S): one slice, 2–4 criteria, 
   - **Prompts:** one task per call; send only the needed facts with short labels, never IDs or whole records; never fix a model problem by adding prompt rules.
   - **Unit tests** stub the HTTP boundary with `createLlmStub` and never assert exact model output.
   - **At milestone verification,** run `npx tsx scripts/llm-prompt-check.ts <changed tasks> --out .tmp/M<n>.V`, read every sample it saves and review it against rule 10. A content defect is a defect even when the output is valid; small variations within the bands are not.
+- When the app uses ComfyUI, follow `references/comfyui.md`:
+  - **Copy and use the comfyui skill's app module** (`templates/app-ts` or `app-py`) unchanged, as its README says, in the first leaf that needs it. Never edit its files, the `_comfy-*` prompts or their examples.
+  - **ComfyUI only through the module:** no hand-built graphs, no direct `fetch`/`urllib` to ComfyUI. Persist the prompt ID from `onPromptId` before waiting. Retry attempts come from the risk level and `background` ('none' | 'greenscreen') from `AGENTS.md`, set in code, never in a prompt.
+  - **Prompts:** take the prompt tasks from `COMFY_PROMPT_TASKS` into `TASKS`; write `purpose` and select the subjects per request. Run review and manual prompts through `validateSubmittedPrompt` before `runJob`. An LLM failure is *failed* with **Retry**, no fallback prompt. A needed module change is a question for the user.
 - If a missing design decision blocks you, stop and recommend `architect` or `planner`.
 - If the leaf turns out bigger than S (many more files, a second feature, an open design decision), stop early: return `BLOCKED` with what you did, what's left, and "leaf too big" so the planner can split it. Don't push through on a full context.
 

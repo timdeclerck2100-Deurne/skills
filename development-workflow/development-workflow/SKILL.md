@@ -1,13 +1,13 @@
 ---
 name: development-workflow
-description: Milestone-driven development workflow (v3.26) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
+description: Milestone-driven development workflow (v3.27) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
 compatibility: OpenCode 1.x agents; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.26"
+  version: "3.27"
 ---
 
-# Development Workflow v3.26
+# Development Workflow v3.27
 
 The goal is working, simple code delivered with as few steps as the work actually needs. Every rule here should either prevent a real defect or save time. If a step adds neither, skip it.
 
@@ -50,6 +50,10 @@ When the app itself calls a language model, follow `references/llm.md`:
 - **Prompts are written for the model.** A template holds only what this call needs: no techniques, pipelines, settings or tasks that don't apply, no restated code checks or project policy, no override or caveat lists. The rendered prompt of each new or changed task is saved and read as the model gets it (`references/llm.md` rule 11).
 - Code enforces what code can; one task per call; only the needed context; a small schema; short prompts in one template per task; one request at a time per model server; no automatic retries; one repair only for a completed, non-empty invalid answer, then *failed* with **Retry**; logs never hold generated content.
 - At milestone verification, `scripts/llm-prompt-check.ts` checks prompt validity against the real model, and one real output per task is saved and reviewed for content (grounded, consistent, clean, complete, not repetitive, fit for use).
+
+## ComfyUI integration
+
+When the app generates images, video or music through ComfyUI, follow `references/comfyui.md`: the first leaf that needs it copies the comfyui skill's app module (`templates/app-ts` or `app-py`) unchanged; every ComfyUI call goes through it (no hand-built graphs, no direct requests); the app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy from `AGENTS.md`, never from prompts; prompt tasks come from `COMFY_PROMPT_TASKS`; review and manual prompts go through `validateSubmittedPrompt`. Compatibility: comfyui app module 6.x needs LLM module ≥ 2.8.0 (supplied includes and `runExample`).
 
 ## Design sources
 

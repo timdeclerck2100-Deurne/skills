@@ -63,6 +63,7 @@ You check how a closed milestone was carried out against the `development-workfl
   - verification that was skipped or limited;
   - excessive splits or retesting;
   - an edited shared LLM module, or model calls outside it;
+  - ComfyUI module files that differ from their `MANIFEST.json` (edited, missing; `comfyui-module-edited`);
   - anything where an automatic fix could undo a user decision.
 
   When unsure, it's JUDGEMENT.

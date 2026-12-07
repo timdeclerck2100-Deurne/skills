@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This project uses the `development-workflow` skill (v3.26). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file.
+This project uses the `development-workflow` skill (v3.27). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file.
 
 ## Risk level
 
@@ -15,6 +15,10 @@ Plain HTTP on a trusted LAN: the app works from any device on the network at `ht
 ## LLM integration
 
 <Only if the app calls a language model.> Follow the skill's `references/llm.md`. All model calls go through the shared module `src/lib/llm/`, copied unchanged from the skill's `templates/local-llm/` and never edited here. The module's shared tools (`askQuestions`, `compactConversation`, `routeIntent`, …) are used where they fit, never rebuilt as project tasks; titles and follow-up suggestions only when the spec asks, `rememberFacts` only with spec approval. AI tasks and their settings: `src/ai/tasks.ts`; prompt templates: `prompts/<task>.md`; supplied instructions (only if a skill library such as ComfyUI provides prompt guides for the app's model calls): `prompts/supplied/<library>/`, verbatim, listed in its `SOURCE.md`; example inputs for prompt checks: `test/prompt-examples/<task>/`; prompt checks: `npx tsx scripts/llm-prompt-check.ts <tasks> --out .tmp/M<n>.V`, content-review samples in `.tmp/M<n>.V/samples/`. Model server: <URL>, model: <id>, API key: <only if the server requires one: `LLM_API_KEY` / the app's settings — else "none">, set in <.env / the app's settings>; no model-specific code. Max output tokens, the thinking budget, the timeout and the repair policy are set only centrally in the module (`LLM_*` settings / `configureLlm`), never per task. Thinking is always on; sampling (temperature, top_p, top_k, min_p) is set on llama-server, never in the app. Sentence, word and item counts are targets: within ±30% accepted, within ±60% accepted with a warning, beyond that invalid.
+
+## ComfyUI integration
+
+<Only if the app uses ComfyUI.> Follow the skill's `references/comfyui.md`. All ComfyUI calls go through the comfyui skill's app module, copied unchanged and never edited here. Retry attempts per job: <N, from the risk level; 1 = none>. Background policy: <none | greenscreen>.
 
 ## Design sources
 
