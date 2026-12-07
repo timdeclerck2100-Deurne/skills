@@ -1,6 +1,6 @@
 # AGENTS.md (local AI)
 
-This project uses the `development-workflow` skill (v3.25). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file.
+This project uses the `development-workflow` skill (v3.26). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file.
 
 ## Who you are
 
@@ -175,7 +175,7 @@ Every implementation milestone ends with `M<n>.S`, then `M<n>.V`, then the audit
    1. Run it like the user: fresh start with the README's commands (dev and built), at the LAN address, Test instance data and port; create, save and reopen one thing; the milestone's main flow once.
    2. Full suite once, coverage of the milestone's changed files >= 75%.
    3. The browser and live checks the checklist names.
-   4. If the app uses a model: prompt checks with `npx tsx scripts/llm-prompt-check.ts <changed tasks> --out .tmp/M<n>.V` and the content review of every saved sample (`references/llm.md` rules 9–10).
+   4. If the app uses a model: prompt checks with `npx tsx scripts/llm-prompt-check.ts <changed tasks> --out .tmp/M<n>.V` the content review of every saved sample, and a read of each changed task's rendered prompt in `.tmp/M<n>.V/prompts/` (`references/llm.md` rules 9–11).
    5. Any extra check the milestone plan flagged.
    6. With a design contract, **last**: the page-for-page comparison of every screen the milestone owns at its contract viewports, reusing baselines from `.tmp/M<n>-reference/` with fresh app captures (`references/design.md` §5–§6). A later fix re-compares the screens it touched.
 

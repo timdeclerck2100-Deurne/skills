@@ -20,11 +20,12 @@ Every app uses the same, proven model access: the skill's `templates/local-llm/`
 - **Migration of an existing app:** code that still calls the model server itself wraps those calls in `withModelServerSlot(url, fn)`, so old and new callers share the module's one-request-at-a-time queue. Those uses disappear when the migration is done.
 - **All model calls go through it:** `runTask` for generation, `streamChatTask` for chat UIs, the shared tools (below) for the steps they cover, `checkLlmHealth` for the settings page. No other file imports `ai` or `@ai-sdk/*` (not even for types: `ModelMessage` comes from `@/lib/llm`), creates a model client, or calls `/v1/chat/completions`.
 - **Project code owns only:** the task definitions in `src/ai/tasks.ts`, the templates in `prompts/`, the example sets in `test/prompt-examples/`, and the feature code that builds each task's input facts and uses the result.
-- **Supplied instructions (optional).** A skill library may ship complete, validated prompt guides for the app's own model calls, such as the ComfyUI skill's `krea2-system-prompt-reference.md` for writing image prompts:
+- **Supplied instructions (optional).** A skill library may ship complete, validated prompt guides for the app's own model calls, such as the ComfyUI skill's `model-prompt-*.md` guides (5.2+) for writing image, edit, video and music prompts:
   - **Placement:** copied byte for byte to `prompts/supplied/<library>/`, with a `SOURCE.md` naming the library, its version and the original paths, plus one `| <file> | <sha256> |` row per file.
   - **Use:** included in a task template with `{{> supplied/<library>/<file>}}`, which the module inserts verbatim.
   - **Never** edited, shortened, paraphrased or split into rules of our own; an update is a fresh copy from a newer library version.
   - Include the guide written for the model (the library's system prompt for the task), plus any file it says to follow. Leave out files written for agents or scripts (routing, workflows, job schemas): the app's own integration code (e.g. its ComfyUI client) uses those, not the model.
+  - **Only a guide that fits this task as it stands.** A guide that also covers other tasks, workflows, post-processing pipelines, settings the app doesn't use, or tells the reader to open files or run tools is written for an agent, not for this model. Don't include it and don't neutralise parts of it with override or "precedence" lines in the template: that puts the unwanted concepts in front of the model twice. Ask the user (a `QUESTION:`) whether the library can ship a model-facing guide for exactly this task; until then the task uses its own template (rule 11).
   - Apps without such a library have no `prompts/supplied/` folder.
 - **Model server settings:** URL, model id and context per request come from the environment or the app's settings (`configureLlm`), read server-side. Other server-side credentials of the app go into `protectedStrings` through `configureLlm` (never per task, never sent to the model), so the module rejects any answer that contains them. A settings page lists the server's models with `listModels({ baseURL, apiKey })` before a model is chosen, and checks the saved choice with `checkLlmHealth()`. The server URL never contains a user name or password. An **API key is optional**: only when the server requires one (`LLM_API_KEY`, or an optional field in the app's settings). It's stored server-side, never logged, never hard-coded and never sent to the browser in full.
 
@@ -97,6 +98,15 @@ The module ships ready-made AI steps (since v2.8.0). Where one fits, the app use
     - **Fit for use:** the person who receives it could act on it as is (for apps whose output feeds another process, e.g. a planning package: that process could start from it).
 
     Each failed item is a defect with the sample as the reproducing input: fix it through code (rules, assembly, context) first, then the template; add the input to the task's example set. Small variations in length, wording or order within the bands are not content defects. For apps whose AI output is mostly structured data shown in the UI, the list applies to what the user sees.
+11. **Write the prompt for the model, not for the developer or reviewer.** The model sees only the rendered system prompt and user message; it knows nothing about the app, its plan, its CRs, its skills or other tasks.
+    - **Only what this task needs** to turn these inputs into this output: the job in one or two sentences, the few rules that shape the answer, and clearly labelled inputs.
+    - **Never mention what the model isn't asked to do:** techniques, pipelines, services, models, workflows, file formats, settings, inputs or other tasks that don't apply to this call (e.g. a green screen that isn't used, a video model's negative prompt in an image task, `image 2` in a task without reference images). Naming an unwanted thing, even to forbid it, pulls the answer towards it.
+    - **Code-enforced constraints and project policy stay out of the prompt.** Validation, workflow settings, post-processing and AGENTS rules are guaranteed in code (rule 1); the prompt doesn't explain or restate them unless the model itself must act on them, and then as one positive instruction ("describe a complete, natural background"), never as a prohibition of the alternative.
+    - **No override, precedence or caveat lists.** Each one is a sign that the template or a supplied guide doesn't fit the task: fix the input structure, the task split or the guide choice instead.
+    - **Fix failures in this order:** clearer input structure and labels → a better example in the example set → one concise positive rule → a code check. Never a caveat that names the unwanted output.
+    - **Read it as the model gets it.** For every new or changed task, the developer renders the full prompt for one example with `renderPrompt` from `@/lib/llm` (supplied guides included) and saves it to `.tmp/<leaf>/prompts/<task>.md` beside the samples. Every sentence must help produce this task's output from this task's inputs.
+
+    Bad (one image task's template): "Images always have ordinary opaque backgrounds; no greenscreen or ClearFrame pipeline. If image roles occur, spell them as image 1, image 2, image 3. LTX negative prompts remain fixed by code." None of it helps write the prompt, and every line names something the model should not produce. Good: "Write one paragraph describing the image: subject, composition, environment, camera, lighting and mood. Use only the visible details the facts below support."
 
 ## Tests
 
@@ -109,7 +119,7 @@ The module ships ready-made AI steps (since v2.8.0). Where one fits, the app use
 
 - A step a shared tool covers names the tool in the AI-task table instead of a new task (input facts and what the app does with the result; the tool's own targets are fixed).
 - The plan (`dev_plan.md` → AI tasks) lists per task: its input (which saved facts), its output (schema or prose), its targets with the accepted range, and what `postProcess` does in code. Output limits and model settings are never planned per task. That table is where rules 1–5 are applied, before code exists.
-- Spec requirements about AI output are split in the plan into "asked in the prompt" and "enforced in code". Most belong in code.
+- Spec requirements about AI output are split in the plan into "asked in the prompt" and "enforced in code". Most belong in code. Only the first kind may appear in a template (rule 11); a CR or plan never asks a template to "state" a project policy, a code check or a precedence rule.
 - Targets are written as "summary: target 3 sentences, accepted 2–4"; exact item counts only with the spec line that needs them.
 - The first milestone (M0, or the first leaf that needs a model) copies the module; no feature leaf builds model access of its own.
 
@@ -135,4 +145,5 @@ The reviewer treats each of these as a MAJOR finding:
 - failure handling beyond the module's policy (rule 8): automatic retries, repair loops, repairing cut-off or empty answers, a timeout or repair setting per task, or a timeout of the app's own around model calls;
 - a second queue or lock stacked on the module's admission, or model output logged anywhere but the central `onRejected` hook (and there only when the spec approves it);
 - a task without an example set, or tests that assert exact model output;
-- a sample with a failed content-review item reported as passing (rule 10).
+- a sample with a failed content-review item reported as passing (rule 10);
+- a template that mentions techniques, pipelines, settings, inputs or tasks that don't apply to the call, restates code-enforced constraints or project policy, or carries override/precedence/caveat lists; a supplied guide included although it covers other tasks or pipelines; a changed task without its rendered prompt in `.tmp/<leaf>/prompts/` (rule 11).

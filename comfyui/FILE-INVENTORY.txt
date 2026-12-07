@@ -1,4 +1,4 @@
-ComfyUI skill version 5.0
+ComfyUI skill version 5.2
 
 00-write-flux-edit-prompt.md
 00-write-flux-prompt.md
@@ -40,5 +40,9 @@ generate_ltx23_image_to_video.example.py
 generate_music_yue2.example.py
 krea2-system-prompt-reference.md
 krea2.json
+model-prompt-flux-edit.md
+model-prompt-flux-image.md
+model-prompt-ltx23-video.md
+model-prompt-yue2-instrumental.md
 task-routing.json
 task_guard.example.py

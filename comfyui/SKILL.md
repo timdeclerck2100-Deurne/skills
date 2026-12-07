@@ -3,7 +3,7 @@ name: comfyui
 description: Generate new images, game assets, character images, edit one to three existing images, create LTX-2.3 image-to-video clips, and create music or audio through a local ComfyUI Server API using the bundled workflows and Python examples. Optional dark-green greenscreen plus bundled in-process ClearFrame background removal, switched on per project by AGENTS.md.
 compatibility: requires Python 3, network access to a local ComfyUI server, and the workflow models and custom nodes installed in ComfyUI
 metadata:
-  version: "5.1"
+  version: "5.2"
   category: "media-generation"
 ---
 
@@ -76,6 +76,19 @@ Both use the same `LTX23_Image2video.json` workflow. Node `187` is not duplicate
 The YuE2 prompt guide contains two explicit pages: **Page 1** for songs with vocals/lyrics and **Page 2** for instrumental music such as movie soundtracks, game scores, underscore, ambient cues, and trailer music. Keep musical identity and production direction in `style`; keep section tags and singable words (or section-only instrumental structure) in `lyrics`.
 
 Use `02-materialize-templates.md`, `05-errors-and-validation.md`, `06-aspect-ratios.md`, and `11-lora-toggle.md` only when needed.
+
+## Prompt guides for an application's own model
+
+When an application lets its **own language model** write ComfyUI prompts (for example, a local LLM that turns a character profile into an image prompt), include only these model-facing guides in that model's system prompt, verbatim. Each guide covers exactly one prompt-writing task and contains no routing, file, job, workflow or post-processing instructions:
+
+| App task | Workflow(s) | Guide for the app's model |
+|---|---|---|
+| New image (Flux) | `flux.json` | `model-prompt-flux-image.md` |
+| Image edit with 1–3 references | `flux-image-edit.json`, `flux-2-image-edit.json`, `flux-3-image-edit.json` | `model-prompt-flux-edit.md` |
+| Image-to-video | `LTX23_Image2video.json` | `model-prompt-ltx23-video.md` |
+| Instrumental music | `audio_yue2_text2music.json` | `model-prompt-yue2-instrumental.md` |
+
+The `00-write-*.md` files and the `*-system-prompt-reference.md` files are guides for the **agent operating this skill**. They mention routing, other files, job fields and the optional greenscreen pipeline, so never include them in an application model's prompt. Project policy, such as background treatment, numbered-image roles the request doesn't use, or fixed negative prompts, is applied by the application's code and stays out of the app model's prompt.
 
 ## Important transparency limitation
 

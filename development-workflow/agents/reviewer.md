@@ -60,6 +60,7 @@ On a verification leaf, check first that "run it like the user" passed on the re
    - JSON cleanup, model-specific hacks, or failure handling beyond the module's policy (automatic retries, extra repair loops, repairing cut-off or empty answers);
    - generated content or the API key written to logs outside the central `onRejected` hook; a timeout, retry, repair or queue of the app's own around model calls, or a lock stacked on the module's admission; code that still calls the model server itself outside `withModelServerSlot` during a migration;
    - a new task without 3–5 examples;
+   - a template written for people instead of the model (`references/llm.md` rule 11): it names techniques, pipelines, settings, inputs or tasks that don't apply to the call, restates code-enforced constraints or project policy, or carries override/precedence/caveat lists; a supplied guide included although it covers other tasks or pipelines; no rendered prompt saved for a changed task. Read the rendered prompt, not only the template;
    - tests that assert exact model output.
 
    Don't ask for stricter validation of model output than the bands. On a verification leaf, read the saved samples in `.tmp/M<n>.V/samples/` yourself; a content defect reported as passing is MAJOR.

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This project uses the `development-workflow` skill (v3.25). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file.
+This project uses the `development-workflow` skill (v3.26). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file.
 
 ## Risk level
 

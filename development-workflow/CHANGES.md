@@ -1,3 +1,34 @@
+# v3.25 → v3.26
+
+## Why
+
+In Kimchi Romance Ramen (CR-004, AI-written ComfyUI prompts), a frontier-model developer wrote image-prompt templates for the reviewer instead of the local model. Every constraint it found in the CR, AGENTS and the supplied ComfyUI guides became a model instruction: "no greenscreen or ClearFrame pipeline", "spell image roles as image 1, image 2, image 3" in a task without reference images, "LTX negative prompts remain fixed by code" in an image task, plus override lines that cancelled parts of the supplied guides. Each line put an unwanted concept in front of a small local model. The CR itself asked templates to "state the precedence", so planning caused it too.
+
+## What changed
+
+- **`references/llm.md` rule 11, "Write the prompt for the model":**
+  - Only what the call needs: the job, a few shaping rules, labelled inputs.
+  - Never mention techniques, pipelines, settings, inputs or tasks that don't apply.
+  - Code-enforced constraints and project policy stay out of the prompt.
+  - No override, precedence or caveat lists.
+  - A fix order for failures: input structure → example → one positive rule → code check.
+  - The developer saves the rendered prompt of every new or changed task to `.tmp/<leaf>/prompts/<task>.md` (via `renderPrompt`) and reads it as the model gets it.
+  - Includes a bad/good example.
+- **Supplied instructions:** include a guide only when it fits the task as it stands. A guide that also covers other tasks, pipelines or file/tool instructions is an agent guide: don't include it and don't neutralise it with overrides; ask the user for a model-facing guide.
+- **Example updated:** `references/llm.md` names the ComfyUI skill's model-facing `model-prompt-*.md` guides (ComfyUI skill 5.2) as the supplied-instruction example. The module template's own comments and README still mention the older Krea2 reference; they change with the next `LLM_MODULE_VERSION`.
+- **Planning:** only "asked in the prompt" constraints may appear in a template; plans and CRs never ask a template to state a policy, code check or precedence rule.
+- **Review checklist and agents:**
+  - Templates written for people instead of the model are a MAJOR finding.
+  - So are unfitting supplied guides and missing rendered prompts.
+  - Developer, reviewer and planner agents updated.
+  - SKILL.md and AGENTS.local-ai.md verification steps include the rendered-prompt read.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. The shared LLM module is unchanged (no new `LLM_MODULE_VERSION`). In projects with AI tasks, the next milestone that touches a task renders its prompt and removes cross-task, policy or override text per rule 11.
+
+---
+
 # v3.24 → v3.25
 
 ## Why
