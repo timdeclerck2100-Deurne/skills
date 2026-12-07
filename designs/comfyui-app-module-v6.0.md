@@ -437,3 +437,11 @@ Recorded per phase. None changes a section 1 decision.
 - WebSocket progress hooks are serialised and their errors ignored, because a progress hook must never fail a job. The awaited hooks (`onUploaded`, `onPromptId`, `onStatus` from polling, `onAttempt`) propagate errors: a failing `onPromptId` stops the run before waiting.
 - `outputs.ts` (new file, not in table 5): `selectOutputs`, `validateOutput` and `imageInfo`, shared logic for the runner and the Python parity.
 - `newClientId()` helper. ClearFrame port checked byte-identical to `clearframe.example.ts` on a test image.
+
+**Phase 3 (checks)**
+- API: `checkPromptFields(kind, fields, ctx)` and `validateSubmittedPrompt(kind, fields, ctx)`, with `kind` one of `image | edit | video | instrumental | song`. A `ctx` holds `roles`, `background`, `avoidTerms`, `targets` and `manual`. A `CheckIssue` holds `path`, `severity`, `code` and `message`: the LLM module's `ContentIssue` shape plus a stable `code` for TS/Python parity. `DEFAULT_TARGETS`: image prompt 100 words, edit 120, video 120, style 50, instrumental sections 5. Lyric lines are counted only when the caller gives a target.
+- checks.ts has no `@/lib/llm` import (Python mirrors it; `validateSubmittedPrompt` works without a model).
+- Messages are content-free: `avoidTerms[i] appears in prompt`, never the term or field text (the LLM module logs issues).
+- A missing required field is an `empty` issue. Non-string fields, an unknown kind, a bad `ctx` (background, avoidTerms, targets, roles), and an edit without `roles` are `config` errors (programmer input).
+- Warnings run on the kind's required fields only, once per code per field (avoid terms: once per term per field). Count issues are skipped for an empty field.
+- 59 shared fixture cases cover every code and a clean case per kind (`templates/shared-fixtures/checks.json`).

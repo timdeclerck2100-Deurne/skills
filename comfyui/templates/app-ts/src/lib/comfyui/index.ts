@@ -67,3 +67,15 @@ export {
   type BackgroundMode,
   type KeyColor,
 } from './background';
+export {
+  checkPromptFields,
+  validateSubmittedPrompt,
+  DEFAULT_TARGETS,
+  type PromptKind,
+  type EditRole,
+  type PromptFields,
+  type CheckContext,
+  type CheckTargets,
+  type CheckIssue,
+  type CheckCode,
+} from './checks';

@@ -10,6 +10,7 @@
     "comfyui_app/workflows/flux-image-edit.json": "a6dce1faf5e1cf05cfa6cdee494e7046874c08a3862facc399634d1e219ad6b0",
     "comfyui_app/workflows/flux.json": "6bd0881ad6e88a88e3eac35c7e5cf77d780fe0b991980502016cb862c1922ba9",
     "comfyui_app/workflows/krea2.json": "ef9e3684ec4e524b1880247dc8517ebb1c229155bb55e5542e7540cc22cd3688",
-    "tests/fixtures/comfyui/builders.json": "49f7489c615dbaf492a53593ac4f61a7417a1b85e3dca7099b1ca47e33ac650e"
+    "tests/fixtures/comfyui/builders.json": "49f7489c615dbaf492a53593ac4f61a7417a1b85e3dca7099b1ca47e33ac650e",
+    "tests/fixtures/comfyui/checks.json": "e424efe8830a0702d5e10ea85548e3112197a1273b82f89a3f367790458442ea"
   }
 }

@@ -10,10 +10,11 @@
     "prompts/supplied/comfyui/model-prompt-yue2-instrumental.md": "f87d9675ecf1230ed8cbfea0f96755339d0d811f88e44f30a72506701bd1542c",
     "src/lib/comfyui/background.ts": "09d3ab3817aadae4753434713add2d42414be406521a473a1a344286d1b877ba",
     "src/lib/comfyui/capabilities.ts": "1c08da02acdc6da92410977bd460e1539e7895e78faff927b05075df066df128",
+    "src/lib/comfyui/checks.ts": "83633ee13d6b298c0e708ebf3a22ccf446983fc461ae1398ec777d1e095a9089",
     "src/lib/comfyui/client.ts": "f52fb22b78ef943112c4a5abaefe70bb8ea61074cf23ffbf75da6ce6a77343b6",
     "src/lib/comfyui/config.ts": "ead7781fde4d5d85adcd80daf61a2b8b305cf937d9f33b98281555d02f565333",
     "src/lib/comfyui/errors.ts": "738a42449bd066419d94a269a485ea23c671d8302b00ec051cfbc4ba8788645b",
-    "src/lib/comfyui/index.ts": "88e7f4e5878cb17e8a98f268e9d81840258d8e596d84d637f6c73752782468f2",
+    "src/lib/comfyui/index.ts": "bbf214a3bccf69e30b550c5fba8419f67e3a3d91c2b1f1ab0223030c8e9737e0",
     "src/lib/comfyui/lora.ts": "d63788535d62ff68bae401be310b1beb7f2fb967e0ab0bf64111d3104b38b4ed",
     "src/lib/comfyui/outputs.ts": "3fa9247acb8a7fde8ee96a2784e22aa45cfa81402de03110dffd3ea19d439024",
     "src/lib/comfyui/runner.ts": "3c86b4f5ba4316e8f202ed848b61c986b44babb9cb35c0e9d94556a6acbb38f5",
@@ -32,7 +33,9 @@
     "src/lib/comfyui/workflows/music.ts": "3aa09f682726efa75f28d84ba9bf658b3a4045753b6600c50412ba8ae64b3bca",
     "src/lib/comfyui/workflows/template.ts": "f592473becf64f6c7db5a3cac9357e5ab651969513205b203f2fa5f496f53abb",
     "src/lib/comfyui/workflows/text-to-image.ts": "5dc42e7d35ffddeec36b4944975fab147682c0ebede6a2b8ac7c677df70a846a",
+    "test/comfyui-checks.test.ts": "48fd622b525fc0a2e32d1a64d408a6ca56361061d6389d55861f617072c2940f",
     "test/comfyui-module.test.ts": "9fe9d33e4fe31147fac79a5d10e78f1cc2014202ebb4b19d704a67427125a165",
-    "test/fixtures/comfyui/builders.json": "49f7489c615dbaf492a53593ac4f61a7417a1b85e3dca7099b1ca47e33ac650e"
+    "test/fixtures/comfyui/builders.json": "49f7489c615dbaf492a53593ac4f61a7417a1b85e3dca7099b1ca47e33ac650e",
+    "test/fixtures/comfyui/checks.json": "e424efe8830a0702d5e10ea85548e3112197a1273b82f89a3f367790458442ea"
   }
 }

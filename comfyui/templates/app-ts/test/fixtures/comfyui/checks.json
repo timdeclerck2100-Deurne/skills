@@ -1,0 +1,1087 @@
+{
+  "note": "Prompt check cases shared by the TS and Python modules (comfyui skill 6.0). submitted: true runs validateSubmittedPrompt (errors then warnings; manual defaults to true), else checkPromptFields. Expected issues are exact and ordered.",
+  "cases": [
+    {
+      "name": "image: clean default target (100 words)",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with"
+      },
+      "expect": []
+    },
+    {
+      "name": "image: clean short with explicit target",
+      "kind": "image",
+      "fields": {
+        "prompt": "A shy shopkeeper girl in a green apron arranges red apples in a wooden crate at dawn."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 16
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "image: empty prompt",
+      "kind": "image",
+      "fields": {
+        "prompt": "   "
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "empty"
+        }
+      ]
+    },
+    {
+      "name": "image: missing prompt field",
+      "kind": "image",
+      "fields": {},
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "empty"
+        }
+      ]
+    },
+    {
+      "name": "image: too long",
+      "kind": "image",
+      "fields": {
+        "prompt": "a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern a lantern "
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 2002
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "too-long"
+        }
+      ]
+    },
+    {
+      "name": "image: unresolved placeholder",
+      "kind": "image",
+      "fields": {
+        "prompt": "A cozy tavern interior with <character name> sitting by the fire at night."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 14
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "placeholder"
+        }
+      ]
+    },
+    {
+      "name": "image: count in warn band",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window"
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: count beyond warn band fails",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and"
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: count too high fails",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning"
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: count beyond band is a warning when manual",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and"
+      },
+      "ctx": {
+        "manual": true
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: count beyond band is a warning when submitted",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and"
+      },
+      "submitted": true,
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: submitted but manual false still fails",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and"
+      },
+      "ctx": {
+        "manual": false
+      },
+      "submitted": true,
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: empty is still an error when submitted",
+      "kind": "image",
+      "fields": {
+        "prompt": ""
+      },
+      "submitted": true,
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "empty"
+        }
+      ]
+    },
+    {
+      "name": "image: markdown heading and bold",
+      "kind": "image",
+      "fields": {
+        "prompt": "## Scene\nA **tall** wizard on a snowy tower."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 8
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "image: bullet list",
+      "kind": "image",
+      "fields": {
+        "prompt": "- a red lantern\n- a paper door\n- a quiet garden at dusk"
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 14
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "image: numbered list",
+      "kind": "image",
+      "fields": {
+        "prompt": "1. a red lantern\n2. a paper door\n3. a quiet garden at dusk"
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 17
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "image: label line",
+      "kind": "image",
+      "fields": {
+        "prompt": "Image prompt: a red lantern hanging over a paper door in a quiet garden at dusk."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 16
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "image: two paragraphs",
+      "kind": "image",
+      "fields": {
+        "prompt": "A red lantern hangs over a paper door.\n\nThe garden behind it is quiet at dusk."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 16
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "image: weighted tokens are not markdown",
+      "kind": "image",
+      "fields": {
+        "prompt": "A (red lantern)++ over a paper door, a (quiet garden)+ at dusk, soft (mist)--."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 16
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "image: filler words",
+      "kind": "image",
+      "fields": {
+        "prompt": "Masterpiece, best quality, 8K portrait of a fantasy innkeeper smiling by a hearth."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 13
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "filler"
+        }
+      ]
+    },
+    {
+      "name": "image: image N without references",
+      "kind": "image",
+      "fields": {
+        "prompt": "The knight from image 2 stands at a castle gate under a grey sky."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 13
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "out-of-task"
+        }
+      ]
+    },
+    {
+      "name": "image: greenscreen wording while background is none",
+      "kind": "image",
+      "fields": {
+        "prompt": "A cooking pot character sprite on a green screen, flat colors, clean outline."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 13
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "out-of-task"
+        }
+      ]
+    },
+    {
+      "name": "image: greenscreen wording allowed when greenscreen is on",
+      "kind": "image",
+      "fields": {
+        "prompt": "A cooking pot character sprite on a green screen, flat colors, clean outline."
+      },
+      "ctx": {
+        "background": "greenscreen",
+        "targets": {
+          "prompt": 13
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "image: transparent background wording",
+      "kind": "image",
+      "fields": {
+        "prompt": "A wooden spoon icon with a transparent background and soft shadow."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 11
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "out-of-task"
+        }
+      ]
+    },
+    {
+      "name": "image: avoid term leaks another character name",
+      "kind": "image",
+      "fields": {
+        "prompt": "Rika leans on the shop counter next to Mr. Aoki, who holds a ledger."
+      },
+      "ctx": {
+        "avoidTerms": [
+          "Mr. Aoki",
+          "Rika",
+          "Sora"
+        ],
+        "targets": {
+          "prompt": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "avoid-term"
+        },
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "avoid-term"
+        }
+      ]
+    },
+    {
+      "name": "image: avoid term inside another word is not a hit",
+      "kind": "image",
+      "fields": {
+        "prompt": "The knight Kimberly polishes a silver helmet in the armory."
+      },
+      "ctx": {
+        "avoidTerms": [
+          "Kim",
+          "   "
+        ],
+        "targets": {
+          "prompt": 10
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "image: avoid term with punctuation",
+      "kind": "image",
+      "fields": {
+        "prompt": "A portrait of Dr. Kim in a lab coat, holding a glass flask."
+      },
+      "ctx": {
+        "avoidTerms": [
+          "Dr. Kim"
+        ],
+        "targets": {
+          "prompt": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "avoid-term"
+        }
+      ]
+    },
+    {
+      "name": "image: hard and warn ordering",
+      "kind": "image",
+      "fields": {
+        "prompt": "# Masterpiece <hero> image 3"
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 40
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "placeholder"
+        },
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "count"
+        },
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        },
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "filler"
+        },
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "out-of-task"
+        }
+      ]
+    },
+    {
+      "name": "edit: clean with one role",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Change the coat of the character in image 1 to deep red and keep the face and pose unchanged."
+      },
+      "ctx": {
+        "roles": [
+          "image 1"
+        ],
+        "targets": {
+          "prompt": 19
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "edit: clean with three roles",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Place the knight from image 1 beside the fox from image 2 in the forest clearing of image 3, keeping all three faces unchanged."
+      },
+      "ctx": {
+        "roles": [
+          "image 1",
+          "image 2",
+          "image 3"
+        ],
+        "targets": {
+          "prompt": 24
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "edit: roles are case-insensitive",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Put the chef from Image 1 into the kitchen of IMAGE 2 with warm light."
+      },
+      "ctx": {
+        "roles": [
+          "image 1",
+          "image 2"
+        ],
+        "targets": {
+          "prompt": 14
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "edit: missing role and extra role",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Place the knight from image 1 next to the fox from image 2 and add the owl from image 4 on a branch."
+      },
+      "ctx": {
+        "roles": [
+          "image 1",
+          "image 2",
+          "image 3"
+        ],
+        "targets": {
+          "prompt": 22
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "roles-missing"
+        },
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "roles-extra"
+        }
+      ]
+    },
+    {
+      "name": "edit: no role named at all",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Make the baker wear a blue hat while keeping the face and pose unchanged."
+      },
+      "ctx": {
+        "roles": [
+          "image 1",
+          "image 2"
+        ],
+        "targets": {
+          "prompt": 14
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "roles-missing"
+        }
+      ]
+    },
+    {
+      "name": "edit: filler and markdown",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Subject: the cook in image 1 gets a bigger hat, best quality."
+      },
+      "ctx": {
+        "roles": [
+          "image 1"
+        ],
+        "targets": {
+          "prompt": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "markdown"
+        },
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "filler"
+        }
+      ]
+    },
+    {
+      "name": "edit: default target warn",
+      "kind": "edit",
+      "fields": {
+        "prompt": "Keep the character in image 1 unchanged. a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window"
+      },
+      "ctx": {
+        "roles": [
+          "image 1"
+        ]
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "video: clean motion prompt",
+      "kind": "video",
+      "fields": {
+        "prompt": "The camera slowly pushes in as the baker folds the dough, flour drifting in the sunlight, steam curling from the oven behind her."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 23
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "video: describes the image",
+      "kind": "video",
+      "fields": {
+        "prompt": "The image shows a baker at a counter; she moves her hands slowly over the dough."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 15
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "video-input-ref"
+        }
+      ]
+    },
+    {
+      "name": "video: image 1 reference",
+      "kind": "video",
+      "fields": {
+        "prompt": "Image 1 comes alive as the lantern flame flickers and the leaves sway."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 13
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "video-input-ref"
+        }
+      ]
+    },
+    {
+      "name": "video: source image wording",
+      "kind": "video",
+      "fields": {
+        "prompt": "Starting from the source image, the knight turns and raises his sword."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "video-input-ref"
+        }
+      ]
+    },
+    {
+      "name": "video: the picture hard fail",
+      "kind": "video",
+      "fields": {
+        "prompt": "Animate the picture so rain starts to fall over the market stalls."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "fail",
+          "code": "video-input-ref"
+        }
+      ]
+    },
+    {
+      "name": "video: greenscreen noise warns",
+      "kind": "video",
+      "fields": {
+        "prompt": "The sprite waves slowly in front of a chroma-key backdrop while its cape ripples."
+      },
+      "ctx": {
+        "targets": {
+          "prompt": 13
+        }
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
+          "code": "out-of-task"
+        }
+      ]
+    },
+    {
+      "name": "instrumental: clean",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, warm acoustic guitar, soft brushed drums, gentle cafe mood",
+        "arrangement": "[Intro]\n[Verse]\n[Chorus]\n[Bridge]\n[Outro]"
+      },
+      "ctx": {
+        "targets": {
+          "style": 12
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "instrumental: clean with default targets",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron",
+        "arrangement": "[Intro]\n[Verse]\n[Chorus]\n[Bridge]\n[Outro]"
+      },
+      "expect": []
+    },
+    {
+      "name": "instrumental: style lacks no vocals",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental acoustic guitar with soft brushed drums for a quiet cafe",
+        "arrangement": "[Intro]\n[Verse]\n[Chorus]\n[Bridge]\n[Outro]"
+      },
+      "ctx": {
+        "targets": {
+          "style": 13
+        }
+      },
+      "expect": [
+        {
+          "path": "style",
+          "severity": "fail",
+          "code": "instrumental-style"
+        }
+      ]
+    },
+    {
+      "name": "instrumental: sung words in arrangement",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, warm acoustic guitar, soft brushed drums, gentle cafe mood",
+        "arrangement": "[Intro]\nla la la sing along\n[Chorus]\n[Outro] fade out"
+      },
+      "ctx": {
+        "targets": {
+          "style": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "arrangement",
+          "severity": "fail",
+          "code": "arrangement-line"
+        }
+      ]
+    },
+    {
+      "name": "instrumental: section count beyond band is a warning when submitted",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, warm acoustic guitar, soft brushed drums, gentle cafe mood",
+        "arrangement": "[Intro]\n[Outro]"
+      },
+      "ctx": {
+        "targets": {
+          "style": 12
+        }
+      },
+      "submitted": true,
+      "expect": [
+        {
+          "path": "arrangement",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "instrumental: blank lines ignored and arrangement empty",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, warm acoustic guitar, soft brushed drums, gentle cafe mood",
+        "arrangement": "\n \n"
+      },
+      "ctx": {
+        "targets": {
+          "style": 12
+        }
+      },
+      "expect": [
+        {
+          "path": "arrangement",
+          "severity": "fail",
+          "code": "empty"
+        }
+      ]
+    },
+    {
+      "name": "instrumental: filler in style",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, masterpiece piano, light strings, rainy window",
+        "arrangement": "[Intro]\n[Verse]\n[Chorus]\n[Bridge]\n[Outro]"
+      },
+      "ctx": {
+        "targets": {
+          "style": 9
+        }
+      },
+      "expect": [
+        {
+          "path": "style",
+          "severity": "warn",
+          "code": "filler"
+        }
+      ]
+    },
+    {
+      "name": "instrumental: trailing newline in arrangement is fine",
+      "kind": "instrumental",
+      "fields": {
+        "style": "Instrumental, no vocals, warm acoustic guitar, soft brushed drums, gentle cafe mood",
+        "arrangement": "[Intro]\n[Verse]\n[Chorus]\n[Bridge]\n[Outro]\n"
+      },
+      "ctx": {
+        "targets": {
+          "style": 12
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "song: clean",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "[Verse]\nThe lanterns glow along the river road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "ctx": {
+        "targets": {
+          "style": 11
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "song: clean with lyric line target",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "[Verse]\nThe lanterns glow along the river road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "ctx": {
+        "targets": {
+          "style": 11,
+          "lyricLines": 4
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "song: lyric lines beyond band fails",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "[Verse]\nThe lanterns glow along the river road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "ctx": {
+        "targets": {
+          "style": 11,
+          "lyricLines": 20
+        }
+      },
+      "expect": [
+        {
+          "path": "lyrics",
+          "severity": "fail",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "song: lyric lines beyond band warns when submitted",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "[Verse]\nThe lanterns glow along the river road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "ctx": {
+        "targets": {
+          "style": 11,
+          "lyricLines": 20
+        }
+      },
+      "submitted": true,
+      "expect": [
+        {
+          "path": "lyrics",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "song: no tags",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "The lanterns glow along the river road\nI carry home the stories that we told"
+      },
+      "ctx": {
+        "targets": {
+          "style": 11
+        }
+      },
+      "expect": [
+        {
+          "path": "lyrics",
+          "severity": "fail",
+          "code": "song-tags"
+        }
+      ]
+    },
+    {
+      "name": "song: only tags",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "[Verse]\n[Chorus]"
+      },
+      "ctx": {
+        "targets": {
+          "style": 11
+        }
+      },
+      "expect": [
+        {
+          "path": "lyrics",
+          "severity": "fail",
+          "code": "song-lines"
+        }
+      ]
+    },
+    {
+      "name": "song: style names no vocal",
+      "kind": "song",
+      "fields": {
+        "style": "Folk pop, acoustic guitar, hand claps, hopeful mood, steady groove",
+        "lyrics": "[Verse]\nThe lanterns glow along the river road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "ctx": {
+        "targets": {
+          "style": 10
+        }
+      },
+      "expect": [
+        {
+          "path": "style",
+          "severity": "fail",
+          "code": "song-vocal"
+        }
+      ]
+    },
+    {
+      "name": "song: empty style and placeholder lyrics",
+      "kind": "song",
+      "fields": {
+        "style": "",
+        "lyrics": "[Verse]\n<first line here>"
+      },
+      "expect": [
+        {
+          "path": "style",
+          "severity": "fail",
+          "code": "empty"
+        },
+        {
+          "path": "lyrics",
+          "severity": "fail",
+          "code": "placeholder"
+        }
+      ]
+    },
+    {
+      "name": "song: avoid term in lyrics",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, folk pop, acoustic guitar, hand claps, hopeful mood",
+        "lyrics": "[Verse]\nThe lanterns glow along the Mira road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "ctx": {
+        "avoidTerms": [
+          "Mira"
+        ],
+        "targets": {
+          "style": 11
+        }
+      },
+      "expect": [
+        {
+          "path": "lyrics",
+          "severity": "warn",
+          "code": "avoid-term"
+        }
+      ]
+    },
+    {
+      "name": "song: style count warn with default target",
+      "kind": "song",
+      "fields": {
+        "style": "Warm female vocals, a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and",
+        "lyrics": "[Verse]\nThe lanterns glow along the river road\nI carry home the stories that we told\n[Chorus]\nSing it loud, we are never alone\nSing it loud, the night is ours to own"
+      },
+      "expect": [
+        {
+          "path": "style",
+          "severity": "warn",
+          "code": "count"
+        }
+      ]
+    }
+  ]
+}
