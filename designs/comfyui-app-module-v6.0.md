@@ -412,3 +412,18 @@ Phases 1–4 and 5 can overlap after phase 1 is stable. Phase 7 comes after phas
 2. Krea2's negative node 5 is fixed (`anime`) in the workflow. Keep it unchanged unless the owner decides otherwise.
 3. WebSocket in Node 22 is built in. Python has no stdlib WebSocket client, so Python progress is polling only, unless a later decision adds a dependency.
 4. Song lyrics: when the user supplies exact lyrics, the app passes them as fields and skips `writeMusicPrompt`. The checks still run.
+
+### 15.1 Implementation notes and deviations (implementation session, 2026-12-08)
+
+Recorded per phase. None changes a section 1 decision.
+
+**Phase 1 (TS core)**
+- `MANIFEST.json` sits inside the module folder, `src/lib/comfyui/MANIFEST.json` (TS) and `comfyui_app/MANIFEST.json` (Python), not at the template root. That way it travels with the copy, can't collide with other files at a project root, and the audit finds it at a fixed path. Format: `{ module, version, note, files: { "<project-relative path>": "<sha256>" } }`. It lists every skill-owned file the project copies (module code, workflow copies, `_comfy-*` prompts, supplied guides, examples, tests, fixtures), and never `README.md`.
+- Builders: `seed` is optional (a random seed from 0 to 2^31−1, as in the runners). An optional `now: Date` makes the default `filename_prefix` (`<root>/<YYYY-MM-DD>/<HHMM>`, as in the runners) deterministic. `prefix`, when given, replaces the whole `filename_prefix` (letters, digits, `_`, `-`, `/` only).
+- Builders verify the class of every documented node (`expectNode`), so a changed workflow fails as `config` instead of being patched wrongly.
+- LTX frames: `max(1, floor(d × 24 + 0.5))` (round half up) in both languages, so TS and Python agree. The old Python runner used banker's rounding, which only differs at exact halves (e.g. 0.0625 s).
+- Prompt text containing `<...>` is a `config` error in the builders (the old LTX runner refused `<`/`>` too). This keeps "unresolved placeholder is fatal" unambiguous.
+- Workflow files are read from `COMFY_WORKFLOWS_DIR`, else the module's own folder, else `src/lib/comfyui/workflows` under the working directory (bundled server builds).
+- `checkCapabilities(cfg, task, { model?, useLora? })`: with `useLora: false` the optional LoRA file isn't required. Only nodes the output nodes depend on are checked, which is what ComfyUI validates. Model files are the inputs whose value ends in a model extension and whose `/object_info` input has an option list (old `[[…]]` and new `["COMBO", {options}]` formats).
+- Client: `/prompt` returning HTTP 400 is `rejected` (ComfyUI's validation answer), not `http`. A 200 whose body is broken JSON is `unavailable` (transient), except on `/prompt`, where it is `rejected`.
+- Test helper extras: `makePng`, `STUB_MP4` and `STUB_MP3` from `@/lib/comfyui/testing`.

@@ -1,0 +1,147 @@
+{
+  "note": "Builder cases shared by the TS and Python modules (comfyui skill 6.0). Input keys are camelCase; Python converts them to snake_case. 'now' is local time.",
+  "cases": [
+    {
+      "name": "flux text-to-image with LoRA",
+      "task": "TEXT_TO_IMAGE",
+      "input": { "model": "flux", "prompt": "A red fox in fresh snow, \"quoted\" sign.\nSecond line.", "aspectRatio": "16:9", "seed": 42, "now": "2026-01-02T03:04:00" },
+      "expect": {
+        "95": { "text": "A red fox in fresh snow, \"quoted\" sign.\nSecond line." },
+        "106": { "seed": 42, "model": ["103", 0] },
+        "97": { "width": 1328, "height": 752, "batch_size": 1 },
+        "105": { "filename_prefix": "Flux-image/2026-01-02/0304" },
+        "103": { "model": ["96", 0] }
+      }
+    },
+    {
+      "name": "krea2 without LoRA keeps negative node 5",
+      "task": "TEXT_TO_IMAGE",
+      "input": { "model": "krea2", "prompt": "A lighthouse at dusk.", "aspectRatio": "2:3", "seed": 5, "useLora": false, "now": "2026-12-31T23:59:00" },
+      "expect": {
+        "4": { "text": "A lighthouse at dusk." },
+        "5": { "text": "anime" },
+        "6": { "seed": 5, "model": ["1", 0] },
+        "7": { "width": 832, "height": 1248 },
+        "11": { "filename_prefix": "Krea2_turbo/2026-12-31/2359" }
+      }
+    },
+    {
+      "name": "edit one image without LoRA",
+      "task": "EDIT_ONE_IMAGE",
+      "input": { "prompt": "Keep the character from image 1; change the jacket to blue.", "aspectRatio": "1:1", "seed": 7, "useLora": false, "images": ["comfyui-app/a.png"], "now": "2026-01-02T03:04:00" },
+      "expect": {
+        "4": { "image": "comfyui-app/a.png" },
+        "5": { "text": "Keep the character from image 1; change the jacket to blue." },
+        "9": { "seed": 7, "model": ["1", 0] },
+        "18": { "width": 1008, "height": 1008, "batch_size": 1 },
+        "11": { "filename_prefix": "Flux-edit/2026-01-02/0304" }
+      }
+    },
+    {
+      "name": "combine two images with an app prefix",
+      "task": "COMBINE_TWO_IMAGES",
+      "input": { "prompt": "The character from image 1 stands in the room from image 2.", "aspectRatio": "3:2", "seed": 11, "prefix": "app/edits", "images": ["a.png", "b.png"], "now": "2026-01-02T03:04:00" },
+      "expect": {
+        "76": { "image": "a.png" },
+        "81": { "image": "b.png" },
+        "107": { "text": "The character from image 1 stands in the room from image 2." },
+        "127": { "seed": 11, "model": ["126", 0] },
+        "130": { "width": 1248, "height": 832 },
+        "94": { "filename_prefix": "app/edits" }
+      }
+    },
+    {
+      "name": "combine three images without LoRA",
+      "task": "COMBINE_THREE_IMAGES",
+      "input": { "prompt": "The person from image 1 wears the outfit from image 2 in the street from image 3.", "aspectRatio": "2:3", "seed": 13, "useLora": false, "images": ["a.png", "b.png", "c.png"], "now": "2026-01-02T03:04:00" },
+      "expect": {
+        "76": { "image": "a.png" },
+        "81": { "image": "b.png" },
+        "136": { "image": "c.png" },
+        "127": { "seed": 13, "model": ["128", 0] },
+        "130": { "width": 832, "height": 1248 },
+        "94": { "filename_prefix": "Flux-3-image-edit/2026-01-02/0304" }
+      }
+    },
+    {
+      "name": "LTX 6 s, default model and negative, optional LoRA off, distilled LoRA kept",
+      "task": "LTX23_IMAGE_TO_VIDEO",
+      "input": { "prompt": "The woman turns toward the window.", "durationSeconds": 6, "seed": 9, "useLora": false, "image": "comfyui-app/start.png", "now": "2026-01-02T03:04:00" },
+      "expect": {
+        "121": { "text": "The woman turns toward the window." },
+        "110": { "text": "flicker, jitter, warped anatomy, duplicate limbs, identity drift, changing clothes, object duplication, sudden camera jump" },
+        "111": { "width": 1280, "height": 720 },
+        "112": { "value": 144 },
+        "114": { "noise_seed": 9 },
+        "115": { "noise_seed": 9 },
+        "187": { "unet_name": "10Eros_v1-Q4_K_M.gguf" },
+        "191": { "image": "comfyui-app/start.png" },
+        "103": { "model": ["132", 0] },
+        "128": { "model": ["132", 0] },
+        "132": { "model": ["187", 0] },
+        "75": { "filename_prefix": "LTX-I2V/2026-01-02/0304" }
+      }
+    },
+    {
+      "name": "LTX 0.5 s dev model with LoRA and app negative",
+      "task": "LTX23_IMAGE_TO_VIDEO",
+      "input": { "prompt": "Leaves drift past.", "negativePrompt": "blur", "durationSeconds": 0.5, "model": "ltx-2.3-22b-dev-Q4_K_M.gguf", "seed": 1, "image": "x.png", "now": "2026-01-02T03:04:00" },
+      "expect": {
+        "110": { "text": "blur" },
+        "112": { "value": 12 },
+        "187": { "unet_name": "ltx-2.3-22b-dev-Q4_K_M.gguf" },
+        "103": { "model": ["184", 0] },
+        "128": { "model": ["184", 0] }
+      }
+    },
+    {
+      "name": "LTX frames round half up",
+      "task": "LTX23_IMAGE_TO_VIDEO",
+      "input": { "prompt": "A candle flickers.", "durationSeconds": 0.0625, "seed": 1, "image": "x.png", "now": "2026-01-02T03:04:00" },
+      "expect": { "112": { "value": 2 } }
+    },
+    {
+      "name": "music without ABC planning keeps the workflow's modes",
+      "task": "MUSIC_GENERATION",
+      "input": { "style": "Instrumental, no vocals, menu loop", "lyrics": "[Intro]\n\n[Theme]", "abcPlanning": false, "planningMode": "melody", "maxDurationSeconds": 90, "seed": 3 },
+      "expect": {
+        "33:36": { "value": "Instrumental, no vocals, menu loop" },
+        "33:37": { "value": "[Intro]\n\n[Theme]" },
+        "33:34": { "seed": 3 },
+        "33:31": { "value": false },
+        "33:24": { "mode": "full" },
+        "33:25": { "mode": "full", "max_duration": 90 }
+      }
+    },
+    {
+      "name": "music with melody planning",
+      "task": "MUSIC_GENERATION",
+      "input": { "style": "English, piano pop, warm female vocal", "lyrics": "[Verse]\nMorning light", "planningMode": "melody", "seed": 4 },
+      "expect": {
+        "33:31": { "value": true },
+        "33:24": { "mode": "melody" },
+        "33:25": { "mode": "melody", "max_duration": 120 }
+      }
+    }
+  ],
+  "errors": [
+    { "name": "unsupported ratio", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "x", "aspectRatio": "5:4", "seed": 1 } },
+    { "name": "unknown image model", "task": "TEXT_TO_IMAGE", "input": { "model": "sdxl", "prompt": "x", "aspectRatio": "1:1", "seed": 1 } },
+    { "name": "text-to-image with images", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "x", "aspectRatio": "1:1", "seed": 1, "images": ["a.png"] } },
+    { "name": "empty prompt", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "  ", "aspectRatio": "1:1", "seed": 1 } },
+    { "name": "unresolved placeholder in prompt", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "A <subject> in snow", "aspectRatio": "1:1", "seed": 1 } },
+    { "name": "useLora as string", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "x", "aspectRatio": "1:1", "seed": 1, "useLora": "false" } },
+    { "name": "negative seed", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "x", "aspectRatio": "1:1", "seed": -1 } },
+    { "name": "unsafe prefix", "task": "TEXT_TO_IMAGE", "input": { "model": "flux", "prompt": "x", "aspectRatio": "1:1", "seed": 1, "prefix": "../up" } },
+    { "name": "two images for a one-image edit", "task": "EDIT_ONE_IMAGE", "input": { "prompt": "x image 1", "aspectRatio": "1:1", "seed": 1, "images": ["a.png", "b.png"] } },
+    { "name": "one image for a two-image edit", "task": "COMBINE_TWO_IMAGES", "input": { "prompt": "x", "aspectRatio": "1:1", "seed": 1, "images": ["a.png"] } },
+    { "name": "no images for a three-image edit", "task": "COMBINE_THREE_IMAGES", "input": { "prompt": "x", "aspectRatio": "1:1", "seed": 1 } },
+    { "name": "video longer than 15 s", "task": "LTX23_IMAGE_TO_VIDEO", "input": { "prompt": "x", "durationSeconds": 15.5, "seed": 1, "image": "x.png" } },
+    { "name": "video of 0 s", "task": "LTX23_IMAGE_TO_VIDEO", "input": { "prompt": "x", "durationSeconds": 0, "seed": 1, "image": "x.png" } },
+    { "name": "unknown LTX model", "task": "LTX23_IMAGE_TO_VIDEO", "input": { "prompt": "x", "durationSeconds": 3, "model": "other.gguf", "seed": 1, "image": "x.png" } },
+    { "name": "video without image", "task": "LTX23_IMAGE_TO_VIDEO", "input": { "prompt": "x", "durationSeconds": 3, "seed": 1 } },
+    { "name": "music with useLora", "task": "MUSIC_GENERATION", "input": { "style": "x", "lyrics": "", "seed": 1, "useLora": true } },
+    { "name": "music with a bad planning mode", "task": "MUSIC_GENERATION", "input": { "style": "x", "lyrics": "", "seed": 1, "planningMode": "fast" } },
+    { "name": "music with zero duration", "task": "MUSIC_GENERATION", "input": { "style": "x", "lyrics": "", "seed": 1, "maxDurationSeconds": 0 } }
+  ]
+}
