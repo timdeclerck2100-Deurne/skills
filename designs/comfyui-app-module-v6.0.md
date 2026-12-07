@@ -469,3 +469,7 @@ Recorded per phase. None changes a section 1 decision.
 **Phase 6 (skill docs)**
 - SKILL.md 6.0 has an "App module" section and the extended guide table. Both READMEs are written: app-ts covers the API, an input mapping per task and the migration guide (section 14); app-py has a parity table. Also CHANGES.md, VERSION 6.0, FILE-INVENTORY (generated from `git ls-files`), one pointer line in each `00-write-*` guide, and a deprecation header on `clearframe.example.ts` (code unchanged for one major version).
 - All 16 TS snippets in the app-ts README compile against the real API, and the Python snippets ran against the stub server.
+
+### 15.2 Owner decisions during implementation
+
+1. **Greenscreen and prompt writing (2026-12-08, phase 8 live finding).** With `background: 'greenscreen'`, a live run asked `writeImagePrompt` for a described setting (a ramen kitchen). The LLM described the kitchen in detail, which overpowered the code's greenscreen clause, so ClearFrame (correctly) refused the image. **Decision: the module adapts.** For `background: 'greenscreen'`, `writeImagePrompt` and `writeEditPrompt` leave `setting` out (rendered "(none)") and add one positive framing line, `SUBJECT_ALONE` = "the subject alone; describe no surroundings", after the app's own framing. Greenscreen is never named in the prompt (rule 11), and the code still adds the backdrop clause in `runJob`. Exported `SUBJECT_ALONE`; covered by a unit test.

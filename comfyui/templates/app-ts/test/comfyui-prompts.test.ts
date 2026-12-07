@@ -10,6 +10,7 @@ import {
   COMFY_PROMPT_TASKS,
   COMFY_PROMPT_TASK_LIST,
   comfyPromptVars,
+  SUBJECT_ALONE,
   writeEditPrompt,
   writeImagePrompt,
   writeMusicPrompt,
@@ -138,6 +139,21 @@ describe('writeImagePrompt', () => {
     await writeImagePrompt({ ...image, background: 'greenscreen' });
     expect(bodyText(stub)).not.toContain('ZORBLAX');
     expect(bodyText(stub).toLowerCase()).not.toMatch(/green ?screen/);
+  });
+
+  it('greenscreen: image and edit prompts get no setting and the subject-alone framing, never the backdrop', () => {
+    const withSetting = { ...image, setting: 'A cramped ramen kitchen with brass stockpots.', framing: 'tall portrait, whole body in frame' };
+    const plain = comfyPromptVars('_comfy-image-flux', withSetting);
+    expect(plain.setting).toBe('A cramped ramen kitchen with brass stockpots.');
+    const iso = comfyPromptVars('_comfy-image-flux', { ...withSetting, background: 'greenscreen' });
+    expect(iso.setting).toBe('(none)');
+    expect(iso.framing).toBe(`tall portrait, whole body in frame; ${SUBJECT_ALONE}`);
+    expect(comfyPromptVars('_comfy-image-krea2', { ...image, framing: undefined, background: 'greenscreen' }).framing).toBe(SUBJECT_ALONE);
+    const edit = JSON.parse(readFileSync('test/prompt-examples/_comfy-edit-flux/one-image-time-of-day.json', 'utf8')) as Record<string, unknown>;
+    const isoEdit = comfyPromptVars('_comfy-edit-flux', { ...edit, background: 'greenscreen' });
+    expect(isoEdit.setting).toBe('(none)');
+    expect(String(isoEdit.framing)).toContain(SUBJECT_ALONE);
+    expect(JSON.stringify(iso).toLowerCase()).not.toMatch(/green|chroma|transparen/);
   });
 
   it('throws a TypeError before any request for wrong shapes', async () => {

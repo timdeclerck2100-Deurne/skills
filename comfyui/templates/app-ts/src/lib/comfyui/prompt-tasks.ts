@@ -5,7 +5,9 @@
 // the deterministic checks (checks.ts) as rules, and returns review-ready fields.
 //   - hard checks fail -> the module's single repair; still invalid -> LlmError('invalid') (apps show failed + Retry);
 //   - warnings -> status 'warn' (the result is usable).
-// `avoidTerms` and `background` only feed the checks; they are never rendered into a prompt.
+// `avoidTerms` is never rendered into a prompt; it only feeds the checks. `background` is never named in a prompt:
+// with 'greenscreen', image and edit prompts get no setting and the framing line SUBJECT_ALONE (owner decision
+// 2026-12-08, design 15.2), because the code adds the backdrop clause and a described environment would override it.
 // Wrong shapes from app code throw a TypeError before any model call.
 
 import { z } from 'zod/v4';
@@ -240,6 +242,15 @@ interface Prepared {
   ctx: CheckContext;
 }
 
+/** Framing line for background 'greenscreen' (image and edit): a positive instruction that never names the backdrop. */
+export const SUBJECT_ALONE = 'the subject alone; describe no surroundings';
+
+function isolated(background: 'none' | 'greenscreen', setting: unknown, framing: unknown): { setting: string; framing: string } {
+  if (background !== 'greenscreen') return { setting: orNone(setting as string | undefined), framing: orNone(framing as string | undefined) };
+  const own = typeof framing === 'string' ? framing.trim() : '';
+  return { setting: orNone(undefined), framing: own ? `${own}; ${SUBJECT_ALONE}` : SUBJECT_ALONE };
+}
+
 function prepareImage(input: unknown, fn: string): Prepared {
   assertCommon(input, fn);
   assertOptionalText(input, fn, ['framing']);
@@ -250,10 +261,9 @@ function prepareImage(input: unknown, fn: string): Prepared {
     vars: {
       purpose: oneLine(input.purpose),
       subjects: subjectsText(subjects),
-      setting: orNone(input.setting),
+      ...isolated(background, input.setting, (input as ImagePromptInput).framing),
       scene: orNone(input.scene),
       direction: orNone(input.direction),
-      framing: orNone((input as ImagePromptInput).framing),
     },
     ctx: { background, avoidTerms: input.avoidTerms ?? [], targets: { prompt: 100 } },
   };
@@ -280,10 +290,9 @@ function prepareEdit(input: unknown, fn: string): Prepared {
       purpose: oneLine(input.purpose),
       references: references.map(referenceLine),
       subjects: subjectsText(subjects),
-      setting: orNone(input.setting),
+      ...isolated(background, input.setting, (input as unknown as EditPromptInput).framing),
       scene: orNone(input.scene),
       direction: orNone(input.direction),
-      framing: orNone((input as unknown as EditPromptInput).framing),
     },
     ctx: { roles: references.map((r) => r.role), background, avoidTerms: input.avoidTerms ?? [], targets: { prompt: 120 } },
   };
