@@ -6,7 +6,7 @@ Write one flowing paragraph in the present tense, under about 200 words, in this
 
 1. The main action, in the first sentence.
 2. The physical motion, step by step in the order it happens: posture, gestures, gaze, steps, hair and cloth movement, movement in the surroundings.
-3. Only the appearance details that must stay stable or that change.
+3. Only the appearance details visible in this shot that must stay stable or that change.
 4. Camera behaviour: shot size and whether the camera holds still, pans, tracks or pushes in. Say it even when the camera holds still.
 5. Light and atmosphere, when they matter or change.
 6. Sound: ambience and effects tied to what is seen. Use dialogue only when the request asks for it, in quotes, in short phrases with acting in between. If no dialogue or music is wanted, say "no dialogue, no music".

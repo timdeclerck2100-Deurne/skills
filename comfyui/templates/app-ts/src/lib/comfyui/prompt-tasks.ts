@@ -298,6 +298,16 @@ function prepareEdit(input: unknown, fn: string): Prepared {
   };
 }
 
+/**
+ * The clip length with its action budget, from the LTX guide's own table (model-prompt-ltx23-video.md), so the
+ * model sizes the action to the clip even when the request asks for more (design 15.2, phase 8 live finding).
+ */
+export function videoLength(d: number): string {
+  const budget =
+    d <= 4 ? 'room for one action' : d <= 8 ? 'room for one action with one or two connected beats' : d <= 12 ? 'room for three or four beats' : 'room for a small scene of four or five connected beats';
+  return `${seconds(d)}: ${budget}`;
+}
+
 function prepareVideo(input: unknown, fn: string): Prepared {
   assertCommon(input, fn);
   const subjects = assertSubjects(input, fn);
@@ -318,7 +328,7 @@ function prepareVideo(input: unknown, fn: string): Prepared {
       setting: orNone(input.setting),
       scene: orNone(input.scene),
       direction: orNone(input.direction),
-      length: seconds(d),
+      length: videoLength(d),
     },
     ctx: { avoidTerms: input.avoidTerms ?? [], targets: { prompt: 120 } },
   };

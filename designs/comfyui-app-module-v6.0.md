@@ -473,3 +473,9 @@ Recorded per phase. None changes a section 1 decision.
 ### 15.2 Owner decisions during implementation
 
 1. **Greenscreen and prompt writing (2026-12-08, phase 8 live finding).** With `background: 'greenscreen'`, a live run asked `writeImagePrompt` for a described setting (a ramen kitchen). The LLM described the kitchen in detail, which overpowered the code's greenscreen clause, so ClearFrame (correctly) refused the image. **Decision: the module adapts.** For `background: 'greenscreen'`, `writeImagePrompt` and `writeEditPrompt` leave `setting` out (rendered "(none)") and add one positive framing line, `SUBJECT_ALONE` = "the subject alone; describe no surroundings", after the app's own framing. Greenscreen is never named in the prompt (rule 11), and the code still adds the backdrop clause in `runJob`. Exported `SUBJECT_ALONE`; covered by a unit test.
+
+**Phase 8 (live verification): fixes from the content review** (rule 11 fix order: input structure → examples → one positive guide line)
+- P1 (planning note became a prop, "packed bag", in flux image and LTX video samples): the flux and krea2 guides said "Turn character, story and mood into visible things", which invited visualising plans. They now read "Write only what can be seen in this one moment. Turn character and mood into visible things…". The LTX guide's item 3 now reads "Only the appearance details visible in this shot…".
+- P4 (3-second clip with six actions; the request overrode the guide's length table): the video `Length` input now carries the budget computed in code from the guide's own table (`videoLength(3)` = "3 seconds: room for one action"). Exported, unit-tested.
+- Krea2 output copied the guide's backticks around `(keyword)++`. The guide now shows the syntax as plain text.
+- Example fix: `avoidTerms` "reveal" contradicted one example's own purpose ("a short reveal sting") and caught ordinary English; replaced with "chapter" / "foreshadow".

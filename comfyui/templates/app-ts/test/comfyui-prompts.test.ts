@@ -11,6 +11,7 @@ import {
   COMFY_PROMPT_TASK_LIST,
   comfyPromptVars,
   SUBJECT_ALONE,
+  videoLength,
   writeEditPrompt,
   writeImagePrompt,
   writeMusicPrompt,
@@ -154,6 +155,13 @@ describe('writeImagePrompt', () => {
     expect(isoEdit.setting).toBe('(none)');
     expect(String(isoEdit.framing)).toContain(SUBJECT_ALONE);
     expect(JSON.stringify(iso).toLowerCase()).not.toMatch(/green|chroma|transparen/);
+  });
+
+  it('video length carries the action budget of the LTX guide', () => {
+    expect(videoLength(3)).toBe('3 seconds: room for one action');
+    expect(videoLength(8)).toContain('one or two connected beats');
+    expect(videoLength(12)).toContain('three or four beats');
+    expect(videoLength(15)).toContain('four or five connected beats');
   });
 
   it('throws a TypeError before any request for wrong shapes', async () => {
