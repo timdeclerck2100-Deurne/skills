@@ -334,13 +334,31 @@ function prepareVideo(input: unknown, fn: string): Prepared {
   };
 }
 
+/**
+ * The piece length with the size the checks expect (sung lines for a song, sections for an instrumental), so the
+ * model sizes the piece to the same target the checks count (phase 8 live finding: songs overshot the line count).
+ */
+export function musicLength(d: number, vocals: boolean): string {
+  return vocals
+    ? `about ${seconds(d)}: about ${lyricLineTarget(d)} sung lines`
+    : `about ${seconds(d)}: ${sectionTarget(d)} sections`;
+}
+
+function lyricLineTarget(d: number): number {
+  return Math.max(4, Math.round(d / 6));
+}
+
+function sectionTarget(d: number): number {
+  return d <= 45 ? 3 : d <= 90 ? 4 : 5;
+}
+
 function prepareMusic(input: unknown, fn: string, vocals: boolean): Prepared {
   assertCommon(input, fn);
   const d = input.durationSeconds ?? 120;
   assertInput(typeof d === 'number' && Number.isFinite(d) && d > 0, `${fn}: durationSeconds must be greater than 0`);
   const targets: CheckTargets = vocals
-    ? { style: 50, lyricLines: Math.max(4, Math.round(d / 6)) }
-    : { style: 50, sections: d <= 45 ? 3 : d <= 90 ? 4 : 5 };
+    ? { style: 50, lyricLines: lyricLineTarget(d) }
+    : { style: 50, sections: sectionTarget(d) };
   return {
     kind: vocals ? 'song' : 'instrumental',
     vars: {
@@ -348,7 +366,7 @@ function prepareMusic(input: unknown, fn: string, vocals: boolean): Prepared {
       setting: orNone(input.setting),
       scene: orNone(input.scene),
       direction: orNone(input.direction),
-      length: `about ${seconds(d)}`,
+      length: musicLength(d, vocals),
     },
     ctx: { avoidTerms: input.avoidTerms ?? [], targets },
   };

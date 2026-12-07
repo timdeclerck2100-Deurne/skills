@@ -87,6 +87,7 @@ export {
   comfyPromptVars,
   SUBJECT_ALONE,
   videoLength,
+  musicLength,
   COMFY_PROMPT_TASKS,
   COMFY_PROMPT_TASK_LIST,
   type ComfyPromptTaskName,

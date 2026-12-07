@@ -53,4 +53,4 @@ Request:
 A warm, hopeful pop ballad in English with a female voice, about leaving home and being missed.
 
 Length:
-about 90 seconds
+about 90 seconds: about 15 sung lines

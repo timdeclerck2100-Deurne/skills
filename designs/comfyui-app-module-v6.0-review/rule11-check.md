@@ -14,3 +14,5 @@ Method: each task rendered with `renderPrompt` + `comfyPromptVars` (supplied gui
 Across all six: user parts hold only labelled inputs (Subjects, Setting, Scene now, Request, Framing, Reference images, First frame, Length). No JSON instruction, no greenscreen/ClearFrame/transparency, no other model or workflow, no negatives, no precedence or caveat lists, no avoid list, no policy. The module test also asserts these words are absent from every template.
 
 Known and intended: the P1 examples put leaking facts (other characters, planning notes, route lengths) into the inputs on purpose. The template does not add a caveat; the guides turn facts into visible things, and the `avoidTerms` check warns on leaks. Whether the live model leaks is a phase 8 content-review item.
+
+Phase 8 addition: the music `Length` input now reads e.g. "about 90 seconds: about 15 sung lines" or "about 90 seconds: 4 sections" (size computed in code, the same target the checks count). Re-read: in-task terms, positive form. PASS.

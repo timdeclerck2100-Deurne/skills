@@ -12,6 +12,7 @@ import {
   comfyPromptVars,
   SUBJECT_ALONE,
   videoLength,
+  musicLength,
   writeEditPrompt,
   writeImagePrompt,
   writeMusicPrompt,
@@ -162,6 +163,12 @@ describe('writeImagePrompt', () => {
     expect(videoLength(8)).toContain('one or two connected beats');
     expect(videoLength(12)).toContain('three or four beats');
     expect(videoLength(15)).toContain('four or five connected beats');
+  });
+
+  it('musicLength states the size the checks count', () => {
+    expect(musicLength(90, true)).toBe('about 90 seconds: about 15 sung lines');
+    expect(musicLength(120, false)).toBe('about 120 seconds: 5 sections');
+    expect(musicLength(20, true)).toBe('about 20 seconds: about 4 sung lines');
   });
 
   it('throws a TypeError before any request for wrong shapes', async () => {
