@@ -1,4 +1,4 @@
-ComfyUI skill version 6.0
+ComfyUI skill version 6.1
 
 00-write-flux-edit-prompt.md
 00-write-flux-prompt.md

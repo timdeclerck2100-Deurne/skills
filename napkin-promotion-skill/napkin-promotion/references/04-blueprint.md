@@ -7,7 +7,7 @@ Inputs: `idea.md`, `questions.md`, `names.md` (chosen name), `pitch.md`.
 **App type:** one of **Standard web app**, **Desktop app**, **Game**, **Mobile app**, **CLI / tool**, **Other** (with a short label), plus a one-line reason.
 
 **Tech stack**
-- **Standard web app:** always `TypeScript, Node.js, Next.js, shadcn, SQLite`. This list is fixed and the user can't edit it. If the app uses AI, add `AI SDK v7+ with an OpenAI-compatible provider, through the development-workflow's shared LLM module`. Other needed libraries can be listed as `Addition:` lines, each with a reason.
+- **Standard web app:** always `TypeScript, Node.js, Next.js, shadcn, SQLite`. This list is fixed and the user can't edit it. If the app uses AI, add `AI SDK v7+ with an OpenAI-compatible provider, through the llm-module skill's shared LLM module`. Other needed libraries can be listed as `Addition:` lines, each with a reason.
 - **Every other type:** propose a stack from the idea and answers. Give each layer a choice and a one-line reason. The user can edit every entry.
 
 **Network target** (how users reach the app), with a one-line reason:

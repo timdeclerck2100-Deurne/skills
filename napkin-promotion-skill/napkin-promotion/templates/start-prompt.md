@@ -12,7 +12,7 @@ These files are the requirements; they win over the plan. Reference their sectio
   (one line per extension)
 
 ## Milestone order
-1. Foundation — <web: the app runs with its normal start commands, reachable at its LAN address with no configuration (references/lan.md), and can run on a separate data folder and port for testing (fill in AGENTS.md → Test instance)> <the stack's base setup; if the app uses an AI model: copy the shared LLM module unchanged from the skill's `templates/local-llm/` (its README), with `test/llm-module.test.ts` and the self-check prompt check passing; no model access of its own>
+1. Foundation — <web: the app runs with its normal start commands, reachable at its LAN address with no configuration (references/lan.md), and can run on a separate data folder and port for testing (fill in AGENTS.md → Test instance)> <the stack's base setup; if the app uses an AI model: copy the shared LLM module unchanged from the llm-module skill's `templates/app-ts/` (its README), with `test/llm-module.test.ts` and the self-check prompt check passing; no model access of its own>
 2. MVP
 3. MVP release gate
 4. Extension 1 — <title>

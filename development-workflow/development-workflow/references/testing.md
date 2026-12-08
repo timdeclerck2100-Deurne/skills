@@ -91,7 +91,7 @@ When `AGENTS.md` lists live services, live checks are a short smoke test at mile
 
 ## Prompt checks
 
-When the app calls a language model, unit tests stub its HTTP boundary (`references/llm.md` → Tests), so they can't show whether prompts work. At milestone verification the developer runs `references/llm.md` rule 9 with the shared script, against the live model through the app's own module:
+When the app calls a language model, unit tests stub its HTTP boundary (the llm-module skill's `references/llm.md` → Tests), so they can't show whether prompts work. At milestone verification the developer runs the llm-module skill's `references/llm.md` rule 9 with the shared script, against the live model through the app's own module:
 
 ```text
 npx tsx scripts/llm-prompt-check.ts <task> [<task> …] --out .tmp/M<n>.V
@@ -99,7 +99,7 @@ npx tsx scripts/llm-prompt-check.ts <task> [<task> …] --out .tmp/M<n>.V
 
 It appends one line per task to `.tmp/M<n>.V/results.md` (valid first try, with warnings, after repair, failed, slowest response time) and saves one sample per task in `.tmp/M<n>.V/samples/`. This is a quality signal, not a flaky test: don't re-run until it passes. Results with warnings are passes.
 
-Validity isn't quality. Read each sample and review it against `references/llm.md` rule 10; replace the `content:` placeholder in the task's ledger line with `content: pass` or the failed items. Small variations in length, wording or order within the bands are not defects. "Run it like the user" for an app whose main output is generated content ends by reading that final output, not only confirming it was saved.
+Validity isn't quality. Read each sample and review it against the llm-module skill's `references/llm.md` rule 10; replace the `content:` placeholder in the task's ledger line with `content: pass` or the failed items. Small variations in length, wording or order within the bands are not defects. "Run it like the user" for an app whose main output is generated content ends by reading that final output, not only confirming it was saved.
 
 ## Failures
 

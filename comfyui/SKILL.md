@@ -3,7 +3,7 @@ name: comfyui
 description: Generate new images, game assets, character images, edit one to three existing images, create LTX-2.3 image-to-video clips, and create music or audio through a local ComfyUI Server API using the bundled workflows and Python examples. Also ships a copy-unchanged ComfyUI app module (TypeScript and Python: client, builders, job runner, prompt checks, prompt-writing tasks) for applications. Optional dark-green greenscreen plus bundled in-process ClearFrame background removal, switched on per project by AGENTS.md.
 compatibility: requires Python 3, network access to a local ComfyUI server, and the workflow models and custom nodes installed in ComfyUI
 metadata:
-  version: "6.0"
+  version: "6.1"
   category: "media-generation"
 ---
 
@@ -19,7 +19,7 @@ Two ways to use this skill:
 | Who calls ComfyUI | Use | Notes |
 |---|---|---|
 | An **agent operating ComfyUI directly** (this file's routing below) | The runners: `*.example.py` with the `00-write-*.md` and `0x-*.md` guides | Unchanged job fields and behaviour; now thin wrappers over `templates/app-py/comfyui_app` |
-| A **TypeScript application** (Next.js, Node 22+) | `templates/app-ts`: client, workflow builders, capability check, stateless job runner, prompt checks, `background.ts` (greenscreen + ClearFrame) and prompt-writing tasks for the app's own LLM through the shared LLM module (`@/lib/llm`, version 2.8.0 or newer) | Read `templates/app-ts/README.md` |
+| A **TypeScript application** (Next.js, Node 22+) | `templates/app-ts`: client, workflow builders, capability check, stateless job runner, prompt checks, `background.ts` (greenscreen + ClearFrame) and prompt-writing tasks for the app's own LLM through the shared LLM module (`@/lib/llm`, version 2.8.0 or newer, from the **llm-module** skill) | Read `templates/app-ts/README.md` |
 | A **Python application** | `templates/app-py`: everything except LLM calls (client, builders, runner, checks, sizes, LoRA, ClearFrame); standard library only, Python 3.10+ | Read `templates/app-py/README.md` |
 
 Rules for the app module:

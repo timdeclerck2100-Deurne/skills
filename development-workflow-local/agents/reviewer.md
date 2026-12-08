@@ -49,14 +49,14 @@ On a verification leaf, check first that "run it like the user" passed on the re
 6. **LLM integration** (when the app calls a model, `references/llm.md` → Review checklist). Each of these is MAJOR:
    - a model call, `ai`/`@ai-sdk/*` import or client outside `src/lib/llm/`;
    - any change to `src/lib/llm/`, `scripts/llm-prompt-check.ts`, `test/llm-module.test.ts`, `test/llm-tools.test.ts` or a `_tool-*` prompt or example;
-   - a project task that duplicates a shared tool, or a shared tool used outside its flow rules (`references/llm.md` → Shared tools);
+   - a project task that duplicates a shared tool, or a shared tool used outside its flow rules (the llm-module skill's `references/llm.md` → Shared tools);
    - a prompt over budget (not counting supplied instructions), or a prompt rule without the code check that enforces it;
    - a supplied instruction file that was edited, condensed, paraphrased, pasted into a template, or not listed with its sha256 in `SOURCE.md`;
    - a hard count, or a `fail` rule for a minor deviation (wording, style, order, a count inside the warning band);
    - truncated text;
    - IDs or whole records sent to the model;
    - a prompt built in code instead of `prompts/<task>.md`;
-   - a template written for people instead of the model (`references/llm.md` rule 11): it names techniques, pipelines, settings, inputs or tasks that don't apply to the call, restates code-enforced constraints or project policy, or carries override/precedence/caveat lists; a supplied guide included although it covers other tasks or pipelines; no rendered prompt saved for a changed task. Read the rendered prompt, not only the template;
+   - a template written for people instead of the model (the llm-module skill's `references/llm.md` rule 11): it names techniques, pipelines, settings, inputs or tasks that don't apply to the call, restates code-enforced constraints or project policy, or carries override/precedence/caveat lists; a supplied guide included although it covers other tasks or pipelines; no rendered prompt saved for a changed task. Read the rendered prompt, not only the template;
    - max output tokens, a thinking budget or a timeout set anywhere outside the module;
    - any sampling setting (temperature, top_p, top_k, min_p) or thinking on/off sent by the app (llama.cpp's domain);
    - JSON cleanup, model-specific hacks, or failure handling beyond the module's policy (automatic retries, extra repair loops, repairing cut-off or empty answers);

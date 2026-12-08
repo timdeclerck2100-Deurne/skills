@@ -1,3 +1,20 @@
+# v6.0 → v6.1
+
+## Why
+
+The shared LLM module that the TypeScript prompt tasks build on moved out of the development workflows into its own skill, **llm-module** (2.9.0).
+
+## What changed
+
+- **Documentation only:** `SKILL.md` and `templates/app-ts/README.md` name the llm-module skill as the source of the shared LLM module (still 2.8.0 or newer) and of the `references/llm.md` rules they cite.
+- **The app modules are unchanged and stay at module version 6.0.0** (`COMFY_MODULE_VERSION`, both `MANIFEST.json` files, `SOURCE.md`). `scripts/sync-templates.mjs` now reads the module version from `COMFY_MODULE_VERSION`, which must match in app-ts and app-py, instead of from `VERSION`, so a documentation-only skill release changes no module file.
+
+## Migrating from v6.0
+
+Replace the skill folder. Projects keep their module copy; install the `llm-module` skill if the project follows a development workflow.
+
+---
+
 # v5.2 → v6.0
 
 ## Why

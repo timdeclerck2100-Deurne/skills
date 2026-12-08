@@ -33,7 +33,7 @@ cp -r "$S/test/fixtures/comfyui" test/fixtures/
 ## Prerequisites and setup
 
 - **Node.js 22 or newer** (global `fetch` and `WebSocket`). The `@/` import alias points to `src/`.
-- **The shared LLM module, version 2.8.0 or newer, already copied** (`@/lib/llm`, `prompts/`, `scripts/llm-prompt-check.ts`). The prompt tasks need supplied includes (`{{> supplied/…}}`, since 2.4.0) and `LlmTask.runExample` (2.8.0). The module's `index.ts` exports the prompt tasks, so the module as a whole needs the LLM module; an app that only uses the client and checks still has to have it installed.
+- **The shared LLM module from the llm-module skill, version 2.8.0 or newer, already copied** (`@/lib/llm`, `prompts/`, `scripts/llm-prompt-check.ts`). The prompt tasks need supplied includes (`{{> supplied/…}}`, since 2.4.0) and `LlmTask.runExample` (2.8.0). The module's `index.ts` exports the prompt tasks, so the module as a whole needs the LLM module; an app that only uses the client and checks still has to have it installed.
 - **`sharp`** (`npm i sharp`) only for greenscreen + ClearFrame. It is loaded lazily, so apps that never set `background: 'greenscreen'` don't need it. Without it that path fails with a `config` error.
 - **Server-side only.** Never import the module from client components. The ComfyUI endpoint comes from the app's settings, read on the server.
 - **Next.js:** route handlers that call the module set `export const runtime = 'nodejs';` (not Edge).
@@ -290,7 +290,7 @@ Each is `await fn(input, runOptions?)` where `runOptions` are the LLM module's `
 
 ## Input contract: labelled facts chosen by the app
 
-`llm.md` rule 3 applies: send only the facts this call needs, with short labels. No IDs, file paths, service addresses or project policy. All fields are plain text. The app writes `purpose` and selects the facts **per request** from its saved data.
+The llm-module skill's `references/llm.md` rule 3 applies: send only the facts this call needs, with short labels. No IDs, file paths, service addresses or project policy. All fields are plain text. The app writes `purpose` and selects the facts **per request** from its saved data.
 
 | Field | Used by | Meaning |
 |---|---|---|
@@ -487,7 +487,7 @@ The six tasks are in `TASKS`, so the LLM module's prompt check covers them. Each
 npx tsx scripts/llm-prompt-check.ts _comfy-image-flux _comfy-edit-flux --out .tmp/<leaf>
 ```
 
-It writes the ledger and `samples/<task>.md` for the content review (`llm.md` rule 10). A model server that is down is "not run", not a pass.
+It writes the ledger and `samples/<task>.md` for the content review (the llm-module skill's `references/llm.md` rule 10). A model server that is down is "not run", not a pass.
 
 Rule 11 asks you to read the prompt as the model gets it. Render it with the same placeholder values the function sends:
 
@@ -529,5 +529,5 @@ Mapping old code to the module:
 - CR-004's `image-prompt`, `image-edit-prompt`, `video-prompt` and `music-prompt` map to `_comfy-image-flux`, `_comfy-edit-flux`, `_comfy-video-ltx23` and `_comfy-music-instrumental`. (Use `_comfy-image-krea2` when the user picks Krea2, and `_comfy-music-song` if the spec adds songs with vocals.)
 - Its `MediaTask` keeps persistence: the module only fills it through the hooks.
 - Retry and Regenerate semantics stay in the app.
-- It runs **LLM module 2.7.0**, so it must **copy the LLM module 2.8.0 again** first (the prompt tasks need `runExample`, new in 2.8.0).
+- It runs **LLM module 2.7.0**, so it must **copy the LLM module (2.8.0 or newer, from the llm-module skill) again** first (the prompt tasks need `runExample`, new in 2.8.0).
 - Migration is its own change request, after M13.

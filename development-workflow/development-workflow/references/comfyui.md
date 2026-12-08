@@ -1,6 +1,6 @@
 # ComfyUI integration
 
-Applies when the app itself generates images, edits images, makes video clips or music through a ComfyUI server. Every app uses the same, proven access: the comfyui skill's app module (comfyui skill 6.x). It builds the graphs, talks to the server, waits, validates the files and writes the model prompts, so the app only decides *what* to make and *when*. Compatibility: **comfyui app module 6.x needs LLM module ≥ 2.8.0** (supplied includes and `runExample`); the prompt tasks run on the shared LLM module (`references/llm.md`).
+Applies when the app itself generates images, edits images, makes video clips or music through a ComfyUI server. Every app uses the same, proven access: the comfyui skill's app module (comfyui skill 6.x). It builds the graphs, talks to the server, waits, validates the files and writes the model prompts, so the app only decides *what* to make and *when*. Compatibility: **comfyui app module 6.x needs the llm-module skill's module ≥ 2.8.0** (supplied includes and `runExample`); the prompt tasks run on that shared LLM module (`references/llm.md`).
 
 ## The shared module
 

@@ -1,5 +1,17 @@
 # Napkin Promotion — changes
 
+## 1.6: the shared LLM module is its own skill
+
+### Why
+
+The shared LLM module moved out of the development workflows into the **llm-module** skill (2.9.0). Generated packages pointed to the old `templates/local-llm/` folder.
+
+### What changed
+
+- **`templates/agents.md`:** the AI section says to follow the llm-module skill plus the workflow's `references/llm.md`, and to copy the module from the llm-module skill's `templates/app-ts/`. The project skills list adds `llm-module` for apps that use AI.
+- **`templates/start-prompt.md`:** Foundation copies the module from the llm-module skill.
+- **`references/02-questions.md`, `04-blueprint.md`, `writing-rules.md`:** "the development-workflow's shared LLM module" is now "the llm-module skill's shared LLM module".
+
 ## Extend mode: one new extension spec for an existing plan
 
 ### Why

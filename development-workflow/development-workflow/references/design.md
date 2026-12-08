@@ -148,7 +148,7 @@ The reviewer opens the baseline and the app capture for at least one row per scr
 
 ## 9. UI patterns for the shared LLM tools
 
-Apps that use the shared LLM tools (`llm.md` → Shared tools) build these UIs with their own components and design (a design contract, when there is one, decides the look). The skill ships no components. Behaviour:
+Apps that use the shared LLM tools (the llm-module skill's `references/llm.md` → Shared tools) build these UIs with their own components and design (a design contract, when there is one, decides the look). The skill ships no components. Behaviour:
 
 - **Questions card** (one per message, in the chat):
   - Each question shows its prompt, a hint ("Choose one" for `single`, "Choose any" for `multiple`), its options as selectable chips and a **Your own answer** field. A question with `ownAnswer: 'none'` shows the app's own picker instead (e.g. saved images or upload). A question without options shows only the own-answer field, which is then required.

@@ -1,14 +1,14 @@
 ---
 name: development-workflow-local
-description: Development workflow for local AI models with a 120k-token context (v2.18, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
+description: Development workflow for local AI models with a 120k-token context (v2.19, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
 compatibility: OpenCode 1.x agents with local models; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "2.18"
+  version: "2.19"
   based-on: "development-workflow 3.9"
 ---
 
-# Development Workflow — Local AI v2.18
+# Development Workflow — Local AI v2.19
 
 The goal is working, simple code delivered by local models that have a limited context (about 120k tokens). Three rules make that work and override anything else in this skill:
 
@@ -40,13 +40,13 @@ Default for web apps: **plain HTTP on a trusted LAN**, working at `http://<LAN-I
 
 ## LLM integration
 
-When the app calls a language model, follow `references/llm.md`:
+When the app calls a language model, follow the **llm-module** skill (install it next to this one) and `references/llm.md`:
 
-- **One shared module.** Foundation copies `templates/local-llm/` into the project (`src/lib/llm/` and its scripts and tests). Every model call goes through it; nobody edits it in a project or builds model access of their own. Projects add only tasks (`src/ai/tasks.ts`), prompt templates (`prompts/<task>.md`) and example sets. The module's shared tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory) are used where they fit instead of new tasks (`references/llm.md` → Shared tools).
+- **One shared module.** Foundation copies the llm-module skill's `templates/app-ts/` into the project (`src/lib/llm/` and its scripts and tests). Every model call goes through it; nobody edits it in a project or builds model access of their own. Projects add only tasks (`src/ai/tasks.ts`), prompt templates (`prompts/<task>.md`) and example sets. The module's shared tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory) are used where they fit instead of new tasks (the llm-module skill's `references/llm.md` → Shared tools).
 - **Tolerant validation.** Sentence, word and item counts are targets: within ±30% accepted, within ±60% accepted with a warning, beyond that invalid. Wording, style and order are never validated; text is never truncated.
 - **Central output limits.** Max output tokens (32 000) and the thinking budget (16 000) are OpenCode's values, set once in the module, never per task or per call. Thinking is always on.
 - **Supplied instructions (optional).** Complete prompt guides from a skill library (e.g. ComfyUI) live verbatim in `prompts/supplied/<library>/`, are included with `{{> supplied/…}}`, and are exempt from the prompt budget.
-- **Prompts are written for the model.** A template holds only what this call needs: no techniques, pipelines, settings or tasks that don't apply, no restated code checks or project policy, no override or caveat lists. The rendered prompt of each new or changed task is saved and read as the model gets it (`references/llm.md` rule 11).
+- **Prompts are written for the model.** A template holds only what this call needs: no techniques, pipelines, settings or tasks that don't apply, no restated code checks or project policy, no override or caveat lists. The rendered prompt of each new or changed task is saved and read as the model gets it (the llm-module skill's `references/llm.md` rule 11).
 - **Central policies.** Timeout (counted from admission), repair once/never, admission (an app-wide lock replaces the queue when several processes call the model) and the `onRejected` hook are central settings, never per task.
 - **Optional API key.** The module sends one only when the server requires it; stored server-side, never logged or hard-coded.
 - **Model settings are llama.cpp's.** The app never sends temperature, top_p, top_k, min_p or thinking on/off; they're set on llama-server.
@@ -56,7 +56,7 @@ When the app calls a language model, follow `references/llm.md`:
 
 ## ComfyUI integration
 
-When the app generates images, video or music through ComfyUI, follow `references/comfyui.md`: Foundation (or the first leaf that needs it) copies the comfyui skill's app module (`templates/app-ts` or `app-py`) unchanged; every ComfyUI call goes through it (no hand-built graphs, no direct requests); the app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy from `AGENTS.md`, never from prompts; prompt tasks come from `COMFY_PROMPT_TASKS`; review and manual prompts go through `validateSubmittedPrompt`. Compatibility: comfyui app module 6.x needs LLM module ≥ 2.8.0 (supplied includes and `runExample`).
+When the app generates images, video or music through ComfyUI, follow `references/comfyui.md`: Foundation (or the first leaf that needs it) copies the comfyui skill's app module (`templates/app-ts` or `app-py`) unchanged; every ComfyUI call goes through it (no hand-built graphs, no direct requests); the app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy from `AGENTS.md`, never from prompts; prompt tasks come from `COMFY_PROMPT_TASKS`; review and manual prompts go through `validateSubmittedPrompt`. Compatibility: comfyui app module 6.x needs the llm-module skill's module ≥ 2.8.0 (supplied includes and `runExample`).
 
 ## Design sources
 
@@ -83,7 +83,7 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 | `history/M*.md` | One short entry per closed leaf | Documenter |
 | `changes/CR-*.md` | Larger change requests | Documenter, from the planner's output |
 | `.tmp/research/R-*.md` | Research packages (temporary; deleted with the milestone's `.tmp/` content) | Researcher |
-| `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the skill in Foundation; never edited |
+| `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the llm-module skill's `templates/app-ts/` in Foundation; never edited |
 
 **Keep them small; agents read them every session.** `current_task.md` under about 60 lines; a history entry under about 15 lines. No session IDs, hashes, disclaimers or pointers to `.tmp/`.
 

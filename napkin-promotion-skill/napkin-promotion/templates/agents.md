@@ -12,7 +12,7 @@ This project uses the `development-workflow` skill (v<workflow-version>). Load i
 <The confirmed network target. For plain HTTP on a LAN: "Plain HTTP on a trusted LAN: the app works from any device on the network at http://LAN-IP:port, in dev and built mode, with no configuration step. No HTTPS requirement, no loopback-only defaults, no secure-context-only browser APIs without the project's lan-safe helper. Follow the skill's references/lan.md.">
 
 ## LLM integration
-<App uses AI: "Follow the skill's `references/llm.md`. All model calls go through the shared module `src/lib/llm/`, copied unchanged from the skill's `templates/local-llm/` in Foundation and never edited here. AI tasks: `src/ai/tasks.ts`; prompt templates: `prompts/<task>.md`; example inputs for prompt checks: `test/prompt-examples/<task>/`; prompt checks: `npx tsx scripts/llm-prompt-check.ts <tasks> --out .tmp/M<n>.V`, content-review samples in `.tmp/M<n>.V/samples/`. Model server: <address — filled in by the user>, model: <id — filled in by the user>, set in the app's settings or `.env`. Max output tokens and the thinking budget are set only in the module, never per task. Thinking is always on; sampling (temperature, top_p, top_k, min_p) is set on llama-server, never in the app. Sentence, word and item counts are targets: within ±30% accepted, within ±60% accepted with a warning, beyond that invalid.">
+<App uses AI: "Follow the llm-module skill and the workflow skill's `references/llm.md`. All model calls go through the shared module `src/lib/llm/`, copied unchanged from the llm-module skill's `templates/app-ts/` in Foundation and never edited here. AI tasks: `src/ai/tasks.ts`; prompt templates: `prompts/<task>.md`; example inputs for prompt checks: `test/prompt-examples/<task>/`; prompt checks: `npx tsx scripts/llm-prompt-check.ts <tasks> --out .tmp/M<n>.V`, content-review samples in `.tmp/M<n>.V/samples/`. Model server: <address — filled in by the user>, model: <id — filled in by the user>, set in the app's settings or `.env`. Max output tokens and the thinking budget are set only in the module, never per task. Thinking is always on; sampling (temperature, top_p, top_k, min_p) is set on llama-server, never in the app. Sentence, word and item counts are targets: within ±30% accepted, within ±60% accepted with a warning, beyond that invalid.">
 <No AI: "Not used: the app makes no language-model calls.">
 
 ## Execution scope
@@ -27,7 +27,7 @@ User-owned; agents read them but never edit them:
   (one line per extension)
 
 ## Project skills
-<Standard web app: shadcn — mandatory UI component foundation. If the app uses AI: ai-sdk — reference for the AI SDK v7 that the shared LLM module is built on; app code calls the model only through `src/lib/llm/`; migrate-ai-sdk-v6-to-v7 — only if v6 is installed or v6-style code exists.>
+<Standard web app: shadcn — mandatory UI component foundation. If the app uses AI: llm-module — the shared LLM module and the rules for AI tasks and prompts; ai-sdk — reference for the AI SDK v7 that the shared LLM module is built on; app code calls the model only through `src/lib/llm/`; migrate-ai-sdk-v6-to-v7 — only if v6 is installed or v6-style code exists.>
 <Other app types: "None listed — add any skills you use for <stack>.">
 
 ## Environment

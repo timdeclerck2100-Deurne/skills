@@ -38,7 +38,7 @@ You check how a closed milestone was carried out against the `development-workfl
    - Did questions reach the user one decision at a time, through the orchestrator?
    - Did code or plans add safeguards beyond the risk level?
    - When design sources exist: is there a current `design_contract.md` (the script compares its sha256 values), did every leaf with Screens record a comparison outcome, and did verification end with the page-for-page comparison? Missing comparisons, a stale contract or screens merged against the map are JUDGEMENT; missing hashes in the contract are MECHANICAL.
-   - When the app calls a model: did prompt checks (`scripts/llm-prompt-check.ts`) and the content review run, did prompts stay within `references/llm.md`, and is `src/lib/llm/` still the unchanged shared module (the script compares it)?
+   - When the app calls a model: did prompt checks (`scripts/llm-prompt-check.ts`) and the content review run, did prompts stay within the llm-module skill's `references/llm.md` rules, and is `src/lib/llm/` still the unchanged shared module (the script compares it with its `MANIFEST.json`, or with the frozen 2.8.0 hashes for older copies)?
 4. Separate deviations the user decided from drift. A deviation explained by an explicit user instruction in the history is not a finding; mention it under Info at most.
 5. For each finding, check the previous milestone's audit or history once: did the same thing happen before? If so, mark it as recurring.
 

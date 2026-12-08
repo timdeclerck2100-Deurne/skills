@@ -174,12 +174,11 @@ if (exists("prompts")) {
     if (words > 300) big.push(`${f} (${words} words)`);
   }
   metrics.promptsOverBudget = big.length;
-  if (big.length) add("judgement", "prompt-budget", `${big.length} prompt templates exceed ~300 words (references/llm.md rule 5): ${big.slice(0, 5).join(", ")}`);
+  if (big.length) add("judgement", "prompt-budget", `${big.length} prompt templates exceed ~300 words (llm-module references/llm.md rule 5): ${big.slice(0, 5).join(", ")}`);
 }
 
-// ---- Shared LLM module (v3.11) -------------------------------------------
+// ---- Shared LLM module (llm-module skill) -----------------------------------
 const SKIP = new Set(["node_modules", ".tmp", ".next", "dist", "build", ".git", "coverage", "archive", ".opencode"]);
-const templateRoot = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), "templates", "local-llm");
 const norm = (t) => (t ?? "").replace(/\r\n/g, "\n").trimEnd();
 const appFiles = walkFiles(root, [".ts", ".tsx", ".js", ".jsx", ".mjs"], SKIP).map((f) => path.relative(root, f).split(path.sep).join("/"));
 const isTest = (f) => /(^|\/)(test|tests|__tests__)\//.test(f) || /\.(test|spec)\.[tj]sx?$/.test(f);
@@ -191,39 +190,62 @@ const directCalls = outsideModule.filter((f) => {
 const hasModule = exists("src/lib/llm/index.ts");
 const limitSettings = outsideModule.filter((f) => /\b(maxOutputTokens|max_tokens|reasoning_budget_tokens|thinking_budget_tokens|thinkingBudget)\b/.test(read(f) || ""));
 if (hasModule && limitSettings.length) {
-  add("judgement", "llm-limits-outside-module", `output limits or thinking budget set outside the shared module (llm.md rule 7: central only): ${limitSettings.slice(0, 5).join(", ")}`);
+  add("judgement", "llm-limits-outside-module", `output limits or thinking budget set outside the shared module (llm-module references/llm.md rule 7: central only): ${limitSettings.slice(0, 5).join(", ")}`);
 }
 const hardcodedKeys = outsideModule.filter((f) => /apiKey\s*:\s*["'`][^"'`\s]{4,}["'`]|Bearer\s+[A-Za-z0-9._-]{8,}/.test(read(f) || ""));
 if (hardcodedKeys.length) {
-  add("judgement", "llm-hardcoded-key", `API key or Bearer token hard-coded in app code (llm.md: optional, from settings or LLM_API_KEY only): ${hardcodedKeys.slice(0, 5).join(", ")}`);
+  add("judgement", "llm-hardcoded-key", `API key or Bearer token hard-coded in app code (llm-module references/llm.md: optional, from settings or LLM_API_KEY only): ${hardcodedKeys.slice(0, 5).join(", ")}`);
 }
 const modelSettings = outsideModule.filter((f) => /\b(temperature|topP|top_p|topK|top_k|minP|min_p|enable_thinking|chat_template_kwargs)\b/.test(read(f) || ""));
 if (hasModule && modelSettings.length) {
-  add("judgement", "llm-model-settings", `sampling settings or a thinking switch in app code (llm.md rule 7: llama.cpp's domain, never sent by the app): ${modelSettings.slice(0, 5).join(", ")}`);
+  add("judgement", "llm-model-settings", `sampling settings or a thinking switch in app code (llm-module references/llm.md rule 7: llama.cpp's domain, never sent by the app): ${modelSettings.slice(0, 5).join(", ")}`);
 }
 metrics.llmModule = hasModule;
 if (directCalls.length) {
   add("judgement", hasModule ? "llm-direct-calls" : "llm-module-missing",
     `${directCalls.length} files call a model or import the AI SDK outside the shared module: ${directCalls.slice(0, 5).join(", ")}` +
-      (hasModule ? "" : " (src/lib/llm/ is missing: the first milestone should have copied templates/local-llm/)"));
+      (hasModule ? "" : " (src/lib/llm/ is missing: copy the llm-module skill's templates/app-ts/ first, as references/llm.md says)"));
 }
-if (hasModule && fs.existsSync(templateRoot)) {
-  // Skill-owned files, by path relative to the template (v3.25: src/lib/llm/tools/, the shared tools'
-  // prompts, examples and tests). Project tasks' prompts and examples are not compared.
-  const rel = (f) => path.relative(templateRoot, f).split(path.sep).join("/");
-  const tplModule = walkFiles(path.join(templateRoot, "src/lib/llm"), [".ts"], new Set()).map(rel);
-  const owned = [
-    "scripts/llm-prompt-check.ts",
-    ...walkFiles(path.join(templateRoot, "test"), [".ts"], new Set()).map(rel).filter((f) => /^test\/llm-[\w-]+\.test\.ts$/.test(f)),
-    ...walkFiles(path.join(templateRoot, "prompts"), [".md"], new Set()).map(rel).filter((f) => /^prompts\/_tool-/.test(f)),
-    ...walkFiles(path.join(templateRoot, "test/prompt-examples"), [".json"], new Set()).map(rel).filter((f) => /^test\/prompt-examples\/_tool-/.test(f)),
-  ];
-  const changed = [...tplModule, ...owned].filter((r) => norm(read(r)) !== norm(fs.readFileSync(path.join(templateRoot, r), "utf8")));
-  const extra = walkFiles(path.join(root, "src/lib/llm"), [""], new Set()).map((f) => path.relative(root, f).split(path.sep).join("/")).filter((r) => !tplModule.includes(r));
-  metrics.llmModuleChanged = changed.length + extra.length;
-  if (changed.length || extra.length) {
-    add("judgement", "llm-module-edited",
-      `shared LLM module differs from the skill template: ${[...changed.map((f) => `${f} (changed or missing)`), ...extra.map((f) => `${f} (extra)`)].slice(0, 6).join(", ")} → restore it, or move the change into the skill template`);
+if (hasModule) {
+  // Module 2.9.0+: the module's MANIFEST.json travels with the copy (src/lib/llm/MANIFEST.json, llm-module skill
+  // 2.9.0+) and lists every skill-owned file with the sha256 of its normalised text, relative to the project
+  // root. Copies from before 2.9.0 have no manifest: they are compared with the frozen 2.8.0 hashes of both
+  // workflows' copies (scripts/llm-module-legacy.json). Project tasks' prompts and examples are not compared.
+  const sha = (t) => crypto.createHash("sha256").update(norm(t)).digest("hex");
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  let candidates = null;
+  let note = "";
+  const manifestText = read("src/lib/llm/MANIFEST.json");
+  if (manifestText !== null && manifestText !== undefined) {
+    try { candidates = [JSON.parse(manifestText).files]; } catch { candidates = null; }
+    if (!candidates || !candidates[0] || typeof candidates[0] !== "object") {
+      candidates = null;
+      metrics.llmModuleChanged = 1;
+      add("judgement", "llm-module-edited", "src/lib/llm/MANIFEST.json is unreadable → copy the module again from the llm-module skill");
+    }
+  } else {
+    try {
+      candidates = Object.values(JSON.parse(fs.readFileSync(path.join(scriptDir, "llm-module-legacy.json"), "utf8")).variants);
+      note = " (module copied before 2.9.0 without MANIFEST.json: compared with module 2.8.0)";
+    } catch {
+      candidates = null;
+      metrics.llmModuleChanged = 1;
+      add("judgement", "llm-module-edited", "src/lib/llm/ has no MANIFEST.json (copied before module 2.9.0) and this audit's scripts/llm-module-legacy.json is missing or unreadable, so the copy can't be verified → reinstall the workflow skill, or copy the module again from the llm-module skill");
+    }
+  }
+  if (candidates) {
+    const inModule = walkFiles(path.join(root, "src/lib/llm"), [""], new Set()).map((f) => path.relative(root, f).split(path.sep).join("/"));
+    let best = null;
+    for (const listed of candidates) {
+      const changed = Object.entries(listed).filter(([r, want]) => { const t = read(r); return t === null || t === undefined || sha(t) !== String(want).toLowerCase(); }).map(([r]) => r);
+      const extra = inModule.filter((r) => r !== "src/lib/llm/MANIFEST.json" && !(r in listed));
+      if (!best || changed.length + extra.length < best.changed.length + best.extra.length) best = { changed, extra };
+    }
+    metrics.llmModuleChanged = best.changed.length + best.extra.length;
+    if (metrics.llmModuleChanged) {
+      add("judgement", "llm-module-edited",
+        `shared LLM module differs from the llm-module skill's copy${note}: ${[...best.changed.map((f) => `${f} (changed or missing)`), ...best.extra.map((f) => `${f} (extra)`)].slice(0, 6).join(", ")} → restore it, or move the change into the llm-module skill as a new version`);
+    }
   }
 }
 const tasksFile = read("src/ai/tasks.ts");

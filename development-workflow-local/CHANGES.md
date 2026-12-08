@@ -1,3 +1,22 @@
+# development-workflow-local v2.19
+
+## Why
+
+The shared LLM module lived in two identical copies, one here and one in the other development workflow, with nothing checking that they stayed equal. The comfyui app module depends on it too. It now has one home: the new **llm-module** skill (2.9.0).
+
+## What changed
+
+- **Removed `templates/local-llm/`.** Foundation now copies the module from the llm-module skill's `templates/app-ts/`. Module 2.9.0 has the same API and behaviour as 2.8.0; it adds `src/lib/llm/MANIFEST.json` and neutral header comments.
+- **`references/llm.md`** keeps only what this workflow decides: when the module is copied, `<run>` = the leaf id (`.tmp/<leaf>/`), checks at milestone verification, Planning and the MAJOR review checklist. The shared module, shared tools, rules 1–11 and tests moved to the llm-module skill's `references/llm.md`, with the same rule numbers.
+- **SKILL.md, README, agents, AGENTS templates and project templates** name the llm-module skill as the module's source and say where its rules are. Apps that call a model need the llm-module skill installed next to this one.
+- **`workflow-audit.mjs`:** checks `src/lib/llm/` against the `MANIFEST.json` that travels with the copy, so it no longer needs the module template next to the script. Copies from before 2.9.0 (no manifest) are checked against frozen 2.8.0 hashes of both workflows' copies (`scripts/llm-module-legacy.json`). An extra file under `src/lib/llm/` is still reported. The other LLM checks are unchanged.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files, and install the `llm-module` skill in the same skills folder. Projects on module 2.8.0 need nothing else: the audit accepts their copy. Projects on older modules recopy as before, now from the llm-module skill.
+
+---
+
 # development-workflow-local v2.18
 
 ## Why

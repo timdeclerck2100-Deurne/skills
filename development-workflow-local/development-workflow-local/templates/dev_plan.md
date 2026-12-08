@@ -41,7 +41,7 @@
 
 ## AI tasks
 
-<Only if the app calls a model. Model access is the shared module (`templates/local-llm/`, copied in M0). One row per task; rules in code, not prompts (`references/llm.md`). Counts are targets: accepted ±30%, warning ±60%.>
+<Only if the app calls a model. Model access is the shared module (the llm-module skill's `templates/app-ts/`, copied in M0). One row per task; rules in code, not prompts (`references/llm.md`). Counts are targets: accepted ±30%, warning ±60%.>
 
 | Task | Input facts | Output (schema / prose) | Targets (accepted range) | Code after the response |
 |---|---|---|---|---|

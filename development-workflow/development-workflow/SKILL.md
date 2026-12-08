@@ -1,13 +1,13 @@
 ---
 name: development-workflow
-description: Milestone-driven development workflow (v3.27) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
+description: Milestone-driven development workflow (v3.28) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
 compatibility: OpenCode 1.x agents; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.27"
+  version: "3.28"
 ---
 
-# Development Workflow v3.27
+# Development Workflow v3.28
 
 The goal is working, simple code delivered with as few steps as the work actually needs. Every rule here should either prevent a real defect or save time. If a step adds neither, skip it.
 
@@ -37,9 +37,9 @@ Every check runs against the project's real code, started the way the user start
 
 ## LLM integration
 
-When the app itself calls a language model, follow `references/llm.md`:
+When the app itself calls a language model, follow the **llm-module** skill (install it next to this one) and `references/llm.md`:
 
-- **One shared module.** The first milestone copies `templates/local-llm/` into the project (`src/lib/llm/` with its scripts and tests). Every model call goes through it; nobody edits it in a project or builds model access of their own. Projects add only tasks (`src/ai/tasks.ts`), prompt templates (`prompts/<task>.md`) and example sets. The module's shared tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory) are used where they fit instead of new tasks (`references/llm.md` → Shared tools).
+- **One shared module.** The first milestone copies the llm-module skill's `templates/app-ts/` into the project (`src/lib/llm/` with its scripts and tests). Every model call goes through it; nobody edits it in a project or builds model access of their own. Projects add only tasks (`src/ai/tasks.ts`), prompt templates (`prompts/<task>.md`) and example sets. The module's shared tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory) are used where they fit instead of new tasks (the llm-module skill's `references/llm.md` → Shared tools).
 - **Tolerant validation.** Sentence, word and item counts are targets: within ±30% accepted, within ±60% accepted with a warning, beyond that invalid. Wording, style and order are never validated; text is never truncated.
 - **Central output limits.** Max output tokens (32 000) and the thinking budget (16 000) are OpenCode's values, set once in the module, never per task or per call. Thinking is always on.
 - **Supplied instructions (optional).** Complete prompt guides from a skill library (e.g. ComfyUI) live verbatim in `prompts/supplied/<library>/`, are included with `{{> supplied/…}}`, and are exempt from the prompt budget. Only a guide written for the model and fitting exactly this task is included; never one neutralised with override lines.
@@ -47,13 +47,13 @@ When the app itself calls a language model, follow `references/llm.md`:
 - **Optional API key.** The module sends one only when the server requires it; stored server-side, never logged or hard-coded.
 - **Model settings are llama.cpp's.** The app never sends temperature, top_p, top_k, min_p or thinking on/off; they're set on llama-server.
 - **JSON the Open WebUI way.** Structured answers are read from the first `{` to the last `}` and checked against the task's schema.
-- **Prompts are written for the model.** A template holds only what this call needs: no techniques, pipelines, settings or tasks that don't apply, no restated code checks or project policy, no override or caveat lists. The rendered prompt of each new or changed task is saved and read as the model gets it (`references/llm.md` rule 11).
+- **Prompts are written for the model.** A template holds only what this call needs: no techniques, pipelines, settings or tasks that don't apply, no restated code checks or project policy, no override or caveat lists. The rendered prompt of each new or changed task is saved and read as the model gets it (the llm-module skill's `references/llm.md` rule 11).
 - Code enforces what code can; one task per call; only the needed context; a small schema; short prompts in one template per task; one request at a time per model server; no automatic retries; one repair only for a completed, non-empty invalid answer, then *failed* with **Retry**; logs never hold generated content.
 - At milestone verification, `scripts/llm-prompt-check.ts` checks prompt validity against the real model, and one real output per task is saved and reviewed for content (grounded, consistent, clean, complete, not repetitive, fit for use).
 
 ## ComfyUI integration
 
-When the app generates images, video or music through ComfyUI, follow `references/comfyui.md`: the first leaf that needs it copies the comfyui skill's app module (`templates/app-ts` or `app-py`) unchanged; every ComfyUI call goes through it (no hand-built graphs, no direct requests); the app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy from `AGENTS.md`, never from prompts; prompt tasks come from `COMFY_PROMPT_TASKS`; review and manual prompts go through `validateSubmittedPrompt`. Compatibility: comfyui app module 6.x needs LLM module ≥ 2.8.0 (supplied includes and `runExample`).
+When the app generates images, video or music through ComfyUI, follow `references/comfyui.md`: the first leaf that needs it copies the comfyui skill's app module (`templates/app-ts` or `app-py`) unchanged; every ComfyUI call goes through it (no hand-built graphs, no direct requests); the app persists `onPromptId` before waiting; retry attempts come from the risk level and the background policy from `AGENTS.md`, never from prompts; prompt tasks come from `COMFY_PROMPT_TASKS`; review and manual prompts go through `validateSubmittedPrompt`. Compatibility: comfyui app module 6.x needs the llm-module skill's module ≥ 2.8.0 (supplied includes and `runExample`).
 
 ## Design sources
 
@@ -76,7 +76,7 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 | `changes/CR-*.md` | Larger change requests | Documenter, from the planner's output |
 | `design_contract.md` | The design contract (only when design sources exist; `references/design.md`) | Documenter, from the planner's output |
 | Design document and visual reference | Presentation authority; produced by external tools | User; agents never edit them |
-| `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the skill's `templates/local-llm/`; never edited |
+| `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the llm-module skill's `templates/app-ts/`; never edited |
 
 Don't duplicate content between these files. If templates are missing, create them from `templates/`.
 
@@ -197,7 +197,7 @@ Adds no features. It runs a **fixed checklist**, written in the milestone file w
 1. **Run it like the user:** a fresh start with the documented commands exactly as the README gives them (dev and built/production start), opened through the LAN address when the network target is LAN, using `AGENTS.md` → Test instance settings for data and port only. In the browser, create, save and reopen one thing, and use the milestone's main flow once.
 2. Full suite once, plus coverage of the milestone's changed files (>= 75%).
 3. The browser checks and live checks the checklist names (`AGENTS.md` sets the viewports and live services).
-4. Prompt checks (`scripts/llm-prompt-check.ts <tasks> --out .tmp/M<n>.V`) and content review for the AI tasks the milestone added or changed, plus their rendered prompts (`references/llm.md` rules 9–11), when the app uses a model.
+4. Prompt checks (`scripts/llm-prompt-check.ts <tasks> --out .tmp/M<n>.V`) and content review for the AI tasks the milestone added or changed, plus their rendered prompts (the llm-module skill's `references/llm.md` rules 9–11), when the app uses a model.
 5. Any extra check the milestone plan explicitly flagged.
 6. When a design contract exists, **last**: the page-for-page comparison of every screen the milestone owns at its contract viewports (`references/design.md` §5–§6), on the final code. Baselines are reused from `.tmp/M<n>-reference/`; app captures are fresh. A fix after it re-compares the screens the fix touched, so the comparison stays the final activity.
 

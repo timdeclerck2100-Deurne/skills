@@ -12,8 +12,17 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T = path.join(ROOT, 'templates');
 const check = process.argv.includes('--check');
-const version = readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
-const MODULE_VERSION = `${version}.0`;
+// The app module has its own version (COMFY_MODULE_VERSION in both modules); the skill VERSION may move
+// ahead of it for documentation-only releases (skill 6.1 ships module 6.0.0). The manifests and SOURCE.md
+// follow the module version, so a docs-only skill release changes no module file.
+const tsVersion = readFileSync(path.join(T, 'app-ts/src/lib/comfyui/index.ts'), 'utf8').match(/COMFY_MODULE_VERSION = '([^']+)'/)?.[1];
+const pyVersion = readFileSync(path.join(T, 'app-py/comfyui_app/__init__.py'), 'utf8').match(/COMFY_MODULE_VERSION = "([^"]+)"/)?.[1];
+if (!tsVersion || tsVersion !== pyVersion) {
+  console.error(`COMFY_MODULE_VERSION differs between app-ts (${tsVersion}) and app-py (${pyVersion})`);
+  process.exit(1);
+}
+const MODULE_VERSION = tsVersion;
+const version = MODULE_VERSION.split('.').slice(0, 2).join('.'); // the skill version that introduced this module version
 let stale = [];
 
 const WORKFLOWS = [

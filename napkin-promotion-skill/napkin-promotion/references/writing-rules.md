@@ -11,7 +11,7 @@
 - `AGENTS.md` contains exactly the sections of its template, filled in for this project, and no other process rules. It holds only project-specific rules, and leaves values the app can't know (server addresses, ports, test commands) as clearly marked placeholders.
 - If the app makes its own LLM calls:
   - state sentence, word and item counts for the app's generated output as targets, never as hard limits ("about 3 sentences", "about 5 options"); the shared LLM module accepts ±30%, and up to ±60% with a warning. Use an exact item count only when the user really needs that number (e.g. a fixed number of slots in the UI);
-  - never specify model settings (temperature, top_p, thinking on/off), max output tokens or thinking budgets: llama-server and the development-workflow's shared LLM module own them;
+  - never specify model settings (temperature, top_p, thinking on/off), max output tokens or thinking budgets: llama-server and the llm-module skill's shared LLM module own them;
   - describe a failed AI step as the user sees it: *failed* with **Retry**.
 
 ## Template mechanics

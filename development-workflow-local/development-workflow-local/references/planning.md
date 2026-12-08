@@ -55,7 +55,7 @@ If a check the user wants can't run here, say so during planning and agree on an
 Written in the milestone file's `M<n>.V` entry and not extended later:
 
 - Run it like the user (`references/testing.md`).
-- Prompt checks (`scripts/llm-prompt-check.ts <tasks>`) and content review for AI tasks the milestone added or changed (`references/llm.md` rules 9–10).
+- Prompt checks (`scripts/llm-prompt-check.ts <tasks>`) and content review for AI tasks the milestone added or changed (the llm-module skill's `references/llm.md` rules 9–10).
 - Full suite + coverage of changed files.
 - Browser checks: which pages, at which viewports.
 - Live checks: which features get one smoke run.

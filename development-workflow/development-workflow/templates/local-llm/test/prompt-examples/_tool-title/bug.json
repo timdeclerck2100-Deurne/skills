@@ -1,1 +1,0 @@
-{ "first": "My React useEffect runs twice on every page load in development. Is that a bug in my code?", "reply": "No. In development, React Strict Mode mounts components twice to surface side effects…" }

@@ -39,4 +39,4 @@ node <skills>/napkin-promotion/scripts/napkin.mjs banned list      # add <w> | r
 node <skills>/napkin-promotion/scripts/napkin.mjs workflow-version 3.11
 ```
 
-See `CHANGES.md` for what changed (latest: packages for development-workflow v3.11 and its shared LLM module).
+See `CHANGES.md` for what changed (latest: 1.6, generated packages take the shared LLM module from the `llm-module` skill).

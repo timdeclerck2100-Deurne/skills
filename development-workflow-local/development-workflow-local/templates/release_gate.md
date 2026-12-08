@@ -38,8 +38,8 @@ No feature leaves. Each leaf records its results in `.tmp/M<n>/results.md` (one 
 - <Only if the app calls a model; otherwise delete this leaf.>
 - **Acceptance criteria:**
   - [ ] Prompt checks for every AI task against the live model: `npx tsx scripts/llm-prompt-check.ts --all --out .tmp/M<n>` (tasks: <task list>)
-  - [ ] Each sample in `.tmp/M<n>/samples/` (plus the final assembled output) reviewed against `references/llm.md` rule 10
-  - [ ] `src/lib/llm/` matches the skill's `templates/local-llm/` (no project edits)
+  - [ ] Each sample in `.tmp/M<n>/samples/` (plus the final assembled output) reviewed against the llm-module skill's `references/llm.md` rule 10
+  - [ ] `src/lib/llm/` matches its `MANIFEST.json` from the llm-module skill (no project edits; the audit checks it)
 
 ### M<n>.5 — Quarantine and known issues
 

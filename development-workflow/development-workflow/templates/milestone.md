@@ -39,7 +39,7 @@
   - [ ] Browser checks: <page/flow> at <viewports from AGENTS.md>
   - [ ] Live checks: <feature → one smoke run each | none>
   - [ ] Prompt checks: <`npx tsx scripts/llm-prompt-check.ts <changed tasks> --out .tmp/M<n>.V` | none>
-  - [ ] Content review: <each sample in `.tmp/M<n>.V/samples/` reviewed against llm.md rule 10 | none>
+  - [ ] Content review: <each sample in `.tmp/M<n>.V/samples/` reviewed against the llm-module skill's `references/llm.md` rule 10 | none>
   - [ ] Extra checks: <none | list>
   - [ ] Page-for-page comparison (last; only with a design contract): <every screen this milestone owns> at <contract viewports and device modes>; baselines from `.tmp/M<n>-reference/`, fresh app captures (`references/design.md` §5–§6)
 - Results ledger: `.tmp/M<n>.V/results.md`. Re-run only failed checks and checks covering fixed files.

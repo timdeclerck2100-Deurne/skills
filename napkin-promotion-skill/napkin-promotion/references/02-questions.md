@@ -15,7 +15,7 @@ The questions must:
 - **settle the app type** (Standard web app, Desktop app, Game, Mobile app, CLI / tool, Other) when the idea doesn't make it obvious;
 - for apps that are clearly **not** standard web apps, cover what's needed to choose a tech stack (target platforms, offline needs, performance, engine or framework preferences …);
 - ask who uses the app and how it's reached (several users, accounts, access from the internet) **only** when the idea suggests something other than the default: a single user on a home network;
-- **never** ask about the tech stack for a standard web app. It's fixed: TypeScript, Node.js, Next.js, shadcn, SQLite (plus AI SDK v7+, through the development-workflow's shared LLM module, when the app uses AI); never ask about model settings such as temperature or thinking, which belong to the model server;
+- **never** ask about the tech stack for a standard web app. It's fixed: TypeScript, Node.js, Next.js, shadcn, SQLite (plus AI SDK v7+, through the llm-module skill's shared LLM module, when the app uses AI); never ask about model settings such as temperature or thinking, which belong to the model server;
 - offer real alternatives. No straw-man options, and no "Other" option (the tool already lets the user type their own answer).
 
 Review the set against these rules, then write `questions.md` with nothing selected and run `napkin set <id> questions draft`.

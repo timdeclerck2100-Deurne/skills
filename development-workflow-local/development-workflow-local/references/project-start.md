@@ -95,7 +95,7 @@ Template: `templates/milestone.md`. The leaves that let every later leaf build a
 - Settings for external services (model server, ComfyUI, …) read server-side from the app's settings; a stub server the tests point the settings at.
 - Test setup (Vitest, `test/integration/`), lint and typecheck commands.
 - Persistence base (database file in the data directory, first migration) when the app stores data.
-- Shared LLM module (when the app calls a model): one leaf that copies the skill's `templates/local-llm/` unchanged (README → What gets copied), installs its packages, adds the model server settings, and passes `test/llm-module.test.ts` and the self-check prompt check against the live model. No project tasks yet; no model access of its own.
+- Shared LLM module (when the app calls a model): one leaf that copies the llm-module skill's `templates/app-ts/` unchanged (README → What gets copied), installs its packages, adds the model server settings, and passes `test/llm-module.test.ts` and the self-check prompt check against the live model. No project tasks yet; no model access of its own.
 
 - With a design contract: theme tokens, fonts and the component library set up from the contract's Measures and Components (no screens yet).
 
