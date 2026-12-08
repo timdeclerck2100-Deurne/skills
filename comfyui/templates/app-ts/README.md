@@ -220,7 +220,7 @@ import { newClientId, runJob, writeImagePrompt } from '@/lib/comfyui';
 
 const BACKGROUND = 'greenscreen' as const; // from the app's AGENTS.md policy for game assets
 
-// 1. the prompt is written for the subject alone (no setting, framing line SUBJECT_ALONE); greenscreen is never named to the model
+// 1. the prompt is written for the subject alone (no setting, no scene, framing line SUBJECT_ALONE); greenscreen is never named to the model
 const written = await writeImagePrompt({ purpose: 'a sprite of a ramen bowl', background: BACKGROUND });
 // 2. the runner appends the skill's fixed clause BEFORE queueing and runs ClearFrame on the download
 const result = await runJob(cfg, { task: 'TEXT_TO_IMAGE', build: { model: 'flux', prompt: written.fields.prompt, aspectRatio: '1:1' }, clientId: newClientId(), background: BACKGROUND });
@@ -285,7 +285,7 @@ Each is `await fn(input, runOptions?)` where `runOptions` are the LLM module's `
 - `fields` are review-ready: show them to the author or submit them.
 - Wrong input shapes from app code (missing `purpose`, bad roles, duration out of range) throw a `TypeError` before any model call.
 - `avoidTerms` only feeds the warning checks and never reaches the model; a test asserts this.
-- `background` is never named to the model. With `'greenscreen'`, image and edit prompts get `setting` "(none)" and the framing line `SUBJECT_ALONE` ("the subject alone; describe no surroundings") after the app's own framing, because the runner adds the backdrop clause and a described environment would override it (design 15.2 item 1). The checks then also accept greenscreen wording.
+- `background` is never named to the model. With `'greenscreen'`, image and edit prompts get `setting` and `scene` "(none)" and the framing line `SUBJECT_ALONE` ("the subject alone; describe no surroundings") after the app's own framing, because the runner adds the backdrop clause and a described environment would override it (design 15.2 items 1 and 3). `direction` still reaches the model, so for greenscreen jobs write it about the subject only ("smiles nervously", not "stands in the doorway"). The checks then also accept greenscreen wording.
 - The `Length` inputs are computed in code and exported for reviews: `videoLength(seconds)` gives the clip length with its action budget from the LTX guide ("3 seconds: room for one action"); `musicLength(seconds, vocals)` gives the length with the size the checks count ("about 90 seconds: about 15 sung lines" or "…: 4 sections").
 
 ## Input contract: labelled facts chosen by the app
@@ -304,7 +304,7 @@ Each is `await fn(input, runOptions?)` where `runOptions` are the LLM module's `
 | `durationSeconds` | Video (required, 0 < d ≤ 15), music (default 120) | |
 | `framing` | Image, edit | Plain words, e.g. "tall portrait, whole body in frame" |
 | `avoidTerms[]` | All | Names and words that must **not** appear: other characters, planning terms. Never sent to the model; only the warning check uses it |
-| `background` | Image, edit | `'none'` (default) or `'greenscreen'`. Never named to the model; `'greenscreen'` drops `setting` and adds the `SUBJECT_ALONE` framing line |
+| `background` | Image, edit | `'none'` (default) or `'greenscreen'`. Never named to the model; `'greenscreen'` drops `setting` and `scene` and adds the `SUBJECT_ALONE` framing line |
 | `model` | Image | `'flux'` (default) or `'krea2'` |
 | `vocals` | Music | `true`: song with sung lyrics; `false`: instrumental |
 

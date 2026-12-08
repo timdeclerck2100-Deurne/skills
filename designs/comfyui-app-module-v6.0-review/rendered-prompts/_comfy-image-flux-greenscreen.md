@@ -38,7 +38,7 @@ Setting:
 (none)
 
 Scene now:
-The two cook side by side.
+(none)
 
 Request:
 They hold a big bowl of ramen together and smile at the viewer.

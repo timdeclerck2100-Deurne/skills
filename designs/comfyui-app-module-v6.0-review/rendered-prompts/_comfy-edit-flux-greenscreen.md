@@ -35,7 +35,7 @@ Setting:
 (none)
 
 Scene now:
-Mira arrives at the hall.
+(none)
 
 Request:
 She stands in the doorway smiling nervously.

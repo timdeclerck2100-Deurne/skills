@@ -6,8 +6,8 @@
 //   - hard checks fail -> the module's single repair; still invalid -> LlmError('invalid') (apps show failed + Retry);
 //   - warnings -> status 'warn' (the result is usable).
 // `avoidTerms` is never rendered into a prompt; it only feeds the checks. `background` is never named in a prompt:
-// with 'greenscreen', image and edit prompts get no setting and the framing line SUBJECT_ALONE (owner decision
-// 2026-12-08, design 15.2), because the code adds the backdrop clause and a described environment would override it.
+// with 'greenscreen', image and edit prompts get no setting, no scene and the framing line SUBJECT_ALONE (owner
+// decisions 2026-12-08, design 15.2 items 1 and 3), because the code adds the backdrop clause and a described environment would override it.
 // Wrong shapes from app code throw a TypeError before any model call.
 
 import { z } from 'zod/v4';
@@ -52,7 +52,7 @@ export interface ImagePromptInput extends CommonInput {
   model?: 'flux' | 'krea2';
   subjects?: PromptSubject[];
   framing?: string;
-  /** Never named to the model. 'greenscreen': no setting, framing line SUBJECT_ALONE, greenscreen wording not flagged. Default 'none'. */
+  /** Never named to the model. 'greenscreen': no setting, no scene, framing line SUBJECT_ALONE, greenscreen wording not flagged. Default 'none'. */
   background?: 'none' | 'greenscreen';
 }
 
@@ -245,10 +245,18 @@ interface Prepared {
 /** Framing line for background 'greenscreen' (image and edit): a positive instruction that never names the backdrop. */
 export const SUBJECT_ALONE = 'the subject alone; describe no surroundings';
 
-function isolated(background: 'none' | 'greenscreen', setting: unknown, framing: unknown): { setting: string; framing: string } {
-  if (background !== 'greenscreen') return { setting: orNone(setting as string | undefined), framing: orNone(framing as string | undefined) };
+/** Greenscreen (owner decisions 15.2 item 1 and 3): no setting, no scene, and the subject-alone framing line. */
+function isolated(
+  background: 'none' | 'greenscreen',
+  setting: unknown,
+  scene: unknown,
+  framing: unknown,
+): { setting: string; scene: string; framing: string } {
+  if (background !== 'greenscreen') {
+    return { setting: orNone(setting as string | undefined), scene: orNone(scene as string | undefined), framing: orNone(framing as string | undefined) };
+  }
   const own = typeof framing === 'string' ? framing.trim() : '';
-  return { setting: orNone(undefined), framing: own ? `${own}; ${SUBJECT_ALONE}` : SUBJECT_ALONE };
+  return { setting: orNone(undefined), scene: orNone(undefined), framing: own ? `${own}; ${SUBJECT_ALONE}` : SUBJECT_ALONE };
 }
 
 function prepareImage(input: unknown, fn: string): Prepared {
@@ -261,8 +269,7 @@ function prepareImage(input: unknown, fn: string): Prepared {
     vars: {
       purpose: oneLine(input.purpose),
       subjects: subjectsText(subjects),
-      ...isolated(background, input.setting, (input as ImagePromptInput).framing),
-      scene: orNone(input.scene),
+      ...isolated(background, input.setting, input.scene, (input as ImagePromptInput).framing),
       direction: orNone(input.direction),
     },
     ctx: { background, avoidTerms: input.avoidTerms ?? [], targets: { prompt: 100 } },
@@ -290,8 +297,7 @@ function prepareEdit(input: unknown, fn: string): Prepared {
       purpose: oneLine(input.purpose),
       references: references.map(referenceLine),
       subjects: subjectsText(subjects),
-      ...isolated(background, input.setting, (input as unknown as EditPromptInput).framing),
-      scene: orNone(input.scene),
+      ...isolated(background, input.setting, input.scene, (input as unknown as EditPromptInput).framing),
       direction: orNone(input.direction),
     },
     ctx: { roles: references.map((r) => r.role), background, avoidTerms: input.avoidTerms ?? [], targets: { prompt: 120 } },
