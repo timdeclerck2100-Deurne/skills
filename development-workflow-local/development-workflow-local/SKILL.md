@@ -46,6 +46,7 @@ When the app calls a language model, follow `references/llm.md`:
 - **Tolerant validation.** Sentence, word and item counts are targets: within ±30% accepted, within ±60% accepted with a warning, beyond that invalid. Wording, style and order are never validated; text is never truncated.
 - **Central output limits.** Max output tokens (32 000) and the thinking budget (16 000) are OpenCode's values, set once in the module, never per task or per call. Thinking is always on.
 - **Supplied instructions (optional).** Complete prompt guides from a skill library (e.g. ComfyUI) live verbatim in `prompts/supplied/<library>/`, are included with `{{> supplied/…}}`, and are exempt from the prompt budget.
+- **Prompts are written for the model.** A template holds only what this call needs: no techniques, pipelines, settings or tasks that don't apply, no restated code checks or project policy, no override or caveat lists. The rendered prompt of each new or changed task is saved and read as the model gets it (`references/llm.md` rule 11).
 - **Central policies.** Timeout (counted from admission), repair once/never, admission (an app-wide lock replaces the queue when several processes call the model) and the `onRejected` hook are central settings, never per task.
 - **Optional API key.** The module sends one only when the server requires it; stored server-side, never logged or hard-coded.
 - **Model settings are llama.cpp's.** The app never sends temperature, top_p, top_k, min_p or thinking on/off; they're set on llama-server.
