@@ -52,7 +52,7 @@ export interface ImagePromptInput extends CommonInput {
   model?: 'flux' | 'krea2';
   subjects?: PromptSubject[];
   framing?: string;
-  /** Check only (never sent): 'greenscreen' stops the green-screen wording warning. Default 'none'. */
+  /** Never named to the model. 'greenscreen': no setting, framing line SUBJECT_ALONE, greenscreen wording not flagged. Default 'none'. */
   background?: 'none' | 'greenscreen';
 }
 

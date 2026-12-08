@@ -66,7 +66,7 @@ On a verification leaf, check first that "run it like the user" passed on the re
    Don't ask for stricter validation of model output than the bands. On a verification leaf, read the saved samples in `.tmp/M<n>.V/samples/` yourself; a content defect reported as passing is MAJOR.
 
 7. **ComfyUI** (when the app uses it, `references/comfyui.md` → Review checklist). Each of these is MAJOR:
-   - an edited, missing or extra module file, or an edited `_comfy-*` prompt or example (the audit compares with the module's `MANIFEST.json`);
+   - an edited or missing module file, or an edited `_comfy-*` prompt or example (the audit compares with the module's `MANIFEST.json`);
    - a workflow graph built by hand, or a ComfyUI call outside the module;
    - a prompt ID not persisted before waiting;
    - retry attempts not from the risk level, or a retry loop of the app's own;

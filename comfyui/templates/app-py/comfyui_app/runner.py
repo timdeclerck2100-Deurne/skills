@@ -33,7 +33,7 @@ MIN_VIDEO_WAIT_LIMIT_S = 600
 DEFAULT_POLL_S = 2
 
 _TRANSIENT_EXECUTION = re.compile(
-    r"connection|timed? ?out|timeout|ECONN|EPIPE|socket hang up|\b5\d\d\b|service unavailable|bad gateway", re.I | re.ASCII
+    r"connection|timed? ?out|timeout|ECONN|EPIPE|socket hang up|\b(?:HTTP|status(?: code)?)[\s:/]*5\d\d\b|internal server error|service unavailable|bad gateway|gateway timeout", re.I | re.ASCII
 )
 _IMAGE_TASKS = ("TEXT_TO_IMAGE", "EDIT_ONE_IMAGE", "COMBINE_TWO_IMAGES", "COMBINE_THREE_IMAGES")
 

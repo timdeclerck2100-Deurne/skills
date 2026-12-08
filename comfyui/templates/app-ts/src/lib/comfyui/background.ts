@@ -33,6 +33,11 @@ async function loadSharp(): Promise<Sharp> {
   }
 }
 
+/** Fails with `config` when sharp is missing; the runner calls it before queueing a greenscreen job. */
+export async function ensureBackgroundSupport(): Promise<void> {
+  await loadSharp();
+}
+
 export class NoGreenScreenDetectedError extends Error {
   constructor(message = "No green screen detected") {
     super(message);

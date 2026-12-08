@@ -190,7 +190,7 @@ export async function startComfyStubServer(opts: StubOptions = {}): Promise<Comf
 
   const historyEntry = (job: StubJob) => {
     if (job.plan.outcome === 'error' || job.plan.outcome === 'error-transient') {
-      const message = job.plan.outcome === 'error' ? 'CUDA out of memory: secret prompt text' : 'Connection reset by peer (ECONNRESET)';
+      const message = job.plan.outcome === 'error' ? 'CUDA out of memory. Tried to allocate 512.00 MiB: secret prompt text' : 'Connection reset by peer (ECONNRESET)';
       return {
         status: { status_str: 'error', completed: false, messages: [['execution_error', { prompt_id: job.id, exception_message: message }]] },
         outputs: {},

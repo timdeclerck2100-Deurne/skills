@@ -151,7 +151,7 @@ class ComfyStub:
     def _history_entry(self, job: StubJob) -> dict:
         outcome = job.plan.get("outcome")
         if outcome in ("error", "error-transient"):
-            message = "CUDA out of memory: secret prompt text" if outcome == "error" else "Connection reset by peer (ECONNRESET)"
+            message = "CUDA out of memory. Tried to allocate 512.00 MiB: secret prompt text" if outcome == "error" else "Connection reset by peer (ECONNRESET)"
             return {
                 "status": {"status_str": "error", "completed": False, "messages": [["execution_error", {"prompt_id": job.id, "exception_message": message}]]},
                 "outputs": {},

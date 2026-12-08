@@ -9,7 +9,7 @@
 // a lost /prompt answer may queue a duplicate job (accepted under the single-user risk level).
 
 import { randomUUID } from 'node:crypto';
-import { applyBackgroundTreatment, removeGreenScreen, NoGreenScreenDetectedError, type BackgroundMode } from './background';
+import { applyBackgroundTreatment, ensureBackgroundSupport, removeGreenScreen, NoGreenScreenDetectedError, type BackgroundMode } from './background';
 import { deleteQueued, downloadOutput, getHistory, getQueue, interrupt, queuePrompt, uploadImage, watchProgress, type HistoryEntry } from './client';
 import type { ComfyConfig } from './config';
 import { abortError, ComfyError, configError, isAbortError } from './errors';
@@ -91,7 +91,7 @@ export const DEFAULT_WAIT_LIMIT_MS = 900_000;
 export const MIN_VIDEO_WAIT_LIMIT_MS = 600_000;
 export const DEFAULT_POLL_MS = 2_000;
 
-const TRANSIENT_EXECUTION = /connection|timed? ?out|timeout|ECONN|EPIPE|socket hang up|\b5\d\d\b|service unavailable|bad gateway/i;
+const TRANSIENT_EXECUTION = /connection|timed? ?out|timeout|ECONN|EPIPE|socket hang up|\b(?:HTTP|status(?: code)?)[\s:/]*5\d\d\b|internal server error|service unavailable|bad gateway|gateway timeout/i;
 const IMAGE_TASKS: readonly ComfyTask[] = ['TEXT_TO_IMAGE', 'EDIT_ONE_IMAGE', 'COMBINE_TWO_IMAGES', 'COMBINE_THREE_IMAGES'];
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
@@ -176,6 +176,8 @@ export async function runJob(cfg: ComfyConfig, job: ComfyJob, hooks: RunHooks = 
 
   // 1. Validate, upload in order, build, queue.
   let built: BuiltWorkflow;
+  // A missing sharp must fail before the GPU renders anything, not after the download.
+  if ((job.background ?? 'none') === 'greenscreen' && IMAGE_TASKS.includes(job.task)) await ensureBackgroundSupport();
   if (promptId) {
     // Resume: build with neutral names only to know which outputs to collect; nothing is uploaded or queued.
     built = buildJob(job, Array.from({ length: entry.images }, (_, i) => `resume-${i + 1}.png`));
@@ -264,7 +266,8 @@ export async function runJob(cfg: ComfyConfig, job: ComfyJob, hooks: RunHooks = 
           out = new Uint8Array(await removeGreenScreen(original.bytes));
         } catch (e) {
           if (e instanceof NoGreenScreenDetectedError) throw new ComfyError('invalid-output', { promptId: id, problems: ['No green screen detected'] });
-          throw e;
+          if (e instanceof ComfyError) throw e;
+          throw new ComfyError('invalid-output', { promptId: id, problems: ['The image could not be decoded for background removal'] });
         }
         const stem = original.filename.replace(/\.[^.]+$/, '');
         background.push({ original, transparent: { bytes: out, filename: `${stem}-transparent.png`, mime: 'image/png', kind: 'image' } });
