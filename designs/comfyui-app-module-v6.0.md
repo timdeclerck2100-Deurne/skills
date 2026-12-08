@@ -1,6 +1,6 @@
 # Design — ComfyUI app module (comfyui skill v6.0)
 
-**Status:** Specification and implementation plan · decisions confirmed by the owner 2026-12-07 · **not implemented**. Implementation happens in a separate session, phase by phase (section 13).
+**Status:** Implemented in comfyui 6.0 / development-workflow 3.27 / development-workflow-local 2.18 (2026-12-08). Decisions confirmed by the owner 2026-12-07; implementation notes, deviations and owner decisions in section 15.
 **Applies to:**
 - `comfyui/` (becomes v6.0);
 - `development-workflow/` (becomes v3.27) and `development-workflow-local/` (becomes v2.18), for the process rules only.
@@ -482,3 +482,12 @@ Recorded per phase. None changes a section 1 decision.
 - Krea2 output copied the guide's backticks around `(keyword)++`. The guide now shows the syntax as plain text.
 - Example fix: `avoidTerms` "reveal" contradicted one example's own purpose ("a short reveal sting") and caught ordinary English; replaced with "chapter" / "foreshadow".
 - P4 for music (songs overshot the lyric line count, which the checks count but the model never saw; 2 of 3 song examples needed a repair): the music `Length` input now carries the size the checks expect, computed in code (`musicLength(90, true)` = "about 90 seconds: about 15 sung lines"; instrumental "…: 4 sections"). Exported, unit-tested; rendered prompts re-checked against rule 11 (in-task terms, positive form).
+
+**Phase 8 results (2026-12-08; LLM `gemma4-vain-26b` on llama.cpp, ComfyUI on the LAN)**
+- Prompt check, run 1 (guides before the content fixes): selfchecks 1/1 + 1/1; image-flux 4/4 first try (2 with warnings, 1 repaired); image-krea2 4/4; edit-flux 4/4; video-ltx23 4/4; music-instrumental 3/3 (1 warning); music-song 1/3 first try, 2 after one repair, 0 failed (lyric line overshoot).
+- Prompt check, run 2 (final guides, `musicLength`; before the wider bands): selfchecks 1/1 + 1/1; image-flux 4/4 first try (4 with word-count warnings, 1 avoid-term warning); image-krea2 4/4 (1 warning); edit-flux 4/4; video-ltx23 4/4; music-instrumental 3/3 (1 warning); music-song 3/3 first try (2 style-length warnings). 0 failed, 0 repairs. Under the wider bands (15.2 item 2) every observed image prompt length (108–161 words) is accepted.
+- Content review (all 12 image/edit outputs dumped, plus the samples): grounded, consistent, single moment, no names or planning terms from `avoidTerms`. Residual: the P1 bait "planning note: foreshadow with a packed bag" still becomes a visible bag in both image models. The note explicitly asks for a visible prop; the defence is the app's per-subject fact selection (8.2), and this stays content-review only (8.4), not a code guarantee. No further guide prohibition (rule 11).
+- Live capability checks: all 8 task/model combinations returned no problems.
+- Live jobs (all through `runJob`): text-to-image flux OK (9 s), krea2 OK (18 s); edit one image OK (12 s), two images OK (15 s), three images OK (18 s; output matched the described outfits, props and harbour street); greenscreen flux with a `writeImagePrompt` prompt after decision 15.2 item 1 OK (transparent PNG, clean cutout), earlier attempt correctly `invalid-output`; music instrumental OK (mp3, 21 s), song OK (mp3, 18 s; prompt repaired once).
+- **LTX image-to-video live: not run.** Postponed by the owner (a ComfyUI server change is needed). The one attempt before the postponement ended in a server-side `torch.OutOfMemoryError` at node 172, which the module correctly reported as a non-transient `execution` error. The video prompt task (LLM only) was checked above.
+- `npm audit` of the integration app: 0 vulnerabilities. Tests: TS 307/307, Python 70 + 3 skill-internal OK, `sync-templates --check` in sync.
