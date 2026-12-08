@@ -1,6 +1,8 @@
 ---
 name: napkin-sparring
 description: Sparring partner for raw app ideas. Challenges assumptions, asks sharp questions and helps the user refine an idea through conversation, then, on "let's write a napkin on what we have learned", writes a condensed napkin of the refined idea that can go straight into napkin-promotion. Use when the user wants to brainstorm, spar about, challenge or refine an app idea before planning it, or asks to write a napkin.
+metadata:
+  version: "1.0"
 ---
 
 # Napkin Sparring

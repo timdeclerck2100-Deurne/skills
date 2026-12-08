@@ -1,6 +1,8 @@
 ---
 name: napkin-promotion
 description: Turns an app idea into a ready-to-build planning package for the development-workflow skill (AGENTS.md, start prompt, MVP spec, extension specs) through five steps - Idea, Questions, Name & Pitch, Type/Stack/Scope, Documents. Also has an extend mode that adds one new extension spec to an existing MVP/extension spec set without touching any existing file. Use when the user wants to plan a new app from an idea, "promote a napkin idea", add a new extension spec to existing specs, or list, continue, duplicate, rename, delete or export a Napkin project, or regenerate, edit or restore one of its results.
+metadata:
+  version: "1.5"
 ---
 
 # Napkin Promotion

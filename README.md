@@ -4,8 +4,8 @@ Agent skills for planning and building apps with AI coding agents, including age
 
 | Skill | Version | What it does |
 |---|---|---|
-| [napkin-sparring](napkin-sparring/) | — | Sparring partner for a raw app idea. Challenges assumptions, asks sharp questions and, when you ask, writes a condensed *napkin* of the refined idea. |
-| [napkin-promotion](napkin-promotion-skill/) | — | Turns a napkin into a ready-to-build planning package: `AGENTS.md`, a start prompt, an MVP spec and one spec per extension. Has an extend mode that adds one extension spec to an existing set. |
+| [napkin-sparring](napkin-sparring/) | 1.0 | Sparring partner for a raw app idea. Challenges assumptions, asks sharp questions and, when you ask, writes a condensed *napkin* of the refined idea. |
+| [napkin-promotion](napkin-promotion-skill/) | 1.5 | Turns a napkin into a ready-to-build planning package: `AGENTS.md`, a start prompt, an MVP spec and one spec per extension. Has an extend mode that adds one extension spec to an existing set. |
 | [development-workflow](development-workflow/) | 3.27 | Milestone-driven development with `dev_plan.md`, milestone files, `current_task.md` and history files, sub-agent steps scaled to the size of the work, a simplicity-first review and fast, focused testing. |
 | [development-workflow-local](development-workflow-local/) | 2.18 | Variant of development-workflow (based on 3.9) for local models with a 120k-token context: a step-by-step project start, small leaves only and full (never summarised) hand-offs between sub-agents. |
 | [comfyui](comfyui/) | 6.0 | Images, image edits (one to three input images), LTX-2.3 image-to-video and YuE2 music through a local ComfyUI server. Includes an app module (TypeScript and Python) for apps that call ComfyUI themselves. |
@@ -60,7 +60,7 @@ Some skills need more than that copy:
 - **development-workflow**: copy `development-workflow/agents/*.md` to `~/.config/opencode/agents/` or `<project>/.opencode/agents/`. Copy `AGENTS.md` to the project root and fill it in. For local models, copy `AGENTS.local-ai.md` there as `AGENTS.md` instead.
 - **development-workflow-local**: copy `development-workflow-local/agents/*.md` to `<project>/.opencode/agents/` **only**. These agents use the same names as the development-workflow agents, so the two sets must not share a folder.
 - **napkin-promotion**: needs Node 18 or newer. Projects are stored in `~/napkin-projects/`. Set `NAPKIN_HOME` to use another folder.
-- **comfyui**: needs Python 3, network access to a ComfyUI server, and the models and custom nodes that its workflows use, installed in ComfyUI. The app module needs Node.js 22 or newer (TypeScript) or Python 3 (Python). For OpenCode, see [comfyui/INSTALL-OPENCODE.md](comfyui/INSTALL-OPENCODE.md).
+- **comfyui**: needs Python 3, network access to a ComfyUI server, and the models and custom nodes that its workflows use, installed in ComfyUI; [comfyui/comfyui-requirements.txt](comfyui/comfyui-requirements.txt) lists them per workflow. The app module needs Node.js 22 or newer (TypeScript) or Python 3 (Python). For OpenCode, see [comfyui/INSTALL-OPENCODE.md](comfyui/INSTALL-OPENCODE.md).
 
 The README inside each bundle gives the full install and usage steps.
 

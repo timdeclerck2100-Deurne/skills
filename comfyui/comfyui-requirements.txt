@@ -1,0 +1,130 @@
+ComfyUI requirements for the comfyui skill 6.0
+==============================================
+
+This file lists what a ComfyUI server needs to run every workflow bundled with
+this skill. Everything below comes from the bundled API-format workflow files.
+File names must match exactly: the workflows load models by file name.
+
+You only need the parts for the workflows you use. For example, an app that
+only generates images with Flux needs only section 2.
+
+Verify a server: the app module's capability check (check_capabilities in
+templates/app-py/comfyui_app/capabilities.py, or the TypeScript twin in
+templates/app-ts/src/lib/comfyui/capabilities.ts) reads the server's
+/object_info. It reports every missing node class and missing model file for a
+task. An empty result means that the server can run the task.
+
+
+1. ComfyUI itself
+-----------------
+
+- A recent ComfyUI build that has the Flux 2 (Klein) and LTX-2.3 (video +
+  audio latent) nodes. Older builds report the node classes below as missing.
+- The client side needs nothing extra: the Python examples and app module use
+  the standard library only (Python 3.10+), and the TypeScript app module needs
+  Node.js 22+. ClearFrame background removal runs inside the app, not in
+  ComfyUI.
+
+
+2. Flux 2 Klein: new images and image edits
+-------------------------------------------
+
+Workflows: flux.json, flux-image-edit.json, flux-2-image-edit.json,
+           flux-3-image-edit.json
+
+Models (default ComfyUI folders):
+  models/diffusion_models/  flux-2-klein-9b.safetensors
+  models/text_encoders/     qwen_3_8b_fp8mixed.safetensors
+  models/vae/               flux2-vae.safetensors
+  models/loras/             klein_snofs_v1_4.safetensors        (optional LoRA, see note A)
+
+Node classes (core ComfyUI):
+  UNETLoader, CLIPLoader, VAELoader, LoraLoaderModelOnly, CLIPTextEncode,
+  ConditioningZeroOut, EmptyFlux2LatentImage, KSampler, VAEDecode, SaveImage
+  Edits also use: LoadImage, ImageScaleToTotalPixels, VAEEncode, ReferenceLatent
+
+
+3. Krea2: new images
+--------------------
+
+Workflow: krea2.json
+
+Models:
+  models/diffusion_models/  krea2_turbo_fp8_scaled.safetensors
+  models/text_encoders/     qwen3vl_4b_fp8_scaled.safetensors
+  models/vae/               qwen_image_vae.safetensors
+  models/loras/             MysticXXX_KREA2_v3.safetensors      (optional LoRA, see note A)
+
+Node classes (core ComfyUI):
+  UNETLoader, CLIPLoader, VAELoader, LoraLoaderModelOnly, CLIPTextEncode,
+  EmptyLatentImage, KSampler, VAEDecode, SaveImage
+
+
+4. LTX-2.3: image-to-video
+--------------------------
+
+Workflow: LTX23_Image2video.json
+
+Base model (GGUF). The app picks one per job; install at least the one it
+uses. These are the only two values the skill accepts:
+  models/unet/              10Eros_v1-Q4_K_M.gguf               (default)
+  models/unet/              ltx-2.3-22b-dev-Q4_K_M.gguf
+
+Other models:
+  models/text_encoders/     gemma_3_12B_it_fp4_mixed.safetensors
+  models/text_encoders/     ltx-2.3_text_projection_bf16.safetensors
+  models/vae/               LTX23_video_vae_bf16.safetensors
+  models/vae/               LTX23_audio_vae_bf16.safetensors
+  models/latent_upscale_models/
+                            ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+  models/loras/             ltx-2.3-22b-distilled-lora-dynamic_fro09_avg_rank_105_bf16.safetensors
+                                                                (always required: node 132, "Distilled LoRA")
+  models/loras/             DR34ML4Y_LT3X_V3.safetensors        (optional LoRA: node 184, see note A)
+
+Custom node packs:
+  ComfyUI-GGUF     provides UnetLoaderGGUF (loads the .gguf base model)
+  ComfyUI-KJNodes  provides VAELoaderKJ (loads both LTX VAEs)
+
+Other node classes (core ComfyUI on a recent build):
+  DualCLIPLoader, LoraLoaderModelOnly, LatentUpscaleModelLoader, LoadImage,
+  GetImageSize, ImageScaleBy, ResizeImagesByLongerEdge, EmptyImage,
+  CLIPTextEncode, LTXVConditioning, LTXVPreprocess, LTXVImgToVideoInplace,
+  EmptyLTXVLatentVideo, LTXVEmptyLatentAudio, LTXVConcatAVLatent,
+  LTXVSeparateAVLatent, LTXVLatentUpsampler, LTXVAudioVAEDecode, CFGGuider,
+  KSamplerSelect, ManualSigmas, RandomNoise, SamplerCustomAdvanced,
+  VAEDecodeTiled, PrimitiveInt, PrimitiveFloat, CreateVideo, SaveVideo
+
+
+5. YuE2: music and songs
+------------------------
+
+Workflow: audio_yue2_text2music.json
+
+Models:
+  models/checkpoints/       yue2_3b_bf16.safetensors
+
+Node classes:
+  CheckpointLoaderSimple, EmptyYuE2LatentAudio, YuE2GenerateABC,
+  YuE2GenerateMusic, ConditioningZeroOut, KSampler, VAEDecodeAudio,
+  SaveAudioAdvanced, SeedNode, ComfySwitchNode, PrimitiveBoolean,
+  PrimitiveString, PrimitiveStringMultiline, PreviewAny
+  Not confirmed: which of these come from core ComfyUI and which from a
+  custom node pack. Check them with the capability check.
+
+
+Notes
+-----
+
+A. Optional LoRAs. Each image and video workflow has one user-facing LoRA that
+   the app can switch off per job (use_lora=false). The node is then bypassed,
+   so its file is not needed. That holds only if the app never sends
+   use_lora=true. See 11-lora-toggle.md.
+
+B. Folder names. Older ComfyUI builds use models/unet/ for diffusion models
+   and models/clip/ for text encoders. Both layouts work. ComfyUI-GGUF reads
+   models/unet/ and models/diffusion_models/.
+
+C. A different file name, quantization or model is not a supported setup. The
+   workflows hard-code the file names above, and the skill accepts only the
+   two LTX GGUF names listed. Extending that list is a skill change, not a
+   server setting.

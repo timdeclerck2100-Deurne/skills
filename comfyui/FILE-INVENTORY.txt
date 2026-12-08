@@ -27,6 +27,7 @@ audio_yue2_text2music.json
 clearframe.example.py
 clearframe.example.ts
 comfyui_api.example.py
+comfyui-requirements.txt
 edit_flux_1_image.example.py
 edit_flux_2_images.example.py
 edit_flux_3_images.example.py
