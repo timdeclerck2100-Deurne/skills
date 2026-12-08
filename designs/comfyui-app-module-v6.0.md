@@ -44,7 +44,7 @@ Each problem becomes requirements here and 3–5 prompt-example inputs in sectio
 | P1 | **Irrelevant facts leak in:** non-visual facts, other characters, planning notes, story metadata in image prompts | Inputs are labelled facts the app selects per subject (8.2). Guides turn facts into visible things. `avoidTerms` warning check (8.4). Examples bait leaks and content review checks them. |
 | P2 | **Confusing extra concepts:** greenscreen, other workflows/models, `image N` in tasks without references, prohibitions | One model-facing guide per task (skill 5.2 `model-prompt-*.md`). Templates follow `references/llm.md` rule 11. Policy (background treatment, negatives, sizes) lives in code only. A check warns on out-of-task concepts in output. |
 | P3 | **Edit identity and anchors:** missing `image 1/2/3`, identities drifting or blending, invented details of reference images | Ordered reference bindings with `known` text or `null` (8.2). A hard check requires exactly the supplied roles. The guide's preservation and "don't invent" rules apply. |
-| P4 | **Poor prompt form:** tag lists, filler, wrong length, video describing the still instead of motion, music with sung words | Guides, word targets with the ±30/±60 bands, hard checks for video input references and instrumental lyrics, and warnings for filler and Markdown. |
+| P4 | **Poor prompt form:** tag lists, filler, wrong length, video describing the still instead of motion, music with sung words | Guides, word targets with wide bands (accepted −30% to +100%, 15.2 item 2), hard checks for video input references and instrumental lyrics, and warnings for filler and Markdown. |
 
 ## 3. Principles
 
@@ -271,7 +271,7 @@ The same functions back three things:
 - Song: `lyrics` has at least one section tag and sung lines. `style` names a vocal character.
 
 **Warnings** (shown; the result is still usable):
-- Counts in the ±60% band. For a manual edit, counts are warnings only.
+- Counts outside the accepted range (target −30% to +100%) but within the fail limits (−60% / +200%); counts beyond those fail. For a manual edit, counts are warnings only. *(Owner decision 15.2 item 2; was ±30/±60.)*
 - Markdown, bullets, labels or several paragraphs in a diffusion prompt (never in arrangement or lyrics).
 - Filler such as "masterpiece", "best quality", "8K" or "4K".
 - Out-of-task concepts: `image N` in text-to-image or video, "green screen" or "transparent background" when background treatment is off.
@@ -473,6 +473,8 @@ Recorded per phase. None changes a section 1 decision.
 ### 15.2 Owner decisions during implementation
 
 1. **Greenscreen and prompt writing (2026-12-08, phase 8 live finding).** With `background: 'greenscreen'`, a live run asked `writeImagePrompt` for a described setting (a ramen kitchen). The LLM described the kitchen in detail, which overpowered the code's greenscreen clause, so ClearFrame (correctly) refused the image. **Decision: the module adapts.** For `background: 'greenscreen'`, `writeImagePrompt` and `writeEditPrompt` leave `setting` out (rendered "(none)") and add one positive framing line, `SUBJECT_ALONE` = "the subject alone; describe no surroundings", after the app's own framing. Greenscreen is never named in the prompt (rule 11), and the code still adds the backdrop clause in `runJob`. Exported `SUBJECT_ALONE`; covered by a unit test.
+
+2. **Wider count margins (2026-12-08, phase 8).** The owner: "don't be too strict on the AI model output, give bigger margins. 70 to 200." The comfyui checks no longer mirror the LLM module's ±30/±60 bands: a count is accepted from target −30% to +100% (100 words → 70–200; style 50 → 35–100; 15 lyric lines → 10–30), warns beyond that, and fails (one repair) only below −60% or above +200% (under 40 or over 300 words for a 100-word target). The fail limits are the implementer's choice; the owner gave the accepted range only. Applies to every count (prompt and style words, sections, lyric lines) in TS and Python; shared fixtures updated (61 cases). The shared LLM module is unchanged.
 
 **Phase 8 (live verification): fixes from the content review** (rule 11 fix order: input structure → examples → one positive guide line)
 - P1 (planning note became a prop, "packed bag", in flux image and LTX video samples): the flux and krea2 guides said "Turn character, story and mood into visible things", which invited visualising plans. They now read "Write only what can be seen in this one moment. Turn character and mood into visible things…". The LTX guide's item 3 now reads "Only the appearance details visible in this shot…".

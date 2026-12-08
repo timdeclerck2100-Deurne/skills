@@ -256,7 +256,7 @@ showWarnings(verdict.warnings);                                                 
 | `instrumental` | `style` contains "instrumental" and "no vocals"; every non-empty `arrangement` line is one bracketed tag, no words outside brackets |
 | `song` | `lyrics` has at least one section tag and sung lines; `style` names a vocal character |
 
-**Warnings** (`warn`; the result is still usable): word or item counts in the ±60% band (±30% is `ok`; for a manual prompt counts are warnings only); Markdown, bullets, labels or several paragraphs in a diffusion prompt; filler such as "masterpiece" or "8K"; out-of-task wording (`image N` in text-to-image, greenscreen or "transparent background" wording while `background` is `'none'`); an `avoidTerms` hit.
+**Warnings** (`warn`; the result is still usable): word or item counts between the accepted range (target −30% to +100%, e.g. 70–200 words for a 100-word target) and the fail limits (below −60% or above +200%); for a manual prompt counts are warnings only; Markdown, bullets, labels or several paragraphs in a diffusion prompt; filler such as "masterpiece" or "8K"; out-of-task wording (`image N` in text-to-image, greenscreen or "transparent background" wording while `background` is `'none'`); an `avoidTerms` hit.
 
 **Content review only** (done by prompt-check samples and the user; not claimed as code guarantees): one visible subject where asked, ages kept as authored, no planning or story metadata, nothing invented about unknown references.
 

@@ -106,11 +106,15 @@ def _num(n) -> str:
 # ---- bands (mirrors acceptedRange/band in the LLM module's validation.ts) ----
 
 def _accepted_range(target, min_slack):
-    soft = max(target * 0.3, min_slack)
-    hard = max(target * 0.6, min_slack * 2)
+    # Wider than the LLM module's +-30/+-60 (owner decision, design 15.2 item 2):
+    # accepted -30% to +100% (100 words -> 70-200); fail below -60% or above +200%.
+    soft_low = max(target * 0.3, min_slack)
+    soft_high = max(target * 1.0, min_slack)
+    hard_low = max(target * 0.6, min_slack * 2)
+    hard_high = max(target * 2.0, min_slack * 2)
     return (
-        (max(1, math.floor(target - soft)), math.ceil(target + soft)),
-        (max(1, math.floor(target - hard)), math.ceil(target + hard)),
+        (max(1, math.floor(target - soft_low)), math.ceil(target + soft_high)),
+        (max(1, math.floor(target - hard_low)), math.ceil(target + hard_high)),
     )
 
 

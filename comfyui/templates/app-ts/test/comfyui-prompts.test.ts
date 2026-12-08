@@ -325,7 +325,7 @@ describe('writeMusicPrompt', () => {
   });
 
   it('instrumental: a section count in the warning band is a warning', async () => {
-    use(createLlmStub(reply({ ...goodInstrumental, arrangement: '[Intro]\n\n[Theme]\n\n[Build]\n\n[Peak]\n\n[Fade]\n\n[Outro]\n\n[End]' })));
+    use(createLlmStub(reply({ ...goodInstrumental, arrangement: '[Intro]\n\n[Theme]\n\n[Build]\n\n[Peak]\n\n[Fade]\n\n[Outro]\n\n[End]\n\n[Coda]\n\n[Tag]\n\n[Reprise]' })));
     expect((await writeMusicPrompt(music)).status).toBe('warn');
   });
 

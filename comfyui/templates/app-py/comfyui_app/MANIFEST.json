@@ -6,7 +6,7 @@
     "comfyui_app/__init__.py": "5fb8cfe45c3cb97249aa768ab637ed970dfdcf98fb77d3ccbe61de01de5a9b4e",
     "comfyui_app/background.py": "041604c2eac5b0433afea1ac5375e29b3a65b863a5ec3f315ee164783150ca7f",
     "comfyui_app/capabilities.py": "aaa7c4f11d4bad5b707d701ce9ef30db8fd04d1619e9e7a5f6b8a6015ad4d7e8",
-    "comfyui_app/checks.py": "ff99a6c05679378f0c1f6193910d9dc842e83b29e3d7397dc662c0e047282638",
+    "comfyui_app/checks.py": "90c787fb664ad89c133ea2b7385b937b5bbf72782bd2acd3f2a28a6af3994ba6",
     "comfyui_app/client.py": "b0cb527cd28c4321cc65c06c0e3aa8b7d4b85c9d0d6c23adddb4a1be4175a826",
     "comfyui_app/config.py": "34f6a40a91b733df92e4e0ce725b986374af6486eab8b2481a9cceec90c54ef3",
     "comfyui_app/errors.py": "9c7895de96e5655d45470583ab59344c9f2b09d6f70fdd2e10dacc1707e31449",
@@ -24,7 +24,7 @@
     "comfyui_app/workflows/krea2.json": "ef9e3684ec4e524b1880247dc8517ebb1c229155bb55e5542e7540cc22cd3688",
     "comfyui_app/workflows.py": "62c41d19b6a95a034b5b749ff311ba3eade2a8139a62095868042fc141ebb8f9",
     "tests/fixtures/comfyui/builders.json": "49f7489c615dbaf492a53593ac4f61a7417a1b85e3dca7099b1ca47e33ac650e",
-    "tests/fixtures/comfyui/checks.json": "e424efe8830a0702d5e10ea85548e3112197a1273b82f89a3f367790458442ea",
+    "tests/fixtures/comfyui/checks.json": "a40f7e4f4c43286d7a3aa7e104007bb638258c56abad3abb4170d0af2ac0a80d",
     "tests/test_comfyui_app.py": "5168de3a2dbd7ce075d7510df0777ddc8531a4f50e3c28c3fc5078d7bb61ed6f"
   }
 }

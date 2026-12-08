@@ -101,14 +101,17 @@ const MD_BOLD = /\*\*|__/;
 const MD_LIST = /^\s*([-*•+]|\d+[.)])\s+\S/m;
 const MD_LABEL = /^\s*(image prompt|prompt|subject|scene|camera|lighting|style)\s*:/im;
 
-// ---- bands (mirrors acceptedRange/band in the LLM module's validation.ts) ----
+// ---- bands (wider than the LLM module's ±30/±60: owner decision, design 15.2 item 2) ----
+// Accepted without a warning: target −30% to +100% (100 words → 70-200). Fail: below −60% or above +200%.
 
 function acceptedRange(target: number, minSlack: number) {
-  const soft = Math.max(target * 0.3, minSlack);
-  const hard = Math.max(target * 0.6, minSlack * 2);
+  const softLow = Math.max(target * 0.3, minSlack);
+  const softHigh = Math.max(target * 1.0, minSlack);
+  const hardLow = Math.max(target * 0.6, minSlack * 2);
+  const hardHigh = Math.max(target * 2.0, minSlack * 2);
   return {
-    ok: [Math.max(1, Math.floor(target - soft)), Math.ceil(target + soft)] as const,
-    warn: [Math.max(1, Math.floor(target - hard)), Math.ceil(target + hard)] as const,
+    ok: [Math.max(1, Math.floor(target - softLow)), Math.ceil(target + softHigh)] as const,
+    warn: [Math.max(1, Math.floor(target - hardLow)), Math.ceil(target + hardHigh)] as const,
   };
 }
 

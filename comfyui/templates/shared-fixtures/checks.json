@@ -118,12 +118,34 @@
       "name": "image: count too high fails",
       "kind": "image",
       "fields": {
-        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning"
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm"
       },
       "expect": [
         {
           "path": "prompt",
           "severity": "fail",
+          "code": "count"
+        }
+      ]
+    },
+    {
+      "name": "image: 180 words is accepted (70-200)",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning"
+      },
+      "expect": []
+    },
+    {
+      "name": "image: count above accepted range warns",
+      "kind": "image",
+      "fields": {
+        "prompt": "a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging herbs while steam rises from a small oven a young baker in a flour dusted apron kneads dough on a wooden counter beside a brass scale and a window with warm morning light falling across copper pots and hanging"
+      },
+      "expect": [
+        {
+          "path": "prompt",
+          "severity": "warn",
           "code": "count"
         }
       ]
