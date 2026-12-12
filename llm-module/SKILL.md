@@ -1,12 +1,12 @@
 ---
 name: llm-module
-description: Shared module (v2.9.0) for an app's own calls to an OpenAI-compatible model server such as llama.cpp - one client, tasks with schemas and tolerant validation, one repair, prompt checks against the live model, and ready-made tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory). Copied unchanged into TypeScript apps. Use when an app calls a language model, or when writing, checking or reviewing an app's prompts and AI tasks.
+description: Shared module (v2.9.1) for an app's own calls to an OpenAI-compatible model server such as llama.cpp - one client, tasks with schemas and tolerant validation, one repair, prompt checks against the live model, and ready-made tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory). Copied unchanged into TypeScript apps. Use when an app calls a language model, or when writing, checking or reviewing an app's prompts and AI tasks.
 compatibility: TypeScript apps on Node.js 22+ with the Vercel AI SDK v7; an OpenAI-compatible model server
 metadata:
-  version: "2.9.0"
+  version: "2.9.1"
 ---
 
-# LLM module v2.9.0
+# LLM module v2.9.1
 
 One proven way for an app to call its language model. Apps copy the module unchanged and write only their own tasks, prompts and examples. The module handles everything else: streaming, output limits, reasoning, JSON reading, validation, repair, one request at a time per server, cancelling and content-free errors.
 

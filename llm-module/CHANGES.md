@@ -4,6 +4,25 @@ Module versions 2.0.0–2.8.0 were released inside `development-workflow` (v3.x)
 
 ---
 
+# 2.9.0 → 2.9.1 (chat `done` and JSON-escaped credentials)
+
+## Why
+
+`streamChatTask(…).done` resolved for a normally finished answer that contained a protected credential (API key or `protectedStrings`) written with JSON escapes (e.g. `\u0073k-…`). The final check found it only after `done` had settled, so `onRejected` reported the answer as rejected while the app saved it as completed. Found by a project integrating the module; 2.8.0 has the same defect. `runTask` was not affected.
+
+## What changed
+
+- **`tasks.ts`:** the final credential check runs before `done` settles, with or without an `onRejected` hook. `done` now rejects with `LlmError('invalid')`, agreeing with `onRejected`. There is still no repair and no raw output.
+- **Tests:** `test/llm-module.test.ts` covers the escaped form in one chunk, split across chunks and in a cut-off answer, and an answer with harmless escapes.
+- **Documentation:** the module README said a JSON-escaped credential is never streamed on. It is recognised only at the end of the answer, so the escaped text can already have reached `onDelta` or the chat stream. Apps clear the shown text when the task or `done` rejects.
+- **No API change.**
+
+## Migrating from 2.8.0 or 2.9.0
+
+Copy the skill-owned files again as `templates/app-ts/README.md` says ("To update the module later"), then run `npx vitest run test/llm-module.test.ts test/llm-tools.test.ts`. Recommended for every app that uses `streamChatTask`. No app code changes are needed when the app already saves a reply only after `done` resolves.
+
+---
+
 # 2.8.0 → 2.9.0 (first release as its own skill)
 
 ## Why

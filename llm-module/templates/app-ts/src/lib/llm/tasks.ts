@@ -157,7 +157,7 @@ export async function runTask<T>(task: LlmTask<T>, vars: PromptVars, opts: RunOp
 
 /** The accepted end of a chat stream (streamChatTask().done). */
 export interface ChatOutcome {
-  /** The complete answer text, as streamed (never contains a protected credential) */
+  /** The complete answer text, as streamed (never contains a protected credential, in any checked form) */
   text: string;
 }
 
@@ -222,6 +222,9 @@ export async function streamChatTask(
     outcome,
     secretsOf(cfg),
     (o) => {
+      // A credential the stream guard can't see (JSON-escaped) is caught here, before anything reads the
+      // outcome: `done` can't be taken back once it has resolved.
+      if (containsSecret(o.text, secretsOf(cfg))) o.keyHit = true;
       settleDone(o);
       void reportChatOutcome(cfg, task.name, o);
     },
@@ -353,8 +356,6 @@ async function callModel<T>(
 
 /** Chat streams: report a rejected answer to onRejected, the same codes as tasks plus 'interrupted'. */
 async function reportChatOutcome(cfg: LlmConfig, task: string, o: StreamOutcome): Promise<void> {
-  // A credential the stream guard can't see (e.g. JSON-escaped) is caught here: reported, never as raw text.
-  if (!o.keyHit && containsSecret(o.text, secretsOf(cfg))) o.keyHit = true;
   const raw = o.keyHit ? undefined : o.text.trim() ? o.text : undefined;
   let r: Omit<RejectedAttempt, 'task' | 'attempt' | 'willRepair'> | undefined;
   if (o.keyHit) r = { code: 'invalid', reason: 'the answer contained a protected credential' };

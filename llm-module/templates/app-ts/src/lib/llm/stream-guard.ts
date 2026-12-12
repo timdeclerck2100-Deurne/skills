@@ -5,7 +5,8 @@
 //    credential (literal or percent-encoded) never leaves the module. The guard holds back the last
 //    (longest form - 1) characters of each text stream, so a credential split across chunks is caught
 //    before any of it is passed on. On a hit it stops all further text and ends the stream with an error.
-//    JSON-escaped forms are caught by the final checks (containsSecret), before repair or return.
+//    JSON-escaped forms are caught by the final checks (containsSecret), before repair or return and
+//    before a chat's `done` settles; a chat stream or onDelta may already have passed that text on.
 // 2. Outcome capture: the final answer text (after reasoning extraction), the finish reason and how
 //    the stream ended, for the terminal check of chat streams (onRejected) and of tasks.
 // 3. Tool calls: the module never offers tools, so any tool-call part is abnormal. It is recorded
@@ -20,13 +21,13 @@ import { LlmError } from './errors';
 type Part = { type: string; id?: string; delta?: string; finishReason?: unknown; error?: unknown };
 
 export interface StreamOutcome {
-  /** Answer text that was passed on (never contains the key) */
+  /** Answer text that was passed on (never contains the key literally or percent-encoded) */
   text: string;
   /** The model's finish reason, when a finish part arrived */
   finishReason?: string;
   /** How the stream ended: 'end' normally, 'error' (error part or failure), 'cancel' by the reader */
   ending?: 'end' | 'error' | 'cancel';
-  /** A protected credential appeared in the answer; text stopped before it */
+  /** A protected credential appeared in the answer: text stopped before it, or the final check found it JSON-escaped */
   keyHit: boolean;
   /** The answer contained a tool call (never offered by the module) */
   toolCall: boolean;

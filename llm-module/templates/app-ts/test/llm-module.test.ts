@@ -676,6 +676,50 @@ describe('shared LLM module', () => {
     expect(rejected).toMatchObject([{ code: 'invalid', reason: 'the answer contained a protected credential' }]);
   });
 
+  // ---- v2.9.1: the final credential check comes before `done` settles
+
+  it('chat done: rejects a JSON-escaped credential, with and without onRejected', async () => {
+    const reply = (parts: string[], finish = 'stop'): typeof fetch => async () =>
+      sseResponse((c) => {
+        for (const p of parts) c.enqueue(delta(p));
+        c.enqueue(delta('', finish));
+        c.enqueue(enc.encode('data: [DONE]\n\n'));
+        c.close();
+      });
+    const secret = { protectedStrings: ['sk-DEMO-ONLY'] };
+    for (const [parts, finish] of [
+      [['Observation: \\u0073k-DEMO-ONLY'], 'stop'],
+      [['Observation: \\u00', '73k-DEMO-ONLY, and more.'], 'stop'], // split inside the escape
+      [['Observation: \\u0073k-DE', 'MO-ONLY'], 'length'], // a credential outranks the cut-off, as in runTask
+    ] as const) {
+      for (const hook of [true, false]) {
+        let calls = 0;
+        const counted: typeof fetch = async (i, init) => { calls++; return reply([...parts], finish)(i, init); };
+        const rejected = hook ? withRejections({ fetch: counted }, secret) : [];
+        if (!hook) use({ fetch: counted }, secret);
+        const s = await streamChatTask(selfcheckProse, { place: 'x' }, [{ role: 'user', content: 'hi' }]);
+        let saved = false;
+        const e = (await s.done.then(() => { saved = true; }, (x: unknown) => x)) as LlmError;
+        await sleep(10);
+        expect(saved).toBe(false); // the app's save-as-completed branch
+        expect(e).toMatchObject({ name: 'LlmError', code: 'invalid' });
+        expect(e.rawOutput).toBeUndefined();
+        expect(e.lastOutput).toBeUndefined();
+        expect(String(e) + JSON.stringify(e)).not.toContain('DEMO-ONLY');
+        expect(calls).toBe(1); // no repair
+        if (!hook) continue;
+        expect(rejected).toMatchObject([{ code: 'invalid', reason: 'the answer contained a protected credential', willRepair: false }]);
+        expect(rejected[0].rawOutput).toBeUndefined();
+      }
+    }
+  });
+
+  it('chat done: escapes that do not spell a credential are still a normal answer', async () => {
+    use(createLlmStub('Write \\u0073 for s, as in \\u0073k-OTHER.'), { protectedStrings: ['sk-DEMO-ONLY'] });
+    const s = await streamChatTask(selfcheckProse, { place: 'x' }, [{ role: 'user', content: 'hi' }]);
+    await expect(s.done).resolves.toEqual({ text: 'Write \\u0073 for s, as in \\u0073k-OTHER.' });
+  });
+
   // ---- v2.7.0 (TokenRaccoon: strict schemas failed on small JSON slips with repair off)
   const clarification = defineStructuredTask({
     name: '_selfcheck-structured',

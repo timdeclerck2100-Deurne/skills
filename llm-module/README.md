@@ -1,4 +1,4 @@
-# llm-module (v2.9.0)
+# llm-module (v2.9.1)
 
 The shared LLM module as a skill of its own. Apps copy it unchanged and get one tested way to call their language model: a local llama.cpp server or any other OpenAI-compatible server. It covers streaming, central output limits, reasoning kept out of the answer, schemas with tolerant validation, at most one repair, one request at a time per server, cancelling, content-free errors, prompt checks against the live model, and ready-made tools.
 
