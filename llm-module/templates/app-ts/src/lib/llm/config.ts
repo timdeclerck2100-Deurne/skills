@@ -3,7 +3,7 @@
 
 import { LlmError } from './errors';
 
-export const LLM_MODULE_VERSION = '2.9.1';
+export const LLM_MODULE_VERSION = '2.9.2';
 
 /**
  * Output limits, set here for every call (never per task or per call).

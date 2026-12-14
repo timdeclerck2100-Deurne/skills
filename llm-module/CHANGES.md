@@ -4,6 +4,27 @@ Module versions 2.0.0–2.8.0 were released inside `development-workflow` (v3.x)
 
 ---
 
+# 2.9.1 → 2.9.2 (percent-encoded credentials)
+
+## Why
+
+The credential check knew two forms of an API key or `protectedStrings` entry: the literal text and `encodeURIComponent(secret)`. For a key of letters, digits and hyphens these are the same, so the key with every character written as `%HH` was not recognised. A project integrating the module found that such an answer went into the repair request. The gap was wider than that report: one encoded character, or lower-case hex (`%2f` for `/`), was enough, and a prose or chat answer with other text around the encoded key was returned as a normal answer. All versions with the check have this defect.
+
+## What changed
+
+- **`stream-guard.ts`:** the stream guard, the final check and the check of decoded values compare per character: each one literal or as the `%HH` of its UTF-8 bytes, in any mix and either hex case, also combined with JSON escapes (final check). Text that only resembles a credential is still a normal answer.
+- **Streaming:** the guard holds back text only while it could be the start of a credential. It used to hold back a fixed number of characters (the length of the longest credential), so streamed text now appears sooner.
+- **Tests:** `test/llm-module.test.ts` covers full, partial, upper- and lower-case encoding, credentials with a `%` or a non-ASCII character, splits inside an escape, and harmless percent text.
+- **Lint:** `prompts.ts` no longer trips ESLint's recommended `no-control-regex` rule, so an app needs no exception for it. Rendered prompts are the same; only a NUL character in a prompt file is now dropped, as it already was in values.
+- **Not covered:** other encodings (double percent-encoding, base64, HTML entities, reversed or spaced-out text). The check is preventive: the module never puts a credential into a prompt.
+- **No API change.**
+
+## Migrating from 2.8.0 – 2.9.1
+
+Copy the skill-owned files again as `templates/app-ts/README.md` says ("To update the module later"), then run `npx vitest run test/llm-module.test.ts test/llm-tools.test.ts`. No app code changes are needed. An app test that expects streamed text in chunks of a certain size may need an update.
+
+---
+
 # 2.9.0 → 2.9.1 (chat `done` and JSON-escaped credentials)
 
 ## Why

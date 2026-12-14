@@ -234,6 +234,11 @@ describe('shared LLM module', () => {
     expect(r.system).toBe('Intro.\nKeep {{this}} and <that> as is.');
     expect(r.user).toBe('Idea: {{> supplied/lib/guide.md}}');
     await expect(renderPrompt('escape', {}, dir)).rejects.toMatchObject({ code: 'config' });
+    // Several references, next to NUL characters in the prompt file and in a value
+    await writeFile(path.join(dir, 'supplied', 'lib', 'two.md'), 'Two $& $1.');
+    await writeFile(path.join(dir, 'many.md'), 'A\u0000 {{> supplied/lib/two.md}}{{> supplied/lib/guide.md}} {{idea}} {{> supplied/lib/two.md}}\n<!-- user -->\nx');
+    const many = await renderPrompt('many', { idea: 'b\u00000\u0000c' }, dir);
+    expect(many.system).toBe('A Two $& $1.Keep {{this}} and <that> as is. b0c Two $& $1.');
   });
 
   it('can switch the repair attempt off centrally', async () => {
@@ -718,6 +723,70 @@ describe('shared LLM module', () => {
     use(createLlmStub('Write \\u0073 for s, as in \\u0073k-OTHER.'), { protectedStrings: ['sk-DEMO-ONLY'] });
     const s = await streamChatTask(selfcheckProse, { place: 'x' }, [{ role: 'user', content: 'hi' }]);
     await expect(s.done).resolves.toEqual({ text: 'Write \\u0073 for s, as in \\u0073k-OTHER.' });
+  });
+
+  // ---- v2.9.2: a credential with any of its characters percent-encoded
+
+  const percentAll = (s: string) => [...new TextEncoder().encode(s)].map((b) => `%${b.toString(16).padStart(2, '0')}`).join('');
+  const chunked = (parts: readonly string[]): typeof fetch => async () =>
+    sseResponse((c) => {
+      for (const p of parts) c.enqueue(delta(p));
+      c.enqueue(delta('', 'stop'));
+      c.enqueue(enc.encode('data: [DONE]\n\n'));
+      c.close();
+    });
+
+  it('rejects a percent-encoded credential in any mix, before any repair', async () => {
+    const cases: [secret: string, shown: string][] = [
+      ['sk-DEMO-ONLY', percentAll('sk-DEMO-ONLY')], // every character, lower-case hex
+      ['sk-DEMO-ONLY', percentAll('sk-DEMO-ONLY').toUpperCase()],
+      ['sk-DEMO-ONLY', 'sk-D%45MO-ONLY'], // one character
+      ['sk-DEMO-ONLY', percentAll('sk-DEMO-ONLY').replaceAll('%', '\\u0025')], // and JSON-escaped
+      ['comfy/key+secret', 'comfy%2fkey%2bsecret'], // reserved characters, lower-case hex
+      ['50%25-é', '50%2525-%c3%A9'], // a credential with a % and a non-ASCII character
+      ['50%25-é', '50%25-é'],
+    ];
+    for (const [secret, shown] of cases) {
+      for (const answer of [shown, `{"wrong":"${shown}", broken`, ideas(3).replace('Garden apps', shown)]) {
+        const stub = createLlmStub([answer, ideas(3)]);
+        const rejected = withRejections(stub, { protectedStrings: [secret] });
+        const e = (await runTask(selfcheckStructured, { audience: 'g' }).catch((x) => x)) as LlmError;
+        expect(e.code).toBe('invalid');
+        expect(stub.requests).toHaveLength(1); // never repaired, so never put into a prompt
+        expect(e.rawOutput).toBeUndefined();
+        expect(e.lastOutput).toBeUndefined();
+        expect(rejected).toMatchObject([{ reason: 'the answer contained a protected credential', willRepair: false }]);
+        expect(rejected[0].rawOutput).toBeUndefined();
+      }
+    }
+  });
+
+  it('keeps a percent-encoded credential out of streams, however it is split', async () => {
+    const text = `See ${percentAll('sk-DEMO-ONLY')} now.`;
+    for (const size of [1, 2, 4, 7, text.length]) {
+      const parts = text.match(new RegExp(`.{1,${size}}`, 'g')) ?? [];
+      const rejected = withRejections({ fetch: chunked(parts) }, { protectedStrings: ['sk-DEMO-ONLY'] });
+      const s = await streamChatTask(selfcheckProse, { place: 'x' }, [{ role: 'user', content: 'hi' }]);
+      let shown = '';
+      for await (const d of s.textStream) shown += d;
+      expect('See ').toContain(shown); // nothing from the credential on
+      await expect(s.done).rejects.toMatchObject({ code: 'invalid' });
+      expect(rejected).toMatchObject([{ reason: 'the answer contained a protected credential' }]);
+      const seen: string[] = [];
+      await expect(runTask(selfcheckProse, { place: 'x' }, { onDelta: (t) => seen.push(t) })).rejects.toMatchObject({ code: 'invalid' });
+      expect('See ').toContain(seen.join(''));
+    }
+  });
+
+  it('passes on text that only resembles a credential, and holds back no other text', async () => {
+    const parts = ['I am 100% sure: ', '%73%6b-DEMO', '-OTHER, %zz, %7', ' and 5%'];
+    use({ fetch: chunked(parts) }, { protectedStrings: ['sk-DEMO-ONLY'] });
+    const s = await streamChatTask(selfcheckProse, { place: 'x' }, [{ role: 'user', content: 'hi' }]);
+    const shown: string[] = [];
+    for await (const d of s.textStream) shown.push(d);
+    expect(shown[0]).toBe(parts[0]); // not delayed, although the credential is longer
+    expect(shown.join('')).toBe(parts.join(''));
+    await expect(s.done).resolves.toEqual({ text: parts.join('') });
   });
 
   // ---- v2.7.0 (TokenRaccoon: strict schemas failed on small JSON slips with repair off)

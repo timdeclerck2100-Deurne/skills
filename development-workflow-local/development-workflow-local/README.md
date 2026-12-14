@@ -11,7 +11,7 @@ What's different from `development-workflow`:
 - **The flow is written out in the agent files:** the orchestrator's file holds the whole step-by-step flow; each sub-agent's file holds its own steps. `AGENTS.md` stays project-only.
 - **Model lines:** orchestrator `llama-orch/orch-Qwen3.6-35b-a3b`; every sub-agent `llama-cpp-main/Qwen3.8-27B`.
 - **A researcher for all fact finding:** the orchestrator reads only its routing files and sends every research question to the researcher, which writes a sourced research package to `.tmp/research/` (its only write permission) and returns a short answer.
-- **One shared LLM module** (module v2.9.1, from the `llm-module` skill: central timeout and repair settings, pluggable admission, supplied instructions such as ComfyUI prompt guides, AI SDK v7, optional API key, no automatic retries, OpenCode's output limits and thinking budget, Open WebUI-style JSON parsing with schema-guided tolerance for small JSON slips, one request at a time) for the apps' own model calls, copied in Foundation from the `llm-module` skill and never edited in a project, with tolerant output validation (accepted ±30%, warning ±60%).
+- **One shared LLM module** (module v2.9.2, from the `llm-module` skill: central timeout and repair settings, pluggable admission, supplied instructions such as ComfyUI prompt guides, AI SDK v7, optional API key, no automatic retries, OpenCode's output limits and thinking budget, Open WebUI-style JSON parsing with schema-guided tolerance for small JSON slips, one request at a time) for the apps' own model calls, copied in Foundation from the `llm-module` skill and never edited in a project, with tolerant output validation (accepted ±30%, warning ±60%).
 
 ## Install
 

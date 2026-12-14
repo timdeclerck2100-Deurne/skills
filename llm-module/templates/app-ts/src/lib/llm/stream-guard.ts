@@ -2,9 +2,10 @@
 //
 // Two jobs inside the model stream, independent of the SDK's callbacks:
 // 1. Credential guard: answer text that would contain the request's API key or another protected
-//    credential (literal or percent-encoded) never leaves the module. The guard holds back the last
-//    (longest form - 1) characters of each text stream, so a credential split across chunks is caught
-//    before any of it is passed on. On a hit it stops all further text and ends the stream with an error.
+//    credential never leaves the module, literal or with any of its characters percent-encoded (%73 or
+//    %2F, either hex case). The guard holds back the end of each text stream for as long as it could be
+//    the start of a credential, so one that is split across chunks is caught before any of it is passed
+//    on. On a hit it stops all further text and ends the stream with an error.
 //    JSON-escaped forms are caught by the final checks (containsSecret), before repair or return and
 //    before a chat's `done` settles; a chat stream or onDelta may already have passed that text on.
 // 2. Outcome capture: the final answer text (after reasoning extraction), the finish reason and how
@@ -44,20 +45,62 @@ export function secretsOf(cfg: { apiKey?: string; protectedStrings?: readonly st
   return [cfg.apiKey, ...(cfg.protectedStrings ?? [])].filter((s): s is string => typeof s === 'string' && s.length > 0);
 }
 
-/** Literal and percent-encoded forms of each credential. */
-function formsOf(secrets: readonly string[]): string[] {
-  return [...new Set(secrets.flatMap((s) => [s, encodeURIComponent(s)]))];
+/** One character of a credential: as itself, and as the %HH of its UTF-8 bytes (lower-case hex). */
+type SecretChar = { literal: string; encoded: string };
+
+function secretChars(secret: string): SecretChar[] {
+  const bytes = (ch: string) => [...new TextEncoder().encode(ch)];
+  return [...secret].map((ch) => ({ literal: ch, encoded: bytes(ch).map((b) => `%${b.toString(16).padStart(2, '0')}`).join('') }));
 }
 
 /**
- * Final check of a complete answer, also when it is malformed JSON: literal and percent-encoded forms,
+ * Does the credential start at text[start]? Every character may be literal or percent-encoded, in any mix.
+ * 'partial': the text ends before that is decided. Comparing per character, instead of decoding the text,
+ * also works for malformed escapes and for a credential that contains a % itself.
+ */
+function matchAt(text: string, start: number, secret: readonly SecretChar[]): 'hit' | 'partial' | 'none' {
+  let positions = [start]; // more than one only after a literal % that could also begin an escape
+  let partial = false;
+  for (const { literal, encoded } of secret) {
+    const next: number[] = [];
+    for (const at of positions) {
+      for (const [form, found] of [
+        [literal, text.slice(at, at + literal.length)],
+        [encoded, text.slice(at, at + encoded.length).toLowerCase()],
+      ] as const) {
+        if (found === form) next.push(at + form.length);
+        else if (at + form.length > text.length && form.startsWith(found)) partial = true;
+      }
+    }
+    if (!next.length) return partial ? 'partial' : 'none';
+    positions = next;
+  }
+  return 'hit';
+}
+
+/** Looks for the credentials: found, or else where the end of the text could be the start of one. */
+function scan(text: string, secrets: readonly (readonly SecretChar[])[]): { hit: boolean; holdFrom: number } {
+  let holdFrom = text.length;
+  for (let i = 0; i < text.length; i++) {
+    for (const secret of secrets) {
+      const m = matchAt(text, i, secret);
+      if (m === 'hit') return { hit: true, holdFrom: i };
+      if (m === 'partial') holdFrom = Math.min(holdFrom, i);
+    }
+  }
+  return { hit: false, holdFrom };
+}
+
+/**
+ * Final check of a complete answer, also when it is malformed JSON: literal and percent-encoded characters,
  * in the raw text and in a copy with individual JSON escapes decoded (\u0073, \", \/ …). The decoded copy
  * is used for this check only; it is never parsed, returned or sent anywhere.
  */
 export function containsSecret(raw: string, secrets: readonly string[]): boolean {
   if (!secrets.length) return false;
   const decoded = raw.replace(/\\(?:u[\da-fA-F]{4}|["\\/bfnrt])/g, (esc) => JSON.parse(`"${esc}"`) as string);
-  return formsOf(secrets).some((f) => raw.includes(f) || decoded.includes(f));
+  const chars = secrets.map(secretChars);
+  return scan(raw, chars).hit || (decoded !== raw && scan(decoded, chars).hit);
 }
 
 export function guardAndCapture(
@@ -67,8 +110,7 @@ export function guardAndCapture(
   /** Turns any error into a content-free one (e.g. LlmError); default: unchanged */
   sanitize: (e: unknown) => unknown = (e) => e,
 ): LanguageModelMiddleware {
-  const forms = formsOf(secrets);
-  const hold = forms.length ? Math.max(...forms.map((f) => f.length)) - 1 : 0;
+  const protectedChars = secrets.map(secretChars);
   let settled = false;
   const settle = (ending: StreamOutcome['ending'], error?: unknown) => {
     if (error !== undefined && outcome.error === undefined) outcome.error = error;
@@ -131,7 +173,8 @@ export function guardAndCapture(
               if (stopped) continue;
               const id = part.id ?? '';
               const combined = (held.get(id) ?? '') + part.delta;
-              if (forms.some((f) => combined.includes(f))) {
+              const { hit, holdFrom } = scan(combined, protectedChars);
+              if (hit) {
                 stopped = true;
                 outcome.keyHit = true;
                 held.delete(id);
@@ -139,9 +182,8 @@ export function guardAndCapture(
                 controller.enqueue({ type: 'error', error: new LlmError('invalid', 'The AI answer was rejected.') });
                 return;
               }
-              const keep = Math.min(hold, combined.length);
-              held.set(id, keep ? combined.slice(-keep) : '');
-              emitText(controller, part, keep ? combined.slice(0, -keep) : combined);
+              held.set(id, combined.slice(holdFrom));
+              emitText(controller, part, combined.slice(0, holdFrom));
               if (outcome.text.length > before) return;
               continue;
             }
@@ -188,12 +230,14 @@ export function normaliseFinish(v: unknown): string {
   return ['stop', 'length', 'content-filter', 'tool-calls', 'error', 'other', 'unknown'].includes(raw) ? raw : 'unknown';
 }
 
-/** Deep check of a decoded value: catches a key hidden with JSON escapes (sk-…) in structured output. */
+/** Deep check of a decoded value: catches a key hidden with JSON escapes (\u0073k-…) in structured output. */
 export function containsKeyDeep(value: unknown, apiKey: string): boolean {
-  if (typeof value === 'string') return value.includes(apiKey);
-  if (Array.isArray(value)) return value.some((v) => containsKeyDeep(v, apiKey));
-  if (value && typeof value === 'object') {
-    return Object.entries(value as Record<string, unknown>).some(([k, v]) => k.includes(apiKey) || containsKeyDeep(v, apiKey));
-  }
-  return false;
+  const key = [secretChars(apiKey)];
+  const check = (v: unknown): boolean => {
+    if (typeof v === 'string') return scan(v, key).hit;
+    if (Array.isArray(v)) return v.some(check);
+    if (v && typeof v === 'object') return Object.entries(v).some(([k, x]) => scan(k, key).hit || check(x));
+    return false;
+  };
+  return check(value);
 }

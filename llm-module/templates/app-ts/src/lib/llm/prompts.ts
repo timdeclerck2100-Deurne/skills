@@ -44,11 +44,12 @@ export async function renderPrompt(
  */
 async function renderPart(task: string, text: string, vars: PromptVars, promptsDir: string): Promise<string> {
   const refs: string[] = [];
-  const withTokens = text.replace(INCLUDE, (_, ref: string) => `\u0000${refs.push(ref) - 1}\u0000`);
+  const withTokens = text.replaceAll('\u0000', '').replace(INCLUDE, (_, ref: string) => `\u0000${refs.push(ref) - 1}\u0000`);
   const filled = fill(task, withTokens, vars);
   if (!refs.length) return filled;
   const contents = await readSupplied(task, refs, promptsDir);
-  return filled.replace(/\u0000(\d+)\u0000/g, (_, i: string) => contents[Number(i)]);
+  // The only NULs left are the pairs around each reference number, so every odd part is a reference.
+  return filled.split('\u0000').map((part, i) => (i % 2 ? contents[Number(part)] : part)).join('');
 }
 
 function fill(task: string, text: string, vars: PromptVars): string {
@@ -60,7 +61,7 @@ function fill(task: string, text: string, vars: PromptVars): string {
         throw new LlmError('config', `Prompt ${task}: no value for {{${name}}}`);
       }
       const text = Array.isArray(value) ? value.map((v) => `- ${v}`).join('\n') : String(value);
-      return text.replace(/\u0000/g, '');
+      return text.replaceAll('\u0000', '');
     })
     .replace(/\n{3,}/g, '\n\n')
     .trim();
