@@ -1,3 +1,20 @@
+# v3.28 → v3.29
+
+## Why
+
+The asset-creator generates images (for example with ComfyUI) but nothing told it to look at them, and its browser tools are denied. It could report an asset as done without ever seeing it.
+
+## What changed
+
+- **`agents/asset-creator.md`:** new section "Look at what you generate". The agent opens every image it creates or changes with the file read tool (no browser) and judges subject, composition, artefacts, cut-out edges, transparency and fit to the brief. If the tool returns no image it says so in `VALIDATION` instead of claiming a visual check. A failing asset is fixed or regenerated before the report.
+- No permission changes: `read` was already allowed and the browser tools stay denied.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. Nothing else changes.
+
+---
+
 # v3.27 → v3.28
 
 ## Why

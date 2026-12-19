@@ -1,4 +1,4 @@
-# development-workflow (v3.28)
+# development-workflow (v3.29)
 
 OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.md`, a lean `current_task.md`, append-only `history/M*.md`, one leaf per session by default, size-scaled sub-agent steps, a proportionate simplicity-first review, fast focused testing and a fixed milestone verification checklist.
 
@@ -25,4 +25,4 @@ OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.m
 - `templates/design_contract.md` — the design contract skeleton
 - `templates/` — starting files for a project
 
-See `CHANGES.md` in the bundle root for what changed from v2, v3, v3.5 and later versions (latest: v3.28), and how to migrate.
+See `CHANGES.md` in the bundle root for what changed from v2, v3, v3.5 and later versions (latest: v3.29), and how to migrate.

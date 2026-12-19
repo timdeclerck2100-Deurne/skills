@@ -1,6 +1,6 @@
 # AGENTS.md (local AI)
 
-This project uses the `development-workflow` skill (v3.28). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `comfyui.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file.
+This project uses the `development-workflow` skill (v3.29). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `comfyui.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file.
 
 ## Who you are
 

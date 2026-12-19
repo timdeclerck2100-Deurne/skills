@@ -1,3 +1,20 @@
+# development-workflow-local v2.20
+
+## Why
+
+The asset-creator generates images (for example with ComfyUI) but nothing told it to look at them, and its browser tools are denied. It could report an asset as done without ever seeing it.
+
+## What changed
+
+- **`agents/asset-creator.md`:** new section "Look at what you generate". The agent opens every image it creates or changes with the file read tool (no browser) and judges subject, composition, artefacts, cut-out edges, transparency and fit to the brief. If the tool returns no image it says so in `VALIDATION` instead of claiming a visual check. A failing asset is fixed or regenerated before the report.
+- No permission changes. The model serving the asset-creator (`llama-cpp-main/Qwen3.8-27B`) must accept images (llama.cpp needs a vision projector, `--mmproj`); otherwise the agent reports that it could not check.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. Nothing else changes.
+
+---
+
 # development-workflow-local v2.19
 
 ## Why

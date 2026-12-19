@@ -1,4 +1,4 @@
-# development-workflow-local (v2.19)
+# development-workflow-local (v2.20)
 
 Development workflow for local AI models with a 120k-token context, based on `development-workflow` v3.9. For new projects started from Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `AGENTS.md`).
 
