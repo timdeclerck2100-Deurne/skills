@@ -4,6 +4,38 @@ Module versions 2.0.0–2.8.0 were released inside `development-workflow` (v3.x)
 
 ---
 
+# 2.9.2 → 2.10.0 (grounding: decisions, not discussion)
+
+## Why
+
+Apps kept getting answers that invent facts about the existing situation, even after prompt rules telling the model to keep it as it is. One project's rewrite task shows the pattern. Asked to make a premise more intimate, the model wrote "longtime neighbours" and "their shared history" when the input had neither. The rendered prompt had three causes the rules didn't name:
+
+- The system prompt said to keep the relationship history intact, which named content the input didn't contain.
+- The user message carried earlier chat answers, the author's rejected candidate and an earlier suggestion. Each was labelled "not established" or "discussion only", and the model used them anyway.
+- The same facts came in several labelled versions (unsaved, saved, released) with notes on where each came from.
+
+The example input was ambiguous too ("reopen a stall"), so two reviews failed opposite readings of it. Rules 3, 10 and 11 pointed the right way, but none said what to do with information from different sources.
+
+## What changed
+
+Rule numbers 1–11 stay the same; new points are bullets under existing rules.
+
+- **Rule 3:** *Decisions, not discussion.* Tasks that write or propose content get confirmed facts and confirmed answers only. Earlier chat turns, earlier model suggestions, rejected candidates and old drafts are not inputs. A rejected answer is kept out by a content rule, never by showing it to the model. *One reconciled set of facts:* code picks the version that applies and leaves out notes on where it came from. *Facts in words*, not internal notation.
+- **Rule 9:** example inputs can be read only one way where they test what must stay. Rewrite and continuation tasks get one example that invites embellishment.
+- **Rule 10:** for rewrites and continuations, *Grounded* checks every claim about the existing situation against the input that had to stay.
+- **Rule 11:** *A label is not a filter:* an input labelled to be ignored or distrusted is not sent. *Keep and change are separate inputs*, and the system prompt names only what the inputs contain. Adds a second Bad/Good example (rewrite task).
+- **`templates/app-ts/README.md`:** a four-point input checklist under "Adding an AI task".
+- **`SKILL.md`:** the short forms of rules 3 and 11.
+- **Code:** only `LLM_MODULE_VERSION` changes. No API or behaviour change.
+
+## Migrating from 2.9.x
+
+1. Copy the skill-owned files again as `templates/app-ts/README.md` says ("To update the module later"); only `config.ts` changes. Run `npx vitest run test/llm-module.test.ts test/llm-tools.test.ts`.
+2. Review each AI task that writes or proposes content against the new points in rules 3 and 11: render one prompt with `renderPrompt` and look for chat history, rejected or earlier suggestions, labelled "not canon / discussion only" inputs, several versions of the same facts, and system-prompt rules about content the inputs don't have.
+3. For each task you change: fix ambiguous examples, add an embellishment example to rewrite tasks (rule 9), run the prompt check and review the samples (rule 10).
+
+---
+
 # 2.9.1 → 2.9.2 (percent-encoded credentials)
 
 ## Why

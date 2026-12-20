@@ -1,6 +1,6 @@
 {
   "module": "llm-module-app-ts",
-  "version": "2.9.2",
+  "version": "2.10.0",
   "note": "Skill-owned files: never edit in a project (llm-module skill). Paths are relative to the project root; sha256 of the text with CRLF as LF and trailing whitespace trimmed.",
   "files": {
     "prompts/_tool-ask-questions.md": "7d5e3b971be3a40b3bd36e9e7a60fd140278e5b316d25dbc8d5b86bfba85ceb0",
@@ -11,7 +11,7 @@
     "prompts/_tool-route.md": "8387adf8ec91844e8c1a0a970a57a8705da2b061888d9dabed077aca2763e62c",
     "prompts/_tool-title.md": "a00e1409440ddccfd15d7497e785c1984ac23805675a1b5d5c2e4d6633539edd",
     "scripts/llm-prompt-check.ts": "9658dec69a437674dd9167b3e54712a87f71dfe4c870bbb65f7f26aa8c21fb0f",
-    "src/lib/llm/config.ts": "9cd93dc4c11917a140144be590467c9449673c8dc43ff4ca7fa4b396f7f3fec4",
+    "src/lib/llm/config.ts": "16f50b80448da69385e1edcb53d63f4c4df72bcbe3b86c56a0fb1e4e627c47d9",
     "src/lib/llm/context.ts": "cd9ae7e802939d3e6d39940500d6e7078025d8cb524a581a32b1b80c102b6b36",
     "src/lib/llm/errors.ts": "b3eabbc985a7c6e519002b3536beb9fe001e251efee46623181662b92b31ee23",
     "src/lib/llm/health.ts": "c565dbc74dac0a314f8778d7e94a58fd7ee32dba1e284f0adf802f5751a88267",

@@ -1,4 +1,4 @@
-# Shared LLM module, TypeScript (llm-module skill 2.9.2)
+# Shared LLM module, TypeScript (llm-module skill 2.10.0)
 
 The one way apps talk to their language model: a local llama.cpp server or any other OpenAI-compatible server. It copies what
 OpenCode and Open WebUI do with the same llama.cpp servers, on top of the Vercel AI SDK v7, and
@@ -92,6 +92,13 @@ Confirmed facts:
 const r = await runTask(summary, { idea, facts });   // r.status: 'ok' | 'warn'
 // LlmError('invalid' | 'timeout' | 'unavailable' | …) → show the step as failed with Retry
 ```
+
+Before a task's first prompt check, read its inputs as the model gets them (`references/llm.md` rules 3 and 11):
+
+- only confirmed facts and confirmed answers; no earlier chat turns, earlier model suggestions or rejected candidates (chat replies and the `conversation` input of the shared tools excepted);
+- one version of each fact, chosen in code, written in words, without notes on where it came from;
+- for a rewrite or continuation: what must stay and the requested change as separate placeholders;
+- a system prompt that names only what the inputs contain.
 
 ## Shared tools (v2.8.0)
 

@@ -1,12 +1,12 @@
 ---
 name: llm-module
-description: Shared module (v2.9.2) for an app's own calls to an OpenAI-compatible model server such as llama.cpp - one client, tasks with schemas and tolerant validation, one repair, prompt checks against the live model, and ready-made tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory). Copied unchanged into TypeScript apps. Use when an app calls a language model, or when writing, checking or reviewing an app's prompts and AI tasks.
+description: Shared module (v2.10.0) for an app's own calls to an OpenAI-compatible model server such as llama.cpp - one client, tasks with schemas and tolerant validation, one repair, prompt checks against the live model, and ready-made tools (questions card, titles, compaction, follow-ups, routing, field extraction, memory). Copied unchanged into TypeScript apps. Use when an app calls a language model, or when writing, checking or reviewing an app's prompts and AI tasks.
 compatibility: TypeScript apps on Node.js 22+ with the Vercel AI SDK v7; an OpenAI-compatible model server
 metadata:
-  version: "2.9.2"
+  version: "2.10.0"
 ---
 
-# LLM module v2.9.2
+# LLM module v2.10.0
 
 One proven way for an app to call its language model. Apps copy the module unchanged and write only their own tasks, prompts and examples. The module handles everything else: streaming, output limits, reasoning, JSON reading, validation, repair, one request at a time per server, cancelling and content-free errors.
 
@@ -30,7 +30,7 @@ Read only the file the current step needs.
 - **Rules 1–11** (`references/llm.md`), in short:
   1. code does what code can do, and counts are targets with tolerance bands;
   2. one task per call;
-  3. send only what the task needs;
+  3. send only what the task needs: confirmed decisions, not discussion, and one version of each fact;
   4. the schema carries the structure;
   5. a prompt budget of about 300 words;
   6. prompts are readable template files;
@@ -38,7 +38,7 @@ Read only the file the current step needs.
   8. simple failure handling: no retries, at most one repair;
   9. check prompts against the real model;
   10. review the content, not only the validity;
-  11. write the prompt for the model.
+  11. write the prompt for the model: a label is not a filter, and what stays and what changes are separate inputs.
 - **Use a shared tool** instead of a task of your own when one fits its purpose.
 - **Tests** stub the HTTP boundary with `createLlmStub`. They never mock the `ai` package or the module.
 
