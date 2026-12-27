@@ -65,7 +65,7 @@ Use the Chrome DevTools MCP server instead of Vitest browser mode or Playwright 
 2. Open a new page **at the app's LAN address** (`http://<LAN-IP>:<port>`, never `localhost`) when the network target is LAN, and run the flow the criterion describes: navigate, click, fill, wait for the result.
 3. For responsive criteria, resize or emulate each viewport listed and check the layout: no horizontal scroll, controls reachable, text width readable.
 4. Check the console for errors and the network for failed or unexpected requests (e.g. the browser calling a backend directly).
-5. Save one screenshot per page per viewport to `.tmp/browser-checks/<leaf>/<viewport>-<page>.png`.
+5. Save one screenshot per page per viewport to `.tmp/browser-checks/<leaf>/<viewport>-<page>.png`, then open each saved file with the file read tool and look at it: overlap, clipping, unreadable text, missing images, broken layout. A screenshot nobody looked at is not a visual check.
    For design comparisons, also capture the reference baselines and read the computed styles the contract's measures name, as `references/design.md` §6 describes (same CSS viewport and device mode for app and reference; device emulation for widths below the browser's minimum window size).
 6. Close the pages you opened and stop the dev server you started (by its PID), also when the check fails. Never close pages or browsers you didn't open, and never use `pkill`/`killall`.
 

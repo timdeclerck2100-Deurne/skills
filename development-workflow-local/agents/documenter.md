@@ -53,6 +53,12 @@ Follow the skill's `references/project-start.md` → The loop:
 
 README, API docs, guides, changelogs. Document only behaviour that exists in the code now. Keep the existing structure, update rather than append, and remove text that has become wrong. Be brief.
 
+## Vision
+
+You can see images. Before you add, describe or replace an image in user-facing docs, open it and check that it shows what the text says. Workflow files need no images.
+
+Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `VALIDATION`; never claim a visual check you did not make.
+
 ## Working with a 120k context
 
 - Your brief holds the complete outputs of earlier agents. Read them fully; they are your context.

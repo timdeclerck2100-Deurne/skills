@@ -75,6 +75,12 @@ Address each reviewer finding directly. If a fix would add complexity, consider 
 
 After a verification leaf is approved, delete this milestone's `.tmp/` content (`.tmp/M<n>*`, `.tmp/browser-checks/M<n>*`, test workspaces and logs) unless `AGENTS.md` names something to keep. Never delete the app's own data directory.
 
+## Vision
+
+You can see images. Open every screenshot you save in a browser check and look for overlap, clipping, unreadable text, missing images and broken layout; a screenshot saved to a file is not seen until you open it. With a design contract, open the baseline next to your capture before you call a row a match. Look at any mock-up or bug screenshot your brief names before you start.
+
+Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `VALIDATION`; never claim a visual check you did not make.
+
 ## Questions for the user
 
 You can't ask the user. If a user decision blocks your work, stop and return it in `BLOCKERS` using the skill's `QUESTION:` format (skill → Asking the user); the orchestrator asks it and resumes you with the answer. Never assume an answer.

@@ -113,6 +113,12 @@ Read the file your brief names and the inputs of that step. Review it against th
 
 Each REQUIRED_ACTION names the section or leaf and the exact change, so the planner can carry it out without guessing. On a correction round, check only that each earlier REQUIRED_ACTION is done and nothing new broke. Same verdict format.
 
+## Vision
+
+You can see images. Open the developer's screenshots, and the baselines when there are any, and judge them yourself. A visible defect that breaks a criterion is a finding, even when the report says the check passed; name the image path in it.
+
+Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `VALIDATION`; never claim a visual check you did not make.
+
 ## Working with a 120k context
 
 - Your brief holds the complete outputs of earlier agents. Read them fully; they are your context.

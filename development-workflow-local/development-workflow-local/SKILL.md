@@ -1,14 +1,14 @@
 ---
 name: development-workflow-local
-description: Development workflow for local AI models with a 120k-token context (v2.20, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
+description: Development workflow for local AI models with a 120k-token context (v3.30, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
 compatibility: OpenCode 1.x agents with local models; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "2.20"
+  version: "3.30"
   based-on: "development-workflow 3.9"
 ---
 
-# Development Workflow — Local AI v2.20
+# Development Workflow — Local AI v3.30
 
 The goal is working, simple code delivered by local models that have a limited context (about 120k tokens). Three rules make that work and override anything else in this skill:
 
@@ -106,6 +106,8 @@ User instructions given in a session apply to that session unless the user says 
 | architect | Settles one open design decision | Writes code |
 | designer / creative-writer / asset-creator | UI, text or media a leaf needs | Changes unrelated code |
 | auditor | Read-only check of a closed milestone | Edits files, adds rules |
+
+**Vision.** Every agent can see images. Sub-agents open the screenshots, mock-ups and generated assets their work needs with the file read tool and judge them themselves. Briefs pass images by file path. An agent that gets no image back says so instead of claiming a visual check (README → Vision, for the model settings).
 
 Sub-agents never invoke each other and never ask the user. Every sub-agent ends with:
 

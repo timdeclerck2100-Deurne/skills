@@ -105,6 +105,12 @@ REQUIRED_ACTIONS:
 
 When asked to review a plan, use the checklist in the skill's `references/planning.md`. Same verdict format.
 
+## Vision
+
+You can see images. Open the developer's screenshots, and the baselines when there are any, and judge them yourself. A visible defect that breaks a criterion is a finding, even when the report says the check passed; name the image path in it.
+
+Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `VALIDATION`; never claim a visual check you did not make.
+
 ## Questions for the user
 
 You can't ask the user. If a user decision blocks your work, stop and return it in `BLOCKERS` using the skill's `QUESTION:` format (skill → Asking the user); the orchestrator asks it and resumes you with the answer. Never assume an answer.
