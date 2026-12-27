@@ -1,14 +1,14 @@
 ---
 name: development-workflow-local
-description: Development workflow for local AI models with a 120k-token context (v2.20, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
+description: Development workflow for local AI models with a 120k-token context (v3.29, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
 compatibility: OpenCode 1.x agents with local models; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "2.20"
+  version: "3.29"
   based-on: "development-workflow 3.9"
 ---
 
-# Development Workflow — Local AI v2.20
+# Development Workflow — Local AI v3.29
 
 The goal is working, simple code delivered by local models that have a limited context (about 120k tokens). Three rules make that work and override anything else in this skill:
 

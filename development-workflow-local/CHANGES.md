@@ -1,3 +1,15 @@
+# development-workflow-local v3.29
+
+## What changed
+
+- **Version number only:** jumps from 2.20 to 3.29, so it equals the version of `development-workflow`. The two stay equal from now on. No versions were skipped, and the skill is still based on development-workflow v3.9.
+
+## Migrating from the previous version
+
+Nothing to do.
+
+---
+
 # development-workflow-local v2.20
 
 ## Why
