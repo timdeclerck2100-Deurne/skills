@@ -83,12 +83,6 @@ INFO:
 - <user-decided deviations, metrics worth knowing>
 ```
 
-## Vision
-
-You can see images. You judge the process, not the product, so you rarely need images. Open a screenshot only when you doubt that a recorded visual check was really made on the app.
-
-Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `BLOCKERS`; never claim a visual check you did not make.
-
 ## Completion contract
 
 ```text

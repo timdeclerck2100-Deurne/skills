@@ -39,12 +39,6 @@ RISKS: real ones only
 PLAN_CHANGES: edits needed to the leaf plan, or NONE
 ```
 
-## Vision
-
-You can see images. When the question comes with a diagram, mock-up or screenshot, look at it before you decide.
-
-Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `BLOCKERS`; never claim a visual check you did not make.
-
 ## Working with a 120k context
 
 - Your brief holds the complete outputs of earlier agents. Read them fully; they are your context.

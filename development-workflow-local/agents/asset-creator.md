@@ -22,9 +22,9 @@ permission:
 
 Create or prepare the visual/media assets the current leaf needs, using the project's asset skills and tools. Reuse suitable existing assets first. Save to the project's asset paths and check dimensions, format, naming, transparency and how the asset will be integrated. Follow any project-specific asset requirements (e.g. greenscreen/ClearFrame) in `AGENTS.md`. Don't modify application code.
 
-## Vision: look at what you generate
+## Look at what you generate
 
-You can see images. Look at the reference images and existing assets your brief names before you start. Then open every image you create or change with the file read tool and judge it yourself: subject, composition, artefacts, cut-out edges, transparency, and whether it matches the brief. If the tool returns no image, say so in `VALIDATION`; never claim a visual check you did not make. Don't use a browser for this. If the asset fails, fix or regenerate it (within the skill's retry limits) before you report.
+Open every image you create or change with the file read tool and judge it yourself: subject, composition, artefacts, cut-out edges, transparency, and whether it matches the brief. If the tool returns no image, say so in `VALIDATION`; never claim a visual check you did not make. Don't use a browser for this. If the asset fails, fix or regenerate it (within the skill's retry limits) before you report.
 
 ## Working with a 120k context
 

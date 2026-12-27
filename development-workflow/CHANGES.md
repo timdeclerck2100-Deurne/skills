@@ -1,24 +1,3 @@
-# v3.29 → v3.30
-
-## Why
-
-The models used with this workflow can see images, but only the asset-creator was told to look at them. The other agents saved or listed screenshots, mock-ups and baselines without being told to open them.
-
-## What changed
-
-- **`agents/*.md`:** every sub-agent, in all roles, has a "Vision" section: what to look at in its role, to open images with the file read tool, and to report it when no image comes back instead of claiming a visual check. The asset-creator's existing section is extended to reference images.
-- **`agents/orchestrator.md`:** new section "Images from the user". Sub-agents don't see images attached to the chat, so the orchestrator passes the file path, or its own marked description when there is none.
-- **`references/testing.md`:** browser checks open each saved screenshot and look at it.
-- **SKILL.md, README:** state that all agents use vision, and how to declare image input for a model in `opencode.json`.
-- No permission changes.
-- **development-workflow-local** now carries the same version number (it jumps from 2.20 to 3.30).
-
-## Migrating from the previous version
-
-Replace the skill folder and agent files. Check that every model you use declares image input (README → Vision).
-
----
-
 # v3.28 → v3.29
 
 ## Why

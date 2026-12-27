@@ -1,4 +1,4 @@
-# development-workflow-local (v3.30)
+# development-workflow-local (v2.20)
 
 Development workflow for local AI models with a 120k-token context, based on `development-workflow` v3.9. For new projects started from Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `AGENTS.md`).
 
@@ -20,35 +20,6 @@ What's different from `development-workflow`:
 - Agents: copy the bundle's `agents/*.md` to `<project>/.opencode/agents/`. **Per project only:** they use the same names as the `development-workflow` agents, so don't put both sets in `~/.config/opencode/agents/`.
 - Put Napkin Promotion's `AGENTS.md`, `start-prompt.md` and specs in the project root. In `AGENTS.md`, the first paragraph should name `development-workflow-local` instead of `development-workflow`. No flow needs to be merged into `AGENTS.md`.
 - Start: open OpenCode with the orchestrator and give it the start prompt. Each session ends after one approved file; start a new session ("continue") for the next.
-
-## Vision
-
-All agents are told to look at images, so every model they run on must accept them. In OpenCode that is a setting of the **model**, not of the agent file. For a model you define yourself in `opencode.json`, OpenCode assumes text only and replaces every image with "this model does not support image input" until you declare it. Add these keys to your existing model entries:
-
-```json
-{
-  "provider": {
-    "llama-cpp-main": {
-      "models": {
-        "Qwen3.8-27B": {
-          "attachment": true,
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
-        }
-      }
-    },
-    "llama-orch": {
-      "models": {
-        "orch-Qwen3.6-35b-a3b": {
-          "attachment": true,
-          "modalities": { "input": ["text", "image"], "output": ["text"] }
-        }
-      }
-    }
-  }
-}
-```
-
-A llama.cpp server also needs the model's vision projector (`--mmproj <file>`). To check: ask an agent to open a PNG in the project and describe it.
 
 ## Files
 

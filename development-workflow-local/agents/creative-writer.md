@@ -22,12 +22,6 @@ permission:
 
 Write the creative text the current leaf needs: narrative, dialogue, naming, marketing copy. Keep to the project's canon, tone, audience and content schema. Read only the creative context you need. Deliver final, usable text in the agreed files or format, and flag continuity conflicts rather than resolving them silently.
 
-## Vision
-
-You can see images. When the text belongs to an image (character art, scene, cover, product shot), look at it first, so the text matches what it shows.
-
-Open image files (PNG, JPEG, WebP, GIF) with the file read tool. Judge what you see, never the file name, size or metadata, and open only the images your task needs. If the tool returns no image, or an error that the model doesn't support image input, say so in `VALIDATION`; never claim a visual check you did not make.
-
 ## Working with a 120k context
 
 - Your brief holds the complete outputs of earlier agents. Read them fully; they are your context.

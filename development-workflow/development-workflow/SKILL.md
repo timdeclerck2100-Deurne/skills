@@ -1,13 +1,13 @@
 ---
 name: development-workflow
-description: Milestone-driven development workflow (v3.30) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
+description: Milestone-driven development workflow (v3.29) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
 compatibility: OpenCode 1.x agents; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.30"
+  version: "3.29"
 ---
 
-# Development Workflow v3.30
+# Development Workflow v3.29
 
 The goal is working, simple code delivered with as few steps as the work actually needs. Every rule here should either prevent a real defect or save time. If a step adds neither, skip it.
 
@@ -104,8 +104,6 @@ Source-of-truth order when they conflict: latest user instruction → `AGENTS.md
 | documenter | Writes the workflow files (tracker, history, plans) on the orchestrator's instruction; user-facing docs when a leaf changes them | Workflow files and docs only |
 
 **Project skills.** When `AGENTS.md` lists project skills (e.g. for an SDK, a UI library, an external service), every agent whose work touches that area loads the skill before planning, implementing, designing or reviewing it. The orchestrator names the relevant skills in each brief.
-
-**Vision.** Every agent can see images. Sub-agents open the screenshots, mock-ups and generated assets their work needs with the file read tool and judge them themselves. Briefs pass images by file path. An agent that gets no image back says so instead of claiming a visual check (README → Vision, for the model settings).
 
 Sub-agents never invoke each other; they return `RECOMMENDED_NEXT_AGENT` and the orchestrator decides. Every sub-agent ends with the completion contract:
 

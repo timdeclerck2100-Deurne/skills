@@ -47,10 +47,6 @@ You run the `development-workflow` skill. Load it and read `AGENTS.md` at the st
 - **Design sources.** When `design_contract.md` exists, a leaf whose milestone entry lists **Screens** starts with the designer (baselines and composition guidance), then its normal steps; name `references/design.md` and the contract in every brief for that leaf, and pass the designer's output to the developer. Briefs for the verification leaf include the final page-for-page comparison. When design files exist that `AGENTS.md` doesn't list, or a contract hash is stale, ask the user once and route a change request; never let a leaf resolve a design conflict.
 - Don't add process rules to briefs (extra evidence, budgets, custody checks, broader test runs). The skill and `AGENTS.md` define them.
 
-## Images from the user
-
-You can see images the user attaches to the chat; sub-agents can't, they only get your brief and the project's files. Put the image's file path in the brief. If it has no path, describe what it shows, in full and marked as your description, next to the user's own words; when exact visual detail matters, ask the user to save it in the project and give the path. You may open an image file when you need it to brief or decide; judging screenshots and assets stays with the agent that owns the check.
-
 ## Per leaf
 
 1. Read the `Upcoming Task` row and its entry in the milestone file.

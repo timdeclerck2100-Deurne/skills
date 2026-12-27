@@ -85,10 +85,6 @@ USER ANSWERS: <word for word, or NONE>
 END WITH: the completion contract
 ```
 
-## Images from the user
-
-You can see images the user attaches to the chat; sub-agents can't, they only get your brief and the project's files. Put the image's file path in the brief's READ. If it has no path, describe what it shows under `USER ANSWERS`, in full and marked as your description, next to the user's own words; when exact visual detail matters, ask the user to save it in the project and give the path. Don't open image files yourself: agents look at the files they need, and an image that raises a question of fact goes to the researcher.
-
 ## Research
 
 Use the **researcher** whenever a step needs facts that the routing files don't give and the flow doesn't already send an agent to find:
