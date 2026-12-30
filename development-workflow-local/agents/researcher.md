@@ -10,6 +10,7 @@ permission:
   edit:
     "*": deny
     ".tmp/research/*.md": allow
+    "*/.tmp/research/*.md": allow
   bash: deny
   websearch: allow
   webfetch: allow
