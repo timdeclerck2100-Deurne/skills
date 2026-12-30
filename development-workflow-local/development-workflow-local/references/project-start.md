@@ -9,6 +9,12 @@ Turns Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `A
 - The specs named in `AGENTS.md` → Project sources (or in `start-prompt.md`). Agents never edit them.
 - Design sources, when they exist: `AGENTS.md` → Design sources if that section is present; otherwise the usual paths (`references/design.md` §1). Agents never edit them. A dataset that needs live services and isn't allowed in `AGENTS.md` is a `QUESTION:`.
 
+**`AGENTS.md` is missing:** the project start still runs. Before step 1 the orchestrator confirms the risk level and, for an app used over a network, the network target (`references/agents-md.md` → Before the plan); the planner takes the stack, services and sources from the specs and the user's answers. Wherever a step or checklist below names `AGENTS.md`, use the user's answers in step 1 and `dev_plan.md` after it. The file is created in the session after step 7.
+
+**The specs are missing too:** there is nothing to plan from. The orchestrator tells the user which files it needs, names the `napkin-promotion` skill as a way to create them, and stops.
+
+**The project isn't an app** (e.g. a Blender project): leave out every item below that it can't have (servers, LAN, lint, tests, databases, browser checks) and plan how its results are checked instead (skill → Checks follow the project).
+
 ## Steps
 
 | Step | File | Planner reads |
@@ -71,7 +77,7 @@ Template: `templates/dev_plan.md`. Content:
 - Stack and project skills match `AGENTS.md`.
 - No speculative architecture (layers, plugin systems, options without a current need).
 - AI tasks follow `references/llm.md`; model access is the shared module, not something to design.
-- Testing strategy is runnable here and uses the real app.
+- Testing strategy is runnable here, uses the real app (or the real project files) and fits the project: no tests, build, server or services added only for the workflow.
 - No process rules in the plan.
 
 ## Step 1D — Design contract (only when design sources exist)
@@ -101,7 +107,7 @@ Template: `templates/milestone.md`. The leaves that let every later leaf build a
 
 Then `M0.S` and `M0.V`. Only what the MVP needs to start; no features.
 
-**Review checklist:** see **Every milestone** below, plus: the Test instance, LAN pieces and settings come before any feature work; no feature from the MVP spec is in M0; when the app calls a model, a leaf copies the shared LLM module and `M0.V` runs `scripts/llm-prompt-check.ts --all`.
+**Review checklist:** see **Every milestone** below, plus: the Test instance, LAN pieces and settings, where the project has them, come before any feature work; no feature from the MVP spec is in M0; when the app calls a model, a leaf copies the shared LLM module and `M0.V` runs `scripts/llm-prompt-check.ts --all`.
 
 ## Step 3 — MVP milestone(s)
 

@@ -5,9 +5,9 @@ Agent skills for planning and building apps with AI coding agents, including age
 | Skill | Version | What it does |
 |---|---|---|
 | [napkin-sparring](napkin-sparring/) | 1.0 | Sparring partner for a raw app idea. Challenges assumptions, asks sharp questions and, when you ask, writes a condensed *napkin* of the refined idea. |
-| [napkin-promotion](napkin-promotion-skill/) | 1.6 | Turns a napkin into a ready-to-build planning package: `AGENTS.md`, a start prompt, an MVP spec and one spec per extension. Has an extend mode that adds one extension spec to an existing set. |
-| [development-workflow](development-workflow/) | 3.30 | Milestone-driven development with `dev_plan.md`, milestone files, `current_task.md` and history files, sub-agent steps scaled to the size of the work, a simplicity-first review and fast, focused testing. |
-| [development-workflow-local](development-workflow-local/) | 3.30 | Variant of development-workflow (based on 3.9) for local models with a 120k-token context: a step-by-step project start, small leaves only and full (never summarised) hand-offs between sub-agents. |
+| [napkin-promotion](napkin-promotion-skill/) | 1.7 | Turns a napkin into a ready-to-build planning package: `AGENTS.md`, a start prompt, an MVP spec and one spec per extension. Has an extend mode that adds one extension spec to an existing set. |
+| [development-workflow](development-workflow/) | 3.31 | Milestone-driven development with `dev_plan.md`, milestone files, `current_task.md` and history files, sub-agent steps scaled to the size of the work, a simplicity-first review and fast, focused testing. |
+| [development-workflow-local](development-workflow-local/) | 3.31 | Variant of development-workflow (based on 3.9) for local models with a 120k-token context: a step-by-step project start, small leaves only and full (never summarised) hand-offs between sub-agents. |
 | [llm-module](llm-module/) | 2.9.2 | The shared LLM module that apps copy unchanged for their own calls to an OpenAI-compatible model server such as llama.cpp, plus the rules for AI tasks and prompts and ready-made tools (questions card, titles, compaction, routing, …). |
 | [comfyui](comfyui/) | 6.1 | Images, image edits (one to three input images), LTX-2.3 image-to-video and YuE2 music through a local ComfyUI server. Includes an app module (TypeScript and Python) for apps that call ComfyUI themselves. |
 
@@ -40,7 +40,7 @@ Each skill also works on its own.
 | `napkin-promotion-skill/napkin-promotion/` | The skill: `SKILL.md`, one reference file per step, `templates/`, and the `scripts/napkin.mjs` helper CLI |
 | `development-workflow/development-workflow/` | The skill: `SKILL.md`, `references/`, `templates/`, `scripts/workflow-audit.mjs` |
 | `development-workflow/agents/` | Agent definitions (orchestrator, planner, architect, developer, reviewer, auditor, …) |
-| `development-workflow/AGENTS.md`, `AGENTS.local-ai.md` | Project `AGENTS.md` templates |
+| `templates/project_agents.md` in both development workflows, `development-workflow/AGENTS.local-ai.md` | Project `AGENTS.md` templates |
 | `development-workflow-local/development-workflow-local/` | The skill, laid out like development-workflow, plus extra templates for the project start and release gate |
 | `development-workflow-local/agents/` | Agent definitions, which include a researcher and pin the models in `model:` lines |
 | `llm-module/` | The skill: `SKILL.md`, `references/llm.md` (rules for AI tasks and prompts), `templates/app-ts/` (the module projects copy, with its `MANIFEST.json`), `scripts/build-manifest.mjs` |
@@ -61,7 +61,7 @@ Copy the **inner** skill folder, the one that holds `SKILL.md`, into a skills fo
 
 Some skills need more than that copy:
 
-- **development-workflow**: copy `development-workflow/agents/*.md` to `~/.config/opencode/agents/` or `<project>/.opencode/agents/`. Copy `AGENTS.md` to the project root and fill it in. For local models, copy `AGENTS.local-ai.md` there as `AGENTS.md` instead.
+- **development-workflow**: copy `development-workflow/agents/*.md` to `~/.config/opencode/agents/` or `<project>/.opencode/agents/`. Copy `development-workflow/development-workflow/templates/project_agents.md` to the project root as `AGENTS.md` and fill it in, or leave it out: the agents then create it from the plan, specs and code. For local models, copy `AGENTS.local-ai.md` there as `AGENTS.md` instead.
 - **development-workflow-local**: copy `development-workflow-local/agents/*.md` to `<project>/.opencode/agents/` **only**. These agents use the same names as the development-workflow agents, so the two sets must not share a folder.
 - **llm-module**: install it next to the development workflows when an app calls a language model. The module needs Node.js 22 or newer and the Vercel AI SDK v7.
 - **napkin-promotion**: needs Node 18 or newer. Projects are stored in `~/napkin-projects/`. Set `NAPKIN_HOME` to use another folder.

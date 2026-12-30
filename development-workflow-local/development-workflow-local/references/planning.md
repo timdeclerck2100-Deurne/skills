@@ -38,7 +38,7 @@ The plan states *what* and *why*; the developer decides *how* after reading the 
 
 ## Testing strategy (in `dev_plan.md`)
 
-List only checks that can actually run here:
+List only checks that can actually run here and that fit the project (skill → Checks follow the project). Start with **how a result is checked**. For a project without an app or tests that may be the whole strategy; never plan a test setup only to have one. For an app:
 
 - Focused command per leaf and full-suite command; which tests are integration tests (`test/integration/`).
 - The Test instance command: the app's normal start command with a separate data directory and port.
@@ -52,7 +52,7 @@ If a check the user wants can't run here, say so during planning and agree on an
 
 ## Verification checklist (per milestone)
 
-Written in the milestone file's `M<n>.V` entry and not extended later:
+Written in the milestone file's `M<n>.V` entry and not extended later. Write only the items the project can have; without an app, the first item is producing the milestone's result from the real project files and checking it:
 
 - Run it like the user (`references/testing.md`).
 - Prompt checks (`scripts/llm-prompt-check.ts <tasks>`) and content review for AI tasks the milestone added or changed (the llm-module skill's `references/llm.md` rules 9–10).

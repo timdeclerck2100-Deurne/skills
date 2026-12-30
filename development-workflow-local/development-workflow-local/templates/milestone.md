@@ -32,12 +32,13 @@
 
 - **Size:** S
 - Simplify this milestone's code: dead code, unused exports, single-use abstractions, near-duplicates, leftover scaffolding, safeguards beyond the risk level.
-- Focused tests for changed files, lint, typecheck.
+- <Focused tests for changed files, lint, typecheck | the project's own check when it has no tests>
 
 ### M<n>.V — Milestone verification (last leaf, no new features)
 
 - **Size:** S
 - **Checklist** (fixed; not extended during verification):
+  <Keep only the items the project can have. Without an app, the first item is: produce this milestone's result from the real project files and check it as `AGENTS.md` → Testing says.>
   - [ ] Run it like the user: README start commands (dev + built), create/save/reopen, main flow once<, via LAN address if the spec requires it>
   - [ ] Full suite once; coverage of this milestone's changed files >= 75%
   - [ ] Browser checks: <page/flow> at <viewports from AGENTS.md>

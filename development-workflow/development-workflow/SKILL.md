@@ -1,13 +1,13 @@
 ---
 name: development-workflow
-description: Milestone-driven development workflow (v3.30) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
+description: Milestone-driven development workflow (v3.31) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
 compatibility: OpenCode 1.x agents; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.30"
+  version: "3.31"
 ---
 
-# Development Workflow v3.30
+# Development Workflow v3.31
 
 The goal is working, simple code delivered with as few steps as the work actually needs. Every rule here should either prevent a real defect or save time. If a step adds neither, skip it.
 
@@ -30,6 +30,14 @@ Every check runs against the project's real code, started the way the user start
 - Unit and integration tests import production modules. Never copy production code into tests or test a re-implementation of it.
 - If the app can't be started on a separate data directory and port, making that possible is the first leaf, before more browser checks.
 - A browser or smoke check that ran against a copy, harness or replaced API counts as **not run**.
+
+## Checks follow the project
+
+The checks in this skill are written for apps. **A project without an app, tests, a build, a network target or services leaves those checks out** and checks its results the way `AGENTS.md` → Testing → "How a result is checked" says; without that file, the same line in `dev_plan.md` → Testing strategy (e.g. for a Blender project: the script runs in Blender in the background without errors, and an agent looks at a test render).
+
+- Never add a test setup, build, server or service only to satisfy this workflow.
+- Leaving out a check the project can't have is not a skipped check. Leaving out one it does have is.
+- Every acceptance criterion still gets a real check on the project's real files, and the result is reported. Save output worth looking at (renders, exports, logs) in `.tmp/<leaf>/`, so the reviewer can open it.
 
 ## Network target
 
@@ -68,7 +76,7 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 
 | File | Holds | Written by |
 |---|---|---|
-| `AGENTS.md` | Risk level, network target, design sources, project rules and commands | User |
+| `AGENTS.md` | Risk level, network target, design sources, how results are checked, project rules and commands | User; the documenter only creates it when missing and fills its placeholders |
 | `dev_plan.md` | Goals, architecture, testing strategy, milestone list | Documenter, from the planner's output |
 | `milestones/M*.md` | Leaves with goal, size, dependencies, acceptance criteria | Documenter, from the planner's output |
 | `current_task.md` | The one current leaf, progress of an unfinished leaf, known issues, active constraints | Documenter |
@@ -79,6 +87,10 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 | `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the llm-module skill's `templates/app-ts/`; never edited |
 
 Don't duplicate content between these files. If templates are missing, create them from `templates/`.
+
+**Missing `AGENTS.md`.** When a project has `dev_plan.md` and `current_task.md` but no `AGENTS.md`, creating it is the session's task, before the upcoming leaf: planner → documenter → reviewer, built from the plan, specs and code. A bug report or change request goes first. At planning time without the file, the plan uses the user's answers and this skill's defaults. Follow `references/agents-md.md`.
+
+Only the user edits `AGENTS.md`, with two exceptions for the documenter: creating it when it is missing, and replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
 
 **Local-AI variant.** A project run with a local model may use the bundle's `AGENTS.local-ai.md` as its `AGENTS.md`. It contains this skill's sub-agent flow written out step by step. Then the orchestrator follows that flow; every other rule here still applies, and the references and templates are still read from this skill.
 
@@ -173,6 +185,7 @@ The orchestrator never writes files itself. It sends the documenter the develope
 2. Adds a one-line row to `Completed Tasks` and replaces the `Upcoming Task` row with the next dependency-ready leaf (or marks the project complete/blocked). Clears the leaf's progress notes.
 3. Updates `Known Issues` and `Active Constraints`; removes anything stale.
 4. Touches `dev_plan.md` or the milestone file only if the leaf materially changed them.
+5. Replaces a placeholder in `AGENTS.md` when this leaf made its value real and the developer ran it (`references/agents-md.md` → Placeholders).
 
 The orchestrator reads the documenter's report and stops, unless the user authorized more leaves for this session.
 
@@ -188,11 +201,11 @@ Every implementation milestone ends with two leaves.
 
 ### Simplify leaf (`M<n>.S`)
 
-Adds no features and changes no behaviour. The developer goes over the milestone's code: delete dead code and unused exports, inline single-use abstractions, merge near-duplicates, remove leftover scaffolding, and remove safeguards the risk level doesn't require. It runs focused tests for the files it changed (`vitest related`), lint and typecheck. The reviewer checks that behaviour is unchanged and nothing required was removed. Doing this before verification means verification runs on the final code once.
+Adds no features and changes no behaviour. The developer goes over the milestone's code: delete dead code and unused exports, inline single-use abstractions, merge near-duplicates, remove leftover scaffolding, and remove safeguards the risk level doesn't require. It runs focused tests for the files it changed (`vitest related`), lint and typecheck, or the project's own check when it has no tests. The reviewer checks that behaviour is unchanged and nothing required was removed. Doing this before verification means verification runs on the final code once.
 
 ### Verification leaf (`M<n>.V`)
 
-Adds no features. It runs a **fixed checklist**, written in the milestone file when the milestone is planned and not extended afterwards:
+Adds no features. It runs a **fixed checklist**, written in the milestone file when the milestone is planned and not extended afterwards. The list below is for an app; the checklist holds only the items the project can have (**Checks follow the project**). Without an app, item 1 is: produce the milestone's result from the real project files the way the user does, and check it as `AGENTS.md` says.
 
 1. **Run it like the user:** a fresh start with the documented commands exactly as the README gives them (dev and built/production start), opened through the LAN address when the network target is LAN, using `AGENTS.md` → Test instance settings for data and port only. In the browser, create, save and reopen one thing, and use the milestone's main flow once.
 2. Full suite once, plus coverage of the milestone's changed files (>= 75%).
@@ -222,7 +235,7 @@ The documenter adds one line to the milestone's history: audit result, and which
 
 ## Final release milestone
 
-After all implementation milestones: full suite, overall coverage >= 75%, clean build and install/start check, plus any release checks in the testing strategy. When the app calls a model: `scripts/llm-prompt-check.ts --all` with a content review of every sample, and `src/lib/llm/` unchanged from the skill template. Quarantined tests must be fixed or explicitly accepted by the user before release. No commit, tag, push or deploy without explicit user approval.
+After all implementation milestones: full suite, overall coverage >= 75%, clean build and install/start check, as far as the project has them, plus any release checks in the testing strategy. Without an app: every final result is produced once from the real project files and checked. When the app calls a model: `scripts/llm-prompt-check.ts --all` with a content review of every sample, and `src/lib/llm/` unchanged from the skill template. Quarantined tests must be fixed or explicitly accepted by the user before release. No commit, tag, push or deploy without explicit user approval.
 
 ## Planning
 

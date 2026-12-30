@@ -1,3 +1,28 @@
+# v3.30 → v3.31
+
+## Why
+
+- Both workflows assumed that a project has an `AGENTS.md`. Without it, agents worked out commands, skills and design sources again each session, and the audit skipped its LAN checks without saying so.
+- The checks were written for web apps. A project without tests, a server or AI services (e.g. a Blender project) was still asked for a test suite, coverage and browser checks.
+
+## What changed
+
+- **A missing `AGENTS.md` is created** after the plan files exist, also in a project that is already underway (new `references/agents-md.md`). Planner → documenter → reviewer do it in one session. The planner names a source for every project-specific line. A bug report or change request goes first, and the user can skip it. An existing file is never replaced.
+- **Before the plan,** the orchestrator only confirms the risk level and, for an app used over a network, the network target.
+- **Placeholders:** the documenter may replace `<set when known: …>` (and Napkin Promotion's "filled in during Foundation") in `AGENTS.md` with a value the developer has run. Everything else in the file stays with the user.
+- **Checks follow the project:** a project without an app, tests, a build or services leaves those checks out and uses the new "How a result is checked" line in `AGENTS.md`. Agents never add a test setup only for the workflow. Web apps keep all their checks.
+- **New `templates/project_agents.md`.** It replaces the bundle's `AGENTS.md`, which was outside the installed folder. New sections: project sources, project skills and environment. `AGENTS.local-ai.md` stays and got the placeholder and checks rules.
+- **`templates/dev_plan.md`:** new Live services section and "How a result is checked". The final release row is now inside the milestone table.
+- **`workflow-audit.mjs`:** reports a missing or differently spelled `AGENTS.md` and placeholders still open after a verified milestone; without `AGENTS.md` it reads the network target from `dev_plan.md`.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. Projects with an `AGENTS.md` keep it. To let the agents fill in its placeholders, replace "Only the user edits this file." in it with:
+
+> Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+
+---
+
 # v3.29 → v3.30
 
 ## Why

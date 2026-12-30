@@ -1,5 +1,23 @@
 # Napkin Promotion — changes
 
+## 1.7: agents may fill in the Foundation placeholders
+
+### Why
+
+A generated `AGENTS.md` leaves values such as the test instance command as "filled in during Foundation" for the agents. The same file said "Only the user edits this file", so no agent was allowed to fill them in.
+
+### What changed
+
+- **`templates/agents.md`:** the opening paragraph lets the documenter replace such a placeholder with a value the developer has run. Placeholders marked "filled in by the user" stay with the user.
+
+### Migrating
+
+Replace the `napkin-promotion` folder. In the `AGENTS.md` of an existing project, replace "Only the user edits this file." with:
+
+> Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+
+Needs development-workflow or development-workflow-local 3.31 or newer.
+
 ## 1.6: the shared LLM module is its own skill
 
 ### Why

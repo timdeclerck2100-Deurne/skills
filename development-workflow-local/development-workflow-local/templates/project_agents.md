@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This project uses the `development-workflow` skill (v3.30). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file.
+This project uses the `development-workflow-local` skill (v3.31). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` placeholder with a value the developer has run.
 
 ## Risk level
 
@@ -10,7 +10,7 @@ Single user, trusted local network. A crash, restart or backend outage may fail 
 
 ## Network target
 
-Plain HTTP on a trusted LAN: the app works from any device on the network at `http://<LAN-IP>:<port>`, in dev and built mode, with no configuration step. No HTTPS requirement, no loopback-only defaults, no secure-context-only browser APIs without the project's `lan-safe` helper. Follow the skill's `references/lan.md`; its lint rule and LAN integration test are part of the project.
+<Only if the project is an app used over a network.> Plain HTTP on a trusted LAN: the app works from any device on the network at `http://<LAN-IP>:<port>`, in dev and built mode, with no configuration step. No HTTPS requirement, no loopback-only defaults, no secure-context-only browser APIs without the project's `lan-safe` helper. Follow the skill's `references/lan.md`; its lint rule and LAN integration test are part of the project.
 
 ## LLM integration
 
@@ -30,6 +30,23 @@ Plain HTTP on a trusted LAN: the app works from any device on the network at `ht
 - Comparison dataset: <none | created through the app's own flows in the leaf the plan names; kept at <path, e.g. `.tmp/design-dataset/`> across milestones>
 - Live services for the comparison dataset: <not allowed | allowed once to create the dataset with <services>>
 
+## Project sources
+
+<Only if the project has specs.> User-owned; agents read them but never edit them:
+
+- `<spec file>` — <what it covers>
+
+## Project skills
+
+<Only if the project uses skills besides this workflow.>
+
+- `<skill>` — <the work it is loaded for>
+
+## Environment
+
+- Stack: <one line per layer>
+- Live services: <name, what it's for and the setting that holds its address; never a key or password | none>
+
 ## Execution scope
 
 - One executable leaf per session, then stop. Only the user can widen that (replace the leaf, or name several leaves, a milestone or the whole plan for this session).
@@ -39,7 +56,10 @@ Plain HTTP on a trusted LAN: the app works from any device on the network at `ht
 
 ## Testing
 
-- Test instance (real app, own data and port): `<e.g. DATA_DIR=.tmp/test-data PORT=5199 npm run dev>`; built: `<e.g. npm run build && DATA_DIR=.tmp/test-data PORT=5199 npm start>`. Browser and smoke checks use only this; no copies, harnesses or replaced APIs.
+<Keep only the lines that fit the project. A project without an app or tests keeps the first line only.>
+
+- How a result is checked: <what the agents run, open or look at, e.g. "tests and browser checks, as below", or for a Blender project "run the script in Blender in the background without errors, then look at a test render">.
+- Test instance (real app, own data and port): `<set when known: e.g. DATA_DIR=.tmp/test-data PORT=5199 npm run dev>`; built: `<set when known: e.g. npm run build && DATA_DIR=.tmp/test-data PORT=5199 npm start>`. Browser and smoke checks use only this; no copies, harnesses or replaced APIs.
 - Test suite: `test/`, Vitest in jsdom/node. Integration tests (real processes, built app, real disk): `test/integration/`, run at milestone verification only. Full suite: `npm run test`.
 - Targets: focused run under a minute, full suite a few minutes.
 - Playwright and Vitest browser mode are not used. Real-browser checks (layout, viewports, real input, media, console/network) use the Chrome DevTools MCP server, following the skill's `references/testing.md` → Browser checks.
@@ -50,13 +70,13 @@ Plain HTTP on a trusted LAN: the app works from any device on the network at `ht
 
 ## Project verification commands
 
-Replace these with the project's real commands and delete any that don't apply.
+<Only commands this project has, one per line. A placeholder only for a command the plan says will exist. No commands: leave the section out.>
 
 ```text
-npm run lint
-npm run typecheck
-npm run test
-npm run build
+<set when known: lint command>
+<set when known: typecheck command>
+<set when known: test command>
+<set when known: build command>
 ```
 
 ## Project-specific rules

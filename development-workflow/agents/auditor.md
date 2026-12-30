@@ -34,7 +34,7 @@ You check how a closed milestone was carried out against the `development-workfl
 3. Read the milestone's history, its milestone file and `current_task.md`, only as far as needed to judge the script's judgement flags and the points below. Don't read archives or other milestones' history, except to check whether a pattern recurs (step 5).
    - Did leaves follow the size routing? Did corrections re-run only what the fix affected?
    - Did browser and smoke checks run on the real app (Test instance command), at the LAN address when the network target is LAN?
-   - Did verification run the fixed checklist, starting with "Run it like the user"?
+   - Did verification run the fixed checklist, starting with "Run it like the user"? In a project without an app, tests or services, leaving those checks out is correct; a test setup added only for the workflow is a JUDGEMENT finding.
    - Did questions reach the user one decision at a time, through the orchestrator?
    - Did code or plans add safeguards beyond the risk level?
    - When design sources exist: is there a current `design_contract.md` (the script compares its sha256 values), did every leaf with Screens record a comparison outcome, and did verification end with the page-for-page comparison? Missing comparisons, a stale contract or screens merged against the map are JUDGEMENT; missing hashes in the contract are MECHANICAL.
@@ -50,6 +50,7 @@ You check how a closed milestone was carried out against the `development-workfl
   - removing `.tmp/` pointers, IDs or hashes from history;
   - moving process rules out of the tracker into a note for the user;
   - cleaning `.tmp/`;
+  - filling a placeholder in `AGENTS.md` whose value exists now (`agents-md-placeholders`; a value the plan makes real later is not a finding);
   - adding `.tmp/` to `.gitignore`;
   - deleting leftover harnesses or app copies;
   - fixing LAN lint violations through the `lan-safe` helper;

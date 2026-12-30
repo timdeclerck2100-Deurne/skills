@@ -54,6 +54,10 @@ Implement the current leaf. Read the real code first; plans can be out of date. 
 
 ## Test
 
+**Checks follow the project** (skill → Checks follow the project). When it has no app, tests or services, check each criterion the way `AGENTS.md` → "How a result is checked" says, on the real project files, save the output worth looking at in `.tmp/<leaf>/`, and report command and result in `VALIDATION`. Never add a test setup only to satisfy the workflow. The points below apply as far as the project has them.
+
+When a leaf makes a command real that `AGENTS.md` still has as a placeholder, run it and report it as `AGENTS.md value: <placeholder> → <command>`.
+
 Follow the skill's `references/testing.md`:
 
 - Write or update tests for each acceptance criterion; edge cases only for reachable inputs.

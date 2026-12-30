@@ -6,7 +6,7 @@ A plan good enough that a fresh developer can implement the next leaf from `AGEN
 
 ## Steps
 
-1. **Constraints.** The orchestrator asks the user (questions tool) only about decisions that materially change implementation: goal and non-goals, platform, stack, persistence, integrations, design requirements, test tools actually available, the **risk level** if the default in the skill doesn't fit, and the **network target** (default for web apps: plain HTTP on a trusted LAN). One decision per question, in plain language (skill → Asking the user). Don't invent requirements.
+1. **Constraints.** The orchestrator asks the user (questions tool) only about decisions that materially change implementation: goal and non-goals, platform, stack, persistence, integrations, design requirements, test tools actually available, the **risk level** if the default in the skill doesn't fit, and the **network target** (default for web apps: plain HTTP on a trusted LAN). One decision per question, in plain language (skill → Asking the user). Don't invent requirements. Without an `AGENTS.md`, use `references/agents-md.md` → Before the plan for these choices; the file itself is created after the plan.
 2. **Design contract** (only when design sources exist). If `AGENTS.md` → Design sources names a design document or visual reference, or one exists at the usual paths (`references/design.md` §1), the planner builds the design contract (`references/design.md` §2) before breaking down leaves: screen map, measures, components, device rules, interpretations, and one `QUESTION:` per conflict. The documenter writes `design_contract.md`; it is reviewed with the plan.
 3. **`dev_plan.md`.** Overview, goals and non-goals, risk level, architecture, important contracts, testing strategy, milestone list. Keep it short; it's read often.
 4. **Milestones.** Each one is a coherent delivery stage that leaves the product working. The last milestone is final release verification.
@@ -41,7 +41,7 @@ Leave file lists and step-by-step implementation to the developer unless a decis
 
 ## Testing strategy (in `dev_plan.md`)
 
-List only checks that can actually run in this environment:
+List only checks that can actually run in this environment and that fit the project (skill → Checks follow the project). Start with **how a result is checked**. For a project without an app or tests that may be the whole strategy; never plan a test setup only to have one. For an app:
 
 - Focused command per leaf and full-suite command; which tests are integration tests (`test/integration/`).
 - The Test instance command: the app's normal start command with a separate data directory and port.
@@ -54,7 +54,7 @@ If a check the user wants can't run here (e.g. a real phone, a live service that
 
 ## Verification checklist (per milestone)
 
-Written in the milestone file's `M<n>.V` entry when the milestone is broken down, and not extended during verification:
+Written in the milestone file's `M<n>.V` entry when the milestone is broken down, and not extended during verification. Write only the items the project can have; without an app, the first item is producing the milestone's result from the real project files and checking it:
 
 - Run it like the user (`references/testing.md`).
 - Prompt checks (`scripts/llm-prompt-check.ts <tasks>`) and content review for AI tasks the milestone added or changed (the llm-module skill's `references/llm.md` rules 9–10).
@@ -74,6 +74,6 @@ Aim for a checklist one developer session can finish.
 - No safeguards beyond the risk level; anything stricter quotes the spec line that requires it.
 - AI tasks (when the app calls a model): model access is the shared LLM module, copied by a leaf in the first milestone that needs it; a table per task with input facts, output (schema or prose), targets with the accepted range, and what code does after the response; spec rules about AI output split into "asked" and "enforced in code"; sentence, word and item counts as targets (accepted ±30%, warning ±60%), exact only with the spec line that needs it (`references/llm.md`).
 - Fits the network target: for LAN, the first milestone includes LAN serving, the `lan-safe` helper, the lint rule and the LAN integration test (`references/lan.md`); no HTTPS-only or loopback-only design.
-- The testing strategy and verification checklists are runnable and proportionate, and run against the real app (no harnesses or copies).
+- The testing strategy and verification checklists are runnable, proportionate and fit the project (no tests, build, server or services added only for the workflow), and run against the real app (no harnesses or copies).
 - No process rules smuggled into plan or milestone files.
 - With design sources: the design contract exists and is checkable (every measure has a value or range, a tolerance and a source); every screen in the map has exactly one owning leaf; screens are only combined where a design source allows it or the user decided; every conflict is resolved by the user, not by the planner; the verification checklist ends with the page-for-page comparison.

@@ -1,14 +1,14 @@
 ---
 name: development-workflow-local
-description: Development workflow for local AI models with a 120k-token context (v3.30, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
+description: Development workflow for local AI models with a 120k-token context (v3.31, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
 compatibility: OpenCode 1.x agents with local models; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.30"
+  version: "3.31"
   based-on: "development-workflow 3.9"
 ---
 
-# Development Workflow — Local AI v3.30
+# Development Workflow — Local AI v3.31
 
 The goal is working, simple code delivered by local models that have a limited context (about 120k tokens). Three rules make that work and override anything else in this skill:
 
@@ -33,6 +33,14 @@ Build and verify to the project's **risk level**, never beyond it. `AGENTS.md` s
 - The only isolation is configuration: a separate data directory and port. External services are stubbed only by pointing the app's own endpoint setting at a stub server.
 - Tests import production modules; production code is never copied into tests.
 - A check that ran against a copy, harness, replaced API or `localhost` (when the network target is LAN) counts as **not run**.
+
+## Checks follow the project
+
+The checks in this skill are written for apps. **A project without an app, tests, a build, a network target or services leaves those checks out** and checks its results the way `AGENTS.md` → Testing → "How a result is checked" says; without that file, the same line in `dev_plan.md` → Testing strategy (e.g. for a Blender project: the script runs in Blender in the background without errors, and an agent looks at a test render).
+
+- Never add a test setup, build, server or service only to satisfy this workflow.
+- Leaving out a check the project can't have is not a skipped check. Leaving out one it does have is.
+- Every acceptance criterion still gets a real check on the project's real files, and the result is reported. Save output worth looking at (renders, exports, logs) in `.tmp/<leaf>/`, so the reviewer can open it.
 
 ## Network target
 
@@ -71,7 +79,7 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 
 | File | Holds | Written by |
 |---|---|---|
-| `AGENTS.md` | Risk level, network target, project sources, skills, commands, rules | User (created by Napkin Promotion) |
+| `AGENTS.md` | Risk level, network target, project sources, skills, how results are checked, commands, rules | User (created by Napkin Promotion); the documenter only creates it when missing and fills its placeholders |
 | `start-prompt.md` | The user's start instructions for the project | User (created by Napkin Promotion) |
 | MVP and extension specs | What to build | User (created by Napkin Promotion); agents never edit them |
 | Design document and visual reference | Presentation authority (optional); produced by external tools | User; agents never edit them |
@@ -84,6 +92,10 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 | `changes/CR-*.md` | Larger change requests | Documenter, from the planner's output |
 | `.tmp/research/R-*.md` | Research packages (temporary; deleted with the milestone's `.tmp/` content) | Researcher |
 | `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the llm-module skill's `templates/app-ts/` in Foundation; never edited |
+
+**Missing `AGENTS.md`.** When the plan files exist but `AGENTS.md` doesn't, creating it is the session's task, before the upcoming leaf: researcher (when there is code) → planner → documenter → reviewer, built from the plan, specs and code. A bug report or change request goes first. At project start without the file, the plan uses the user's answers and this skill's defaults. Follow `references/agents-md.md`.
+
+Only the user edits `AGENTS.md`, with two exceptions for the documenter: creating it when it is missing, and replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
 
 **Keep them small; agents read them every session.** `current_task.md` under about 60 lines; a history entry under about 15 lines. No session IDs, hashes, disclaimers or pointers to `.tmp/`.
 
@@ -100,7 +112,7 @@ User instructions given in a session apply to that session unless the user says 
 | orchestrator (primary) | Picks the step or leaf from the routing files, briefs agents, passes full outputs on, asks the user | Edits files, runs commands, investigates (reads code, specs, history or the web), summarises an agent's output |
 | researcher | All research and fact finding for the orchestrator; writes one research package per question to `.tmp/research/` | Writes anything else, runs commands, makes decisions |
 | planner | Writes the content of plan files (`dev_plan.md`, milestone files, `current_task.md` at project start, change requests); plans splits | Writes files, writes code |
-| documenter | Writes every workflow file, exactly as given | Adds its own content, touches code, specs or `AGENTS.md` |
+| documenter | Writes every workflow file, exactly as given; creates a missing `AGENTS.md` and fills its placeholders | Adds its own content, touches code or specs, changes anything else in `AGENTS.md` |
 | reviewer | Reviews a plan file, a diff or a verification ledger | Writes files or scripts |
 | developer | Implements one S leaf, tests it, runs focused checks, cleans `.tmp/` | Tests copies or harnesses |
 | architect | Settles one open design decision | Writes code |
@@ -144,7 +156,7 @@ The orchestrator asks it (one decision per question; split bundled ones), then c
 
 ## Project start
 
-A new project arrives with `start-prompt.md`, the MVP spec, extension specs and `AGENTS.md`. The project start creates the plan files **one file per step, one step per session**. See `references/project-start.md` for each step's content and review checklist.
+A new project arrives with `start-prompt.md`, the MVP spec, extension specs and `AGENTS.md`. Without `AGENTS.md`, the project start still runs and the file is created after the last step (`references/agents-md.md`). Without specs too, there is nothing to plan from: stop and tell the user. The project start creates the plan files **one file per step, one step per session**. See `references/project-start.md` for each step's content and review checklist.
 
 | Step | File |
 |---|---|
@@ -180,7 +192,7 @@ Every leaf is S. The steps:
 - **Implement:** the developer reads the code the leaf touches, makes the simplest change that meets the criteria at the risk level, writes tests for them, runs focused checks (`references/testing.md`). A leaf with **Screens** also writes the comparison ledger (`references/design.md` §6); every row is match or not-run before review.
 - **Review:** the reviewer reads the criteria, the diff and the developer's full report; it doesn't re-run the suite. Blocking: defects on reachable paths, unmet criteria, regressions, security issues, unnecessary complexity, safeguards beyond the risk level, and the design-fidelity items in `references/design.md` §8 when a contract exists.
 - **Corrections:** continue the same developer session with the reviewer's full output. Re-run only what the fix affects. A reviewer checks only the fixes. After three unsuccessful rounds on one issue, ask the user.
-- **Close:** the documenter gets the developer's and reviewer's full outputs and the next leaf ID; it appends one history entry, updates `current_task.md`, and touches the milestone file or `dev_plan.md` only when the leaf changed them.
+- **Close:** the documenter gets the developer's and reviewer's full outputs and the next leaf ID; it appends one history entry, updates `current_task.md`, replaces an `AGENTS.md` placeholder whose value the developer ran in this leaf, and touches the milestone file or `dev_plan.md` only when the leaf changed them.
 - **Leaf too big:** the developer stops with `BLOCKED` and its progress. The planner first cuts what the risk level doesn't require, then splits the rest into S leaves; the documenter writes the split. More than two splits in one milestone: the planner reviews the milestone before the next split.
 - **Unfinished leaf:** progress goes in `current_task.md` → Progress, not history.
 
@@ -188,13 +200,13 @@ Every leaf is S. The steps:
 
 Every implementation milestone (Foundation, MVP, extensions) ends with:
 
-- **`M<n>.S` — simplify:** no new features, no behaviour change. Dead code, unused exports, single-use abstractions, near-duplicates, scaffolding and safeguards beyond the risk level go. Focused tests for changed files, lint, typecheck.
-- **`M<n>.V` — verification:** a fixed checklist written when the milestone was planned: run it like the user (README commands, dev and built, LAN address, create/save/reopen, main flow once); full suite once and coverage of the milestone's changed files >= 75%; the named browser and live checks; prompt checks and content review for changed AI tasks; flagged extra checks; and last, when a design contract exists, the page-for-page comparison of the milestone's screens on final code (`references/design.md` §5–§6). Results go in `.tmp/M<n>.V/results.md`; after a fix, re-run only the failed check and checks covering changed files. Not green after two fix rounds, or a failure needs a design change: stop and report to the user. After approval the developer deletes the milestone's `.tmp/` content and the documenter closes the milestone.
+- **`M<n>.S` — simplify:** no new features, no behaviour change. Dead code, unused exports, single-use abstractions, near-duplicates, scaffolding and safeguards beyond the risk level go. Focused tests for changed files, lint, typecheck, or the project's own check when it has no tests.
+- **`M<n>.V` — verification:** a fixed checklist written when the milestone was planned, holding only the items the project can have (without an app, the first item is producing the milestone's result from the real project files and checking it): run it like the user (README commands, dev and built, LAN address, create/save/reopen, main flow once); full suite once and coverage of the milestone's changed files >= 75%; the named browser and live checks; prompt checks and content review for changed AI tasks; flagged extra checks; and last, when a design contract exists, the page-for-page comparison of the milestone's screens on final code (`references/design.md` §5–§6). Results go in `.tmp/M<n>.V/results.md`; after a fix, re-run only the failed check and checks covering changed files. Not green after two fix rounds, or a failure needs a design change: stop and report to the user. After approval the developer deletes the milestone's `.tmp/` content and the documenter closes the milestone.
 - **Audit:** the auditor runs `scripts/workflow-audit.mjs <milestone-id>`. MECHANICAL findings become one `M<n>.A` leaf without a question; JUDGEMENT findings go to the user as one multi-select fix/keep question; RECURRING findings are reported as suggested changes to this skill or `AGENTS.md`, which only the user makes.
 
 ## MVP release gate
 
-A milestone with no features, after the last MVP milestone. Its leaves (each S, each with its own ledger line in `.tmp/M<n>/results.md`): full suite, overall coverage >= 75% and a clean build; run it like the user through the whole MVP flow in dev and built mode; one live smoke run per MVP feature; prompt checks and content review for every AI task; quarantined tests fixed or accepted by the user. A failing check becomes an S fix leaf in this milestone. The gate ends with one question to the user: accept the MVP, or name what must change. No commit, tag, push or deploy without explicit approval.
+A milestone with no features, after the last MVP milestone. It holds only the leaves and checks the project can have; without an app, every MVP result is produced once from the real project files and checked. Its leaves (each S, each with its own ledger line in `.tmp/M<n>/results.md`): full suite, overall coverage >= 75% and a clean build; run it like the user through the whole MVP flow in dev and built mode; one live smoke run per MVP feature; prompt checks and content review for every AI task; quarantined tests fixed or accepted by the user. A failing check becomes an S fix leaf in this milestone. The gate ends with one question to the user: accept the MVP, or name what must change. No commit, tag, push or deploy without explicit approval.
 
 ## Change requests and bugs
 

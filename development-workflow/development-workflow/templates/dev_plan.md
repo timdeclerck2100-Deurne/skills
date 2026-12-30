@@ -11,11 +11,11 @@
 
 ## Risk level
 
-<Copied from `AGENTS.md`, or "skill default". Anything stricter quotes the spec line that requires it.>
+<Copied from `AGENTS.md`; without that file, the user's answer or "skill default". Anything stricter quotes the spec line that requires it.>
 
 ## Network target
 
-<Copied from `AGENTS.md`, e.g. plain HTTP on a trusted LAN at http://<LAN-IP>:<port>, no configuration step.>
+<Copied from `AGENTS.md`, or the user's answer without that file, e.g. plain HTTP on a trusted LAN at http://<LAN-IP>:<port>, no configuration step. "None" when the project isn't used over a network.>
 
 ## Architecture
 
@@ -25,12 +25,19 @@
 
 <APIs, data model, storage, error-handling or security decisions that leaves must respect.>
 
+## Live services
+
+<Services the project needs: name, what it's for, the setting that holds its address; or "None". Never a key or password.>
+
 ## Design
 
 <Only if design sources exist: "Design contract: `design_contract.md` (case: …)". Comparison dataset: <created in leaf …, kept at …>. Otherwise "No design sources.">
 
 ## Testing strategy
 
+<Keep only the lines that fit the project. Without an app or tests, the first line can be the whole strategy.>
+
+- How a result is checked: <what the agents run, open or look at>
 - Test instance: <normal start command with separate data directory and port>
 - Focused (per leaf): <command>
 - Full suite: <command>; integration tests: `test/integration/` (milestone verification only)
@@ -52,9 +59,9 @@
 |---|---|---|
 | M0 | <...> | Planned |
 | M1 | <...> | Planned |
+| M<last> | Final release verification | Planned |
 
 Each implementation milestone ends with `M<n>.S` (simplify) and `M<n>.V` (verification checklist).
-| M<last> | Final release verification | Planned |
 
 Leaves live in `milestones/M*.md`; the current leaf is in `current_task.md`.
 

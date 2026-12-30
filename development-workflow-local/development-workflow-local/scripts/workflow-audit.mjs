@@ -148,9 +148,31 @@ if (exists(".tmp")) {
 }
 if (!read(".gitignore")?.includes(".tmp")) add("mechanical", "gitignore-tmp", ".tmp/ is not in .gitignore");
 
+// ---- AGENTS.md -----------------------------------------------------------
+const agentsNames = fs.readdirSync(root).filter((n) => /^agents\.md$/i.test(n));
+metrics.agentsFile = agentsNames.includes("AGENTS.md");
+if (!agentsNames.length) {
+  const declined = /no `?AGENTS\.md`? \(user/i.test(ct || "");
+  if (!declined && exists("dev_plan.md")) add("info", "agents-md-missing", "the project has no AGENTS.md: the next session creates it (references/agents-md.md)");
+} else if (!metrics.agentsFile) {
+  add("info", "agents-md-name", `${agentsNames[0]} should be named AGENTS.md; ask the user to rename it`);
+} else {
+  // Placeholders the agents fill in. The opening paragraph only explains them.
+  const open = (read("AGENTS.md") || "").split("\n")
+    .filter((l) => !/^This project uses the /.test(l) && /<set when known:|filled in during Foundation|fill in during Foundation/i.test(l));
+  metrics.agentsPlaceholders = open.length;
+  const verified = exists("history") && fs.readdirSync(path.join(root, "history")).some((f) => f.endsWith(".md") && /^## .*\bM\d+\.V\b/m.test(read(`history/${f}`) || ""));
+  if (open.length && verified) add("mechanical", "agents-md-placeholders", `${open.length} lines in AGENTS.md still have a placeholder after a milestone was verified; fill in the values that exist now (references/agents-md.md → Placeholders): ${open.slice(0, 3).map((l) => l.trim().slice(0, 80)).join(" | ")}`);
+}
+
 // ---- LAN guard -----------------------------------------------------------
-const agents = read("AGENTS.md") || "";
-const lanTarget = /network target[\s\S]{0,400}\bLAN\b/i.test(agents);
+// Without AGENTS.md the network target comes from dev_plan.md.
+const agentsFile = read("AGENTS.md");
+const targetSource = agentsFile ?? read("dev_plan.md") ?? "";
+const targetSection = targetSource.match(/^## Network target[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im)?.[1];
+const lanTarget = targetSection != null
+  ? !/^\W*(none|not used|not applicable|n\/a)\b/i.test(targetSection) && /\bLAN\b/i.test(targetSection)
+  : agentsFile != null && /network target[\s\S]{0,400}\bLAN\b/i.test(agentsFile);
 metrics.lanTarget = lanTarget;
 if (lanTarget) {
   const files = walkFiles(root, [".ts", ".tsx", ".js", ".jsx", ".mjs"], new Set(["node_modules", ".tmp", ".next", "dist", "build", ".git", "coverage", "archive"]))

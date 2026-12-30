@@ -6,6 +6,8 @@
 
 No feature leaves. Each leaf records its results in `.tmp/M<n>/results.md` (one line per check: check, result, date, files it covers). A failing check becomes an S fix leaf in this milestone (`M<n>.F1`, `M<n>.F2`, …) added by the documenter; after the fix, re-run only that check and checks covering the changed files.
 
+<Keep only the leaves and criteria the project can have. Without an app, M<n>.1 and M<n>.2 become one leaf: produce every MVP result once from the real project files and check it as `AGENTS.md` → Testing says.>
+
 ---
 
 ### M<n>.1 — Full suite, coverage and build

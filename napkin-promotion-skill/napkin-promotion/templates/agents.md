@@ -3,7 +3,7 @@ File name: `AGENTS.md`. Replace `<workflow-version>` with the output of `napkin 
 ```markdown
 # AGENTS.md — <Name>
 
-This project uses the `development-workflow` skill (v<workflow-version>). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file.
+This project uses the `development-workflow` skill (v<workflow-version>). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
 
 ## Risk level
 <The confirmed risk level, as 3–5 bullets: what must never be lost, what may fail and how the user recovers, what is out of scope (e.g. no cross-process coordination, exactly-once delivery or recovery protocols). If the app uses an AI model: one request at a time per model server, unless decided otherwise.>

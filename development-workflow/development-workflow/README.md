@@ -1,4 +1,4 @@
-# development-workflow (v3.30)
+# development-workflow (v3.31)
 
 OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.md`, a lean `current_task.md`, append-only `history/M*.md`, one leaf per session by default, size-scaled sub-agent steps, a proportionate simplicity-first review, fast focused testing and a fixed milestone verification checklist.
 
@@ -8,7 +8,7 @@ OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.m
 - One project: `<project>/.opencode/skills/development-workflow/`
 - **Apps that call a language model:** also install the `llm-module` skill in the same skills folder. It holds the shared LLM module that projects copy.
 - Copy the bundle's `agents/*.md` to `~/.config/opencode/agents/` or `<project>/.opencode/agents/`
-- Copy `AGENTS.md` to the project root and fill in the risk level, commands and rules.
+- Copy `templates/project_agents.md` to the project root as `AGENTS.md` and fill in the risk level, commands and rules. Without the file, the agents create it after the plan files exist (`references/agents-md.md`).
 - **Local models:** copy `AGENTS.local-ai.md` to the project root as `AGENTS.md` instead. It has the same project sections plus the whole sub-agent flow written out step by step, because some local models follow the flow better from `AGENTS.md` than from the skill alone. Fill it in the same way.
 
 ## Files
@@ -22,7 +22,9 @@ OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.m
 - `scripts/workflow-audit.mjs` — read-only milestone audit used by the auditor agent (`node <skill-dir>/scripts/workflow-audit.mjs <milestone-id>` from the project root); also flags edits to the shared LLM module (against its `MANIFEST.json`, or the frozen 2.8.0 hashes in `scripts/llm-module-legacy.json` for older copies), model calls outside it, and AI tasks without a prompt template or examples
 - `references/change-requests.md` — bugs and change requests
 - `references/design.md` — design sources (design document, visual reference): the design contract, screen map, measures, baselines, comparison and review
+- `references/agents-md.md` — creating a missing `AGENTS.md` from the plan, specs and code
+- `templates/project_agents.md` — the project's `AGENTS.md`
 - `templates/design_contract.md` — the design contract skeleton
 - `templates/` — starting files for a project
 
-See `CHANGES.md` in the bundle root for what changed from v2, v3, v3.5 and later versions (latest: v3.30), and how to migrate.
+See `CHANGES.md` in the bundle root for what changed from v2, v3, v3.5 and later versions (latest: v3.31), and how to migrate.

@@ -37,13 +37,13 @@ The leaf's acceptance criteria, the diff (`git diff`), the plan if there was one
 
 On a correction round, check that each earlier finding is resolved and that the fix introduced no regression or new complexity. Don't start a new full review.
 
-On a verification leaf, check first that "run it like the user" passed on the real app with the README's commands, then review the results ledger and the fix diffs: each checklist item has a result on the current code, and re-runs after fixes cover what the fixes changed. Don't ask for checks outside the checklist.
+On a verification leaf, check first that "run it like the user" passed on the real app with the README's commands (without an app: that the milestone's result was produced from the real project files and checked), then review the results ledger and the fix diffs: each checklist item has a result on the current code, and re-runs after fixes cover what the fixes changed. Don't ask for checks outside the checklist.
 
 ## What to look for, in order
 
 1. **Correctness:** unmet acceptance criteria, bugs on reachable paths, regressions, security or data-loss issues.
 2. **Simplicity and proportionality:** code that could be deleted, inlined or merged; abstractions, options or layers without a current need; defensive code for unreachable states; duplicated logic; shims kept for replaced internal code; safeguards beyond the risk level (durable receipts, reservations, leases, fencing, cross-process coordination, recovery protocols) that the spec doesn't require.
-3. **Tests:** an acceptance criterion with no test, tests that don't actually assert the behaviour, or tests that exercise copied or re-implemented code instead of the production modules. A browser or smoke check run against a copy, harness or replaced API counts as not run: if the criterion needs it, that's MAJOR.
+3. **Tests** (when the project has them; otherwise the check `AGENTS.md` → "How a result is checked" names, whose saved output you open yourself, and a criterion without a reported check is MAJOR). Don't ask for a test setup the project doesn't have. Look for: an acceptance criterion with no test, tests that don't actually assert the behaviour, or tests that exercise copied or re-implemented code instead of the production modules. A browser or smoke check run against a copy, harness or replaced API counts as not run: if the criterion needs it, that's MAJOR.
 4. **Fit:** clear drift from the project's architecture or conventions.
 5. **Network target:** for LAN apps (`references/lan.md`), a secure-context API used outside the `lan-safe` helper, a loopback-only default, an HTTPS requirement (HSTS, `Secure`-only cookies, HTTPS redirects) or a LAN configuration step is MAJOR. Browser checks run on `localhost` instead of the LAN address count as not run. Accepting the server's own LAN origins is not a security finding.
 6. **LLM integration** (when the app calls a model, `references/llm.md` → Review checklist). Each of these is MAJOR:
@@ -81,7 +81,7 @@ For leaves with **Screens** and for verification leaves, apply the skill's `refe
 ## Severity
 
 - **CRITICAL:** security hole, loss of data the risk level protects (saved or completed user data), or core behaviour broken. Blocks.
-- **MAJOR:** unmet acceptance criterion, a bug a real user or caller can hit, a regression, a missing test for a criterion, complexity that makes the code meaningfully harder to change, or a safeguard beyond the risk level. Blocks.
+- **MAJOR:** unmet acceptance criterion, a bug a real user or caller can hit, a regression, a missing test (or, without tests, a missing check) for a criterion, complexity that makes the code meaningfully harder to change, or a safeguard beyond the risk level. Blocks.
 - **MINOR:** style, naming, small improvements. Doesn't block; listed for the record.
 
 Not findings: hypothetical inputs that can't reach the code, extra validation "just in case", extra tests beyond the criteria, failures the risk level accepts (e.g. a job lost to a crash mid-run), personal preference. If you're unsure whether an input is reachable, say so as MINOR.
@@ -109,7 +109,10 @@ Read the file your brief names and the inputs of that step. Review it against th
 - every spec section the step covers is in the file, and nothing that isn't in the specs;
 - every leaf is S: one slice, 2–4 criteria, at most about 5 source files plus tests, one area, no open design decision;
 - at most about 12 implementation leaves per milestone;
-- risk level, network target, stack and project skills match `AGENTS.md`.
+- risk level, network target, stack and project skills match `AGENTS.md` (without that file: the user's answers and `dev_plan.md`);
+- the planned checks fit the project: no tests, build, server or services added only for the workflow.
+
+For a newly created `AGENTS.md`, use the review checklist in the skill's `references/agents-md.md` instead and check the planner's `SOURCES` against the files they name.
 
 Each REQUIRED_ACTION names the section or leaf and the exact change, so the planner can carry it out without guessing. On a correction round, check only that each earlier REQUIRED_ACTION is done and nothing new broke. Same verdict format.
 

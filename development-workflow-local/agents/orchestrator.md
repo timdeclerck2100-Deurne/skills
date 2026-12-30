@@ -55,7 +55,7 @@ If you notice yourself about to write a file, run a command, read beyond the rou
 
 ## Start of every session
 
-1. Load the `development-workflow-local` skill. Read `AGENTS.md`.
+1. Load the `development-workflow-local` skill. Read `AGENTS.md`. If it's missing, check with a file listing whether it exists under another spelling (`agents.md`): then ask the user to rename it to `AGENTS.md`, and stop until that's done. An existing file is never replaced or rewritten.
 2. Pick the flow with this table. Use the **first** row that matches:
 
 | Situation | Flow |
@@ -63,6 +63,7 @@ If you notice yourself about to write a file, run a command, read beyond the rou
 | `project_start.md` is missing and `dev_plan.md` is missing | **P. Project start**, step 1 |
 | `project_start.md` exists and "Project start complete" is not "Yes" | **P. Project start**, the step under "Next step" |
 | The user reports a bug or asks for a change | **G. Bug or change request** |
+| `AGENTS.md` is missing, `dev_plan.md` and `current_task.md` exist, the user didn't say to skip it, and Active Constraints doesn't say "No `AGENTS.md` (user's decision)" | **A. Missing AGENTS.md** |
 | The upcoming leaf in `current_task.md` is `M<n>.V` | **V. Verification leaf** |
 | The upcoming leaf belongs to the release-gate milestone | **R. Release gate leaf** |
 | Any other upcoming leaf | **L. Leaf** |
@@ -85,10 +86,10 @@ An argument written after a long prompt can be read as part of the prompt and ge
 Every brief, in this order:
 
 ```text
-FLOW: <P step <n> | L | V | R | G> — <step or leaf ID and title>
+FLOW: <P step <n> | A | L | V | R | G> — <step or leaf ID and title>
 TASK: <exactly what this agent does now>
 READ: <file paths this agent needs; for long files, the sections>
-CONSTRAINTS: risk level and network target from AGENTS.md; Test instance command (for checks); relevant Active Constraints
+CONSTRAINTS: risk level and network target from AGENTS.md (missing: from dev_plan.md); "How a result is checked" and the Test instance command, if the project has one (for checks); relevant Active Constraints
 SKILLS TO LOAD: development-workflow-local + <project skills from AGENTS.md that touch this work>
 PREVIOUS OUTPUT (<agent>, complete):
 <the full answer of the previous sub-agent, word for word; repeat this block for each output needed; "NONE" for the first agent>
@@ -139,6 +140,11 @@ Steps, in order (the exact list after step 1 is in `project_start.md`):
 
 `start-prompt.md` says what to build. If it asks for a different process (for example "build everything in one go"), follow this flow and tell the user once.
 
+**Before step 1, check the inputs:**
+
+- **No `start-prompt.md` and no specs:** tell the user which files you need, name the `napkin-promotion` skill as a way to create them, and stop.
+- **No `AGENTS.md`:** ask the user to confirm the risk level (recommended: the skill's default) and, only for an app used over a network, the network target (recommended for web apps: plain HTTP on a trusted LAN). One question each; skip what the user already told you. Pass the answers in USER ANSWERS of step 1. In later steps, `dev_plan.md` takes the place of `AGENTS.md` in READ. The file itself is created after step 7 by flow **A**.
+
 ### The loop for the step
 
 1. **planner.** TASK: "Project start step <n>: write the complete content of `<file>` following `references/project-start.md` → Step <n>. Return it between the FILE markers." READ: the inputs that step lists (and, when resuming, the existing file and `project_start.md` → Current step).
@@ -154,7 +160,23 @@ Steps, in order (the exact list after step 1 is in `project_start.md`):
    - **`APPROVED`:** go to 6.
    - **`BLOCKED`** or a `QUESTION:` → **Questions from sub-agents**, then continue.
 6. **documenter.** TASK: "Step <n> approved. Add the review line to `<file>`; in `project_start.md` set the step to Approved <date>, clear Current step and set Next step." Step 1 adds: "Fill in the step rows from the milestone list in `dev_plan.md`." Step 7 adds: "Set Project start complete: Yes." PREVIOUS OUTPUT: the reviewer's complete answer.
-7. **Stop.** Tell the user in two or three lines: which file was approved, how many review rounds it took, and the next step ("start a new session to continue"). After step 7: "Project start complete; the next session starts leaf M0.1."
+7. **Stop.** Tell the user in two or three lines: which file was approved, how many review rounds it took, and the next step ("start a new session to continue"). After step 7: "Project start complete; the next session starts leaf M0.1", or, when `AGENTS.md` is missing, "the next session creates `AGENTS.md`, then M0.1 starts".
+
+---
+
+## A. Missing AGENTS.md (one session)
+
+The skill's `references/agents-md.md` defines the content, sources and review checklist; name it in every brief. Tell the user in one line that you create `AGENTS.md` first.
+
+1. **researcher**, only if the project has code or files made by earlier leaves. TASK: "Research: the code facts `references/agents-md.md` → Where each section comes from names (commands that exist, stack and versions, settings, how results are produced and checked), and any existing agent instruction files such as `CLAUDE.md`. Write the package to `.tmp/research/`." PREVIOUS OUTPUT: NONE.
+2. **planner.** TASK: "Write the complete `AGENTS.md` following `references/agents-md.md`, from `templates/project_agents.md`. Return it between the FILE markers, then SOURCES and CONFLICTS." READ: `dev_plan.md`, `current_task.md`, `design_contract.md` if it exists, the specs, the research package, existing agent instruction files. PREVIOUS OUTPUT: the researcher's complete answer, or NONE.
+3. A `QUESTION:` → **Questions from sub-agents**, then back to 2 in the same planner session.
+4. **documenter.** TASK: "`AGENTS.md` is missing: check that it still doesn't exist, then write the content between the markers exactly as given." PREVIOUS OUTPUT: the planner's complete answer.
+5. **reviewer.** TASK: "Review `AGENTS.md` against `references/agents-md.md` → Review checklist, and check the planner's SOURCES against the files they name." READ: `AGENTS.md`, `dev_plan.md`. PREVIOUS OUTPUT: the planner's and the documenter's complete answers.
+6. `CHANGES_REQUIRED` → **planner** returns the complete corrected file, **documenter** overwrites the file it just created, **reviewer** checks only the fixes. After **three** rounds without `APPROVED`: ask the user and stop.
+7. **Stop.** Tell the user in a few lines: the file's path, the risk level and network target, defaults used, conflicts found, and placeholders still open. The next session starts the upcoming leaf.
+
+If the user says the project should never have the file: **documenter**, TASK: "Add 'No `AGENTS.md` (user's decision)' to `current_task.md` → Active Constraints." Then continue with the next matching row of the table.
 
 ---
 
@@ -162,14 +184,14 @@ Steps, in order (the exact list after step 1 is in `project_start.md`):
 
 1. Read `current_task.md` (Upcoming Task, Progress) and the leaf's entry in its milestone file. If the leaf depends on external facts no agent has checked yet (a new dependency's current version and advisories, an external API), run **Research** first and name the package in the next briefs.
 2. **Specialist, only if the leaf needs UI, text or media output:** designer, creative-writer or asset-creator. TASK: that part of the leaf. **When `design_contract.md` exists and the leaf lists Screens, always the designer:** TASK: "Leaf <id>: ensure baselines for its Screens exist in `.tmp/M<n>-reference/` and return composition guidance from the contract (`references/design.md` §6)." READ: the milestone file → leaf <id>, `design_contract.md` (the leaf's screens and measures only).
-3. **developer.** TASK: "Implement leaf <id>: meet its acceptance criteria with the simplest change at the risk level, write tests for them, run the focused checks. If it lists Screens: build to `design_contract.md` and write the comparison ledger (`references/design.md` §6)." READ: `current_task.md`, the milestone file → leaf <id>. PREVIOUS OUTPUT: the specialist's complete answer, or NONE. For `M<n>.S` the TASK is the simplify entry; for `M<n>.A` the audit fixes (if they touch only workflow files, give this step to the documenter instead).
+3. **developer.** TASK: "Implement leaf <id>: meet its acceptance criteria with the simplest change at the risk level, write tests for them, run the focused checks (skill → Checks follow the project). Report any `AGENTS.md` placeholder whose value you ran. If it lists Screens: build to `design_contract.md` and write the comparison ledger (`references/design.md` §6)." READ: `current_task.md`, the milestone file → leaf <id>. PREVIOUS OUTPUT: the specialist's complete answer, or NONE. For `M<n>.S` the TASK is the simplify entry; for `M<n>.A` the audit fixes (if they touch only workflow files, give this step to the documenter instead).
 4. **reviewer.** TASK: "Review leaf <id>: check the diff matches the developer's report, then correctness, simplicity, tests, and design fidelity (`references/design.md` §8) if it lists Screens." READ: the milestone file → leaf <id>. PREVIOUS OUTPUT: the developer's complete answer.
 5. Read the reviewer's `VERDICT`:
    - **`APPROVED`** → 7.
    - **`CHANGES_REQUIRED`** → 6.
    - **`BLOCKED`** or `QUESTION:` → **Questions from sub-agents**, then continue.
 6. **Corrections.** Same developer session. TASK: "Fix every finding; re-run only what the fixes affect." PREVIOUS OUTPUT: the reviewer's complete answer. Then **reviewer**: "Correction round: check only the fixes and new regressions." PREVIOUS OUTPUT: the earlier reviewer output and the developer's new answer, both complete. Back to 5. After **three** unsuccessful rounds on one issue: ask the user and stop.
-7. **documenter.** TASK: "Close leaf <id>: one history entry, completed row, next Upcoming Task <next dependency-ready leaf>, clear Progress, update Known Issues and Active Constraints." PREVIOUS OUTPUT: the developer's and the reviewer's complete answers (all rounds' final versions).
+7. **documenter.** TASK: "Close leaf <id>: one history entry, completed row, next Upcoming Task <next dependency-ready leaf>, clear Progress, update Known Issues and Active Constraints. Replace an `AGENTS.md` placeholder only when the developer reports `AGENTS.md value:` for it." PREVIOUS OUTPUT: the developer's and the reviewer's complete answers (all rounds' final versions).
 8. **Stop.** Tell the user in a few lines what now works and which leaf is next.
 
 **Developer returns `BLOCKED` with unfinished work:** documenter records the developer's complete output as Progress in `current_task.md`; next session a fresh developer continues from it.
@@ -180,11 +202,11 @@ Steps, in order (the exact list after step 1 is in `project_start.md`):
 
 ## V. Verification leaf (`M<n>.V`)
 
-1. **developer.** TASK: "Run the fixed checklist of `M<n>.V`, recording each result in `.tmp/M<n>.V/results.md`; with a design contract the page-for-page comparison runs last. On a failure, fix it and re-run only the failed check and checks covering changed files." READ: the milestone file → `M<n>.V`, the ledger if it exists.
+1. **developer.** TASK: "First, for each command the checklist uses that is still a placeholder in `AGENTS.md`: find it, run it and report it as `AGENTS.md value:`. Then run the fixed checklist of `M<n>.V`, recording each result in `.tmp/M<n>.V/results.md`; with a design contract the page-for-page comparison runs last. On a failure, fix it and re-run only the failed check and checks covering changed files." READ: the milestone file → `M<n>.V`, the ledger if it exists.
 2. **reviewer.** TASK: "Review the ledger, the fix diffs and the content samples for `M<n>.V`." PREVIOUS OUTPUT: the developer's complete answer.
 3. Corrections as in L.6. **Stop rule:** not green after **two** fix rounds, or a failure needs a design change → tell the user in a few lines (what passes, what fails, proposed next step) and stop.
 4. **After `APPROVED`: developer.** TASK: "Delete milestone M<n>'s `.tmp/` content and `.tmp/research/` (never the app's data directory or the comparison dataset path named in `AGENTS.md`)."
-5. **documenter.** TASK: "Close `M<n>.V` and milestone M<n>: history entry with the verification results that matter; close M<n> in `dev_plan.md`." PREVIOUS OUTPUT: the developer's and reviewer's complete answers.
+5. **documenter.** TASK: "Close `M<n>.V` and milestone M<n>: history entry with the verification results that matter; close M<n> in `dev_plan.md`. Replace an `AGENTS.md` placeholder only when the developer reports `AGENTS.md value:` for it." PREVIOUS OUTPUT: the developer's and reviewer's complete answers.
 6. **auditor.** TASK: "Audit milestone M<n>."
 7. Handle the audit report:
    - **MECHANICAL** → documenter adds one `M<n>.A` leaf (size S, these fixes as criteria) and makes it upcoming. No question.

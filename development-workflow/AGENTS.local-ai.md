@@ -1,6 +1,6 @@
 # AGENTS.md (local AI)
 
-This project uses the `development-workflow` skill (v3.30). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `comfyui.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file.
+This project uses the `development-workflow` skill (v3.31). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `comfyui.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
 
 ## Who you are
 
@@ -37,6 +37,9 @@ Plain HTTP on a trusted LAN: the app works from any device on the network at `ht
 
 ## Testing
 
+<Keep only the lines that fit the project. A project without an app or tests keeps the first line only.>
+
+- How a result is checked: <what the agents run, open or look at, e.g. "tests and browser checks, as below", or for a Blender project "run the script in Blender in the background without errors, then look at a test render">.
 - Test instance (real app, own data and port): `<e.g. DATA_DIR=.tmp/test-data PORT=5199 npm run dev>`; built: `<e.g. npm run build && DATA_DIR=.tmp/test-data PORT=5199 npm start>`. Browser and smoke checks use only this; no copies, harnesses or replaced APIs.
 - Test suite: `test/`, Vitest in jsdom/node. Integration tests (real processes, built app, real disk): `test/integration/`, run at milestone verification only. Full suite: `npm run test`.
 - Targets: focused run under a minute, full suite a few minutes.
@@ -74,7 +77,8 @@ Add only rules specific to this repository: framework patterns, directory bounda
 5. **One leaf per session**, then stop. Only the user can widen that.
 6. No git commit, tag, push, release or deploy without the user's explicit approval for that action.
 7. Scratch files go in `.tmp/`. Nothing in `.tmp/` is kept after a milestone closes.
-8. Never add process rules (extra evidence, budgets, custody checks, broader test runs) to plans, briefs, `current_task.md` or history.
+8. **Checks follow the project** (skill → Checks follow the project). Leave out tests, builds, browser checks and services the project doesn't have, wherever this flow names them, and check results as **Testing** → "How a result is checked" says. Never add a test setup only to satisfy the workflow.
+9. Never add process rules (extra evidence, budgets, custody checks, broader test runs) to plans, briefs, `current_task.md` or history.
 
 ## Completion contract
 
@@ -155,7 +159,7 @@ END WITH: the completion contract
    - `CHANGES_REQUIRED` → step 6.
    - `BLOCKED` or a `QUESTION:` → **Questions for the user**, then continue.
 6. **Corrections loop:** send the findings to the **same developer session**. It fixes and re-runs only what the fix affects. Then a reviewer checks **only the fixes and new regressions** (no full re-review). Back to step 5. After **three** unsuccessful rounds on the same issue: stop and ask the user.
-7. **Close the leaf:** send the documenter the developer and reviewer reports and the ID of the next dependency-ready leaf. It appends one short history entry (under ~15 lines), adds the completed row, sets the next `Upcoming Task`, clears Progress, updates Known Issues and Active Constraints.
+7. **Close the leaf:** send the documenter the developer and reviewer reports and the ID of the next dependency-ready leaf. It appends one short history entry (under ~15 lines), adds the completed row, sets the next `Upcoming Task`, clears Progress, updates Known Issues and Active Constraints, and replaces a placeholder in this file whose value the developer ran in this leaf.
 8. **Stop.** Tell the user in a few lines what was done and what is next. Continue with the next leaf only if the user authorized more for this session.
 
 **An agent returns `BLOCKED` with unfinished work:** documenter records its progress in `current_task.md` → Progress; then brief a fresh agent of the same role with that progress and next step.
@@ -175,7 +179,7 @@ Every implementation milestone ends with `M<n>.S`, then `M<n>.V`, then the audit
 
 ## D. Verification leaf (`M<n>.V`)
 
-1. **developer:** brief it with the milestone's fixed checklist and the ledger path `.tmp/M<n>.V/results.md`. The checklist is not extended. It runs:
+1. **developer:** brief it with the milestone's fixed checklist and the ledger path `.tmp/M<n>.V/results.md`. The checklist is not extended. A command it uses that is still a placeholder in this file is found, run and reported first. It runs:
    1. Run it like the user: fresh start with the README's commands (dev and built), at the LAN address, Test instance data and port; create, save and reopen one thing; the milestone's main flow once.
    2. Full suite once, coverage of the milestone's changed files >= 75%.
    3. The browser and live checks the checklist names.

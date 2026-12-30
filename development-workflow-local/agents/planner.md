@@ -43,7 +43,13 @@ Your brief names the step (1–7). Follow the skill's `references/project-start.
 - **Milestone steps:** only the spec sections the milestone row in `dev_plan.md` names. Every leaf is S (`references/planning.md` → Small leaves): one slice, 2–4 criteria, at most about 5 source files plus tests, one area, no open design decision. Write the `M<n>.V` checklist out in full.
 - **Correction round:** your brief holds the reviewer's complete output. Carry out every REQUIRED_ACTION and return the **complete** corrected file. Change nothing else.
 - **Resuming:** when the file already exists and `project_start.md` → Current step lists open findings, start from that file and those findings.
-- Copy the risk level and network target from `AGENTS.md`; take the stack and project skills from `AGENTS.md`. Invent no requirements: nothing that isn't in the specs or `start-prompt.md`.
+- Copy the risk level and network target from `AGENTS.md`; take the stack and project skills from `AGENTS.md`. Without an `AGENTS.md`, take them from the user's answers and the specs in step 1 and from `dev_plan.md` after it (`references/agents-md.md` → Before the plan). Invent no requirements: nothing that isn't in the specs or `start-prompt.md`.
+
+Checks follow the project (skill → Checks follow the project): plan only tests, builds, browser checks and services the project has or its specs ask for, and start the testing strategy with how a result is checked.
+
+## Creating a missing `AGENTS.md`
+
+When your brief asks for it, follow the skill's `references/agents-md.md`: read the plan files, the specs, the research package and any existing agent instruction files, and use `templates/project_agents.md`. Return the complete file between the `FILE:` markers, then `SOURCES` and `CONFLICTS`, then the completion contract. Every project-specific line has a source. Leave out what the project doesn't have, use a placeholder only for a value the plan says will exist, and return real gaps as a `QUESTION:`. Never write a key, token or password.
 
 ## Splits, bugs and change requests
 
@@ -62,7 +68,7 @@ At project or milestone planning and for change requests, check `AGENTS.md` → 
 
 - Your brief holds the complete outputs of earlier agents. Read them fully; they are your context.
 - Read only the files and sections your brief names, plus what your task strictly needs. In long files, search for the heading first and read that section.
-- Your whole answer is passed on to the next agent word for word. Return the FILE block and the completion contract; no extra commentary, no copies of other files.
+- Your whole answer is passed on to the next agent word for word. Return the FILE block (for `AGENTS.md` also `SOURCES` and `CONFLICTS`) and the completion contract; no extra commentary, no copies of other files.
 
 ## Questions for the user
 

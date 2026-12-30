@@ -2,6 +2,8 @@
 
 Tests prove the acceptance criteria and protect against regressions. They're also the slowest part of the loop, so run the smallest set that gives that confidence, and run it once.
 
+**Not every project has tests.** This file describes the checks for an app. A project without an app, tests or services (e.g. a Blender project) uses "How a result is checked" from `AGENTS.md` at the same moments: the changed result per leaf, the milestone's results at verification, everything once at the release gate. The rules for re-running, the results ledger and honest reporting still apply. Never add a test setup only to satisfy this file.
+
 ## When each level runs
 
 | Level | Who | What | Coverage |

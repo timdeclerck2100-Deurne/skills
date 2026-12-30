@@ -1,4 +1,4 @@
-# development-workflow-local (v3.30)
+# development-workflow-local (v3.31)
 
 Development workflow for local AI models with a 120k-token context, based on `development-workflow` v3.9. For new projects started from Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `AGENTS.md`).
 
@@ -19,16 +19,18 @@ What's different from `development-workflow`:
 - LLM module: apps that call a language model also need the `llm-module` skill in the same skills folder.
 - Agents: copy the bundle's `agents/*.md` to `<project>/.opencode/agents/`. **Per project only:** they use the same names as the `development-workflow` agents, so don't put both sets in `~/.config/opencode/agents/`.
 - Put Napkin Promotion's `AGENTS.md`, `start-prompt.md` and specs in the project root. In `AGENTS.md`, the first paragraph should name `development-workflow-local` instead of `development-workflow`. No flow needs to be merged into `AGENTS.md`.
+- **No `AGENTS.md`?** The project start still runs from the specs, and the agents create the file afterwards (`references/agents-md.md`). A project that is already underway gets it at the start of its next session.
 - Start: open OpenCode with the orchestrator and give it the start prompt. Each session ends after one approved file; start a new session ("continue") for the next.
 
 ## Files
 
 - `SKILL.md`: the rules and the overview
 - `references/project-start.md`: each project-start step's content and review checklist
+- `references/agents-md.md`: creating a missing `AGENTS.md` from the plan, specs and code
 - `references/planning.md`: small leaves, designing to the risk level, testing strategy, leaf splits
 - `references/design.md`: design sources (design document, visual reference): the design contract, screen map, measures, baselines, comparison and review
 - `references/llm.md`: how this workflow uses the llm-module skill (Foundation copies the module, checks per milestone, planning, review checklist); the module and the LLM rules are in the llm-module skill
 - `references/comfyui.md`: apps that use ComfyUI: the comfyui skill's app module copied unchanged, prompt tasks, prompt-ID persistence, review checklist
 - `references/testing.md`, `lan.md`, `change-requests.md`: as in v3.9 (change requests produce only S leaves); testing uses the module's HTTP stub and prompt-check script
 - `scripts/workflow-audit.mjs`: milestone audit; also flags non-S leaves, milestones over about 12 leaves, agent files without a `model:` line, and (v2.0) edits to the shared LLM module (against its `MANIFEST.json`, or the frozen 2.8.0 hashes in `scripts/llm-module-legacy.json` for older copies), model calls outside it, and AI tasks without a prompt template or example set
-- `templates/`: `project_start.md`, `dev_plan.md`, `milestone.md`, `release_gate.md`, `current_task.md`, `history.md`, `change_request.md`, `design_contract.md`, `research_package.md`
+- `templates/`: `project_agents.md` (the project's `AGENTS.md`), `project_start.md`, `dev_plan.md`, `milestone.md`, `release_gate.md`, `current_task.md`, `history.md`, `change_request.md`, `design_contract.md`, `research_package.md`
