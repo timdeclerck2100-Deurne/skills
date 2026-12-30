@@ -1,3 +1,19 @@
+# development-workflow-local v3.30
+
+## Why
+
+In OpenCode, sub-agent calls with a long brief regularly failed with `Missing key at ["subagent_type"]`. The orchestrator had written `subagent_type` after the prompt, and it was read as part of the prompt text. A `task_id` written there can get lost the same way.
+
+## What changed
+
+- **`agents/orchestrator.md`:** new section "Calling a sub-agent". It fixes the argument order: `subagent_type`, `description`, `task_id` (only when continuing a session), and `prompt` always last. After a `Missing key` error the orchestrator sends the complete brief again in this order.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. Nothing else changes.
+
+---
+
 # development-workflow-local v3.29
 
 ## What changed

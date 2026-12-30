@@ -1,13 +1,13 @@
 ---
 name: development-workflow
-description: Milestone-driven development workflow (v3.29) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
+description: Milestone-driven development workflow (v3.30) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
 compatibility: OpenCode 1.x agents; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.29"
+  version: "3.30"
 ---
 
-# Development Workflow v3.29
+# Development Workflow v3.30
 
 The goal is working, simple code delivered with as few steps as the work actually needs. Every rule here should either prevent a real defect or save time. If a step adds neither, skip it.
 

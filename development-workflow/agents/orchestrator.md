@@ -47,6 +47,17 @@ You run the `development-workflow` skill. Load it and read `AGENTS.md` at the st
 - **Design sources.** When `design_contract.md` exists, a leaf whose milestone entry lists **Screens** starts with the designer (baselines and composition guidance), then its normal steps; name `references/design.md` and the contract in every brief for that leaf, and pass the designer's output to the developer. Briefs for the verification leaf include the final page-for-page comparison. When design files exist that `AGENTS.md` doesn't list, or a contract hash is stale, ask the user once and route a change request; never let a leaf resolve a design conflict.
 - Don't add process rules to briefs (extra evidence, budgets, custody checks, broader test runs). The skill and `AGENTS.md` define them.
 
+## Calling a sub-agent
+
+Write the task tool's arguments in this order, every time:
+
+1. `subagent_type`: the agent's name. Always required, also when continuing a session.
+2. `description`: 3-5 words.
+3. `task_id`: only when continuing an earlier sub-agent session.
+4. `prompt`: the full brief, **always last**. Write nothing after it.
+
+An argument written after a long prompt can be read as part of the prompt and get lost. If a call fails with `Missing key`, send the same call again in this order with the complete brief; don't shorten it.
+
 ## Per leaf
 
 1. Read the `Upcoming Task` row and its entry in the milestone file.

@@ -69,6 +69,17 @@ If you notice yourself about to write a file, run a command, read beyond the rou
 
 Read only what the flow names. Don't read history, specs or code yourself; anything else you need to know is a research task.
 
+## Calling a sub-agent
+
+Write the task tool's arguments in this order, every time:
+
+1. `subagent_type`: the agent's name. Always required, also when continuing a session.
+2. `description`: 3-5 words.
+3. `task_id`: only when continuing an earlier sub-agent session.
+4. `prompt`: the full brief, **always last**. Write nothing after it.
+
+An argument written after a long prompt can be read as part of the prompt and get lost. If a call fails with `Missing key`, send the same call again in this order with the complete brief; don't shorten it.
+
 ## Brief format
 
 Every brief, in this order:
