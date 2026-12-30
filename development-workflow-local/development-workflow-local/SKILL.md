@@ -193,7 +193,7 @@ Every leaf is S. The steps:
 - **Review:** the reviewer reads the criteria, the diff and the developer's full report; it doesn't re-run the suite. Blocking: defects on reachable paths, unmet criteria, regressions, security issues, unnecessary complexity, safeguards beyond the risk level, and the design-fidelity items in `references/design.md` §8 when a contract exists.
 - **Corrections:** continue the same developer session with the reviewer's full output. Re-run only what the fix affects. A reviewer checks only the fixes. After three unsuccessful rounds on one issue, ask the user.
 - **Close:** the documenter gets the developer's and reviewer's full outputs and the next leaf ID; it appends one history entry, updates `current_task.md`, replaces an `AGENTS.md` placeholder whose value the developer ran in this leaf, and touches the milestone file or `dev_plan.md` only when the leaf changed them.
-- **Leaf too big:** the developer stops with `BLOCKED` and its progress. The planner first cuts what the risk level doesn't require, then splits the rest into S leaves; the documenter writes the split. More than two splits in one milestone: the planner reviews the milestone before the next split.
+- **Leaf too big:** the developer stops with `BLOCKED` and its progress. The planner first cuts what the risk level doesn't require, then splits the rest into S leaves; the documenter writes the split, and the reviewer checks it (planner → documenter → reviewer until approved). Only then does the first new leaf become upcoming. More than two splits in one milestone: the planner reviews the milestone before the next split.
 - **Unfinished leaf:** progress goes in `current_task.md` → Progress, not history.
 
 ## End of a milestone

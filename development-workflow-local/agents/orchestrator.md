@@ -196,7 +196,15 @@ If the user says the project should never have the file: **documenter**, TASK: "
 
 **Developer returns `BLOCKED` with unfinished work:** documenter records the developer's complete output as Progress in `current_task.md`; next session a fresh developer continues from it.
 
-**Developer says the leaf is too big:** planner. TASK: "Cut what the risk level doesn't require, then split leaf <id> into S leaves (`references/planning.md` → Leaf split)." PREVIOUS OUTPUT: the developer's complete answer. Then reviewer checks the split once; documenter writes it into the milestone file and sets the first new leaf as upcoming. Stop.
+**Developer says the leaf is too big:**
+
+1. **planner.** TASK: "Cut what the risk level doesn't require, then split leaf <id> into S leaves (`references/planning.md` → Leaf split). Return the milestone file's complete new content between the FILE markers." READ: the milestone file. PREVIOUS OUTPUT: the developer's complete answer.
+2. **documenter.** TASK: "Write the content between the markers to the milestone file exactly as given. In `current_task.md` → Progress, note 'Split of <id> in review' and record the developer's complete output. Leave the Upcoming Task unchanged." PREVIOUS OUTPUT: the planner's and the developer's complete answers.
+3. **reviewer.** TASK: "Review the split of leaf <id> in the milestone file (Every milestone, and `references/planning.md` → Small leaves)." READ: the milestone file. PREVIOUS OUTPUT: the planner's and the documenter's complete answers.
+4. `CHANGES_REQUIRED` → **planner** returns the complete corrected file, **documenter** writes it, **reviewer** checks only the fixes. After **three** rounds without `APPROVED`: ask the user and stop.
+5. `APPROVED` → **documenter.** TASK: "Set the first new leaf as the Upcoming Task in `current_task.md` and remove the 'in review' note from Progress; keep the developer's recorded output." PREVIOUS OUTPUT: the reviewer's complete answer. **Stop.**
+
+When a session starts and Progress says a split is in review, continue at step 3.
 
 ---
 

@@ -66,4 +66,4 @@ It must fit one developer session. When the page-for-page comparison alone would
 
 ## Leaf split (during implementation)
 
-When a developer returns `BLOCKED` because a leaf is too big: first cut what the risk level doesn't require; then split the rest into S leaves (`M<n>.<x>a`, `M<n>.<x>b`, …) with criteria and dependencies, keeping completed work. Return them in the planner's file format for the milestone file's changed section. More than two splits in one milestone: review the milestone's remaining leaves before splitting again.
+When a developer returns `BLOCKED` because a leaf is too big: first cut what the risk level doesn't require; then split the rest into S leaves (`M<n>.<x>a`, `M<n>.<x>b`, …) with criteria and dependencies, keeping completed work. Return the milestone file's complete new content in the planner's file format. The documenter writes it, then the reviewer checks it; corrections go back to the planner until approved. More than two splits in one milestone: review the milestone's remaining leaves before splitting again.

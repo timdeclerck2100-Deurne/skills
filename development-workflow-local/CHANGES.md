@@ -11,6 +11,7 @@
 - **Before the plan,** the orchestrator only confirms the risk level and, for an app used over a network, the network target. Without specs as well, it stops and says what it needs.
 - **Placeholders:** the documenter may replace `<set when known: …>` (and Napkin Promotion's "filled in during Foundation") in `AGENTS.md` with a value the developer has run. Everything else in the file stays with the user.
 - **Checks follow the project:** a project without an app, tests, a build or services leaves those checks out and uses the new "How a result is checked" line in `AGENTS.md`. Agents never add a test setup only for the workflow. Web apps keep all their checks.
+- **Leaf splits follow planner → documenter → reviewer**, like every other plan change (before, the reviewer came before the documenter). The first new leaf becomes upcoming only after approval, and an interrupted review resumes in the next session.
 - **New `templates/project_agents.md`.**
 - **`templates/dev_plan.md`:** new Live services section and "How a result is checked".
 - **`workflow-audit.mjs`:** reports a missing or differently spelled `AGENTS.md` and placeholders still open after a verified milestone; without `AGENTS.md` it reads the network target from `dev_plan.md`.
