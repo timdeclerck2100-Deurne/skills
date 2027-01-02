@@ -1,6 +1,6 @@
 # AGENTS.md (local AI)
 
-This project uses the `development-workflow` skill (v3.31). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `comfyui.md`, `planning.md`, `change-requests.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+This project uses the `development-workflow` skill (v3.32). This file holds the project's rules **and the full sub-agent flow, written out step by step**, so it can be followed without working it out from the skill. Follow the flow in this file exactly. Load the skill for the details its references give (`references/testing.md`, `lan.md`, `llm.md`, `comfyui.md`, `planning.md`, `change-requests.md`, `spec-updates.md`, `design.md`) and for its `templates/`. If this file and the skill disagree, this file wins. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
 
 ## Who you are
 
@@ -111,13 +111,15 @@ The reviewer also gives `VERDICT: APPROVED | CHANGES_REQUIRED | BLOCKED`. `APPRO
 ## Orchestrator: start of every session
 
 1. Load the `development-workflow` skill.
-2. Read `current_task.md` (the `Upcoming Task` row and `Progress`) and that leaf's entry in `milestones/M<n>.md`. Do **not** read history or explore code.
-3. Choose the flow with this table. Use the first row that matches:
+2. If this file has a *Specification phase* section and the user asks to plan, start or continue the project, or `dev_plan.md` exists: the **documenter** removes that section first (`references/spec-updates.md`). Then go on.
+3. Read `current_task.md` (the `Upcoming Task` row and `Progress`) and that leaf's entry in `milestones/M<n>.md`. Do **not** read history or explore code.
+4. Choose the flow with this table. Use the first row that matches. If it's unclear whether the user wants to change the specs or the app, ask one question.
 
 | Situation | Flow |
 |---|---|
+| The user asks to change the specs, or asks for any addition or change while there are specs but no `dev_plan.md` | **H. Spec update** |
 | No `dev_plan.md` yet | **F. Plan a new project** |
-| The user reports a bug or asks for a change | **G. Bug or change request** |
+| The user reports a bug or asks for a change to the app | **G. Bug or change request** |
 | The upcoming leaf's milestone has only an outcome, no leaves | **E. Break down a milestone** |
 | The upcoming leaf is `M<n>.S` | **C. Simplify leaf** |
 | The upcoming leaf is `M<n>.V` | **D. Verification leaf** |
@@ -223,6 +225,17 @@ Every implementation milestone ends with `M<n>.S`, then `M<n>.V`, then the audit
 2. **Large** (crosses milestones, changes contracts or the data model, needs a migration): planner writes `changes/CR-<id>.md` content from the template; reviewer checks it once; documenter writes it and adds its leaves to the plan. If it would raise the risk level, it says so in one plain sentence so the user decides on that alone. Design sources that appear or change (sha256 differs from `design_contract.md`) are always a large change: the CR re-derives the contract and maps the screens (`references/change-requests.md`).
 3. **Stop.**
 
+## H. Spec update
+
+The result is changed specs: no change request, leaf, plan or code. Details, change format and review checklist: the skill's `references/spec-updates.md`.
+
+1. **planner:** reads every spec and returns the changes as OLD/NEW blocks per file, with knock-on changes marked.
+2. **Ask the user:** show the changes, then **Apply** / **Keep editing** (questions tool). Nothing is written before **Apply**.
+3. **documenter:** applies the approved changes exactly.
+4. **reviewer:** checks them against the review checklist. If rejected: planner corrects; corrections that change what the user approved go back to step 2.
+5. **If `dev_plan.md` exists:** tell the user the plan doesn't have this change yet and ask: change request now (flow **G**) or later? For later, the documenter adds a reminder to `current_task.md` → Known Issues.
+6. **Stop.**
+
 ## Final release milestone
 
 Full suite, overall coverage >= 75%, clean build and install/start check, plus release checks from the testing strategy. Quarantined tests are fixed or explicitly accepted by the user. No commit, tag, push or deploy without explicit approval.
@@ -237,5 +250,5 @@ Full suite, overall coverage >= 75%, clean build and install/start check, plus r
 | reviewer | reviews diff, plan or ledger | writes files or scripts |
 | architect | settles one open design decision | writes code |
 | designer / creative-writer / asset-creator | UI, text, media for the leaf | changes unrelated code |
-| documenter | writes workflow files and user docs | touches source, tests, `AGENTS.md`, specs |
+| documenter | writes workflow files and user docs | touches source or tests; changes `AGENTS.md` beyond its placeholders and *Specification phase* section, or specs without an approved spec update |
 | auditor | read-only milestone audit | edits files, adds rules |

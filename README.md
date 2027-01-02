@@ -5,9 +5,9 @@ Agent skills for planning and building apps with AI coding agents, including age
 | Skill | Version | What it does |
 |---|---|---|
 | [napkin-sparring](napkin-sparring/) | 1.0 | Sparring partner for a raw app idea. Challenges assumptions, asks sharp questions and, when you ask, writes a condensed *napkin* of the refined idea. |
-| [napkin-promotion](napkin-promotion-skill/) | 1.7 | Turns a napkin into a ready-to-build planning package: `AGENTS.md`, a start prompt, an MVP spec and one spec per extension. Has an extend mode that adds one extension spec to an existing set. |
-| [development-workflow](development-workflow/) | 3.31 | Milestone-driven development with `dev_plan.md`, milestone files, `current_task.md` and history files, sub-agent steps scaled to the size of the work, a simplicity-first review and fast, focused testing. |
-| [development-workflow-local](development-workflow-local/) | 3.31 | Variant of development-workflow (based on 3.9) for local models with a 120k-token context: a step-by-step project start, small leaves only and full (never summarised) hand-offs between sub-agents. |
+| [napkin-promotion](napkin-promotion-skill/) | 1.8 | Turns a napkin into a ready-to-build planning package: `AGENTS.md`, a start prompt, an MVP spec and one spec per extension. Has an extend mode that adds one extension spec to an existing set, and an update mode for existing specs. |
+| [development-workflow](development-workflow/) | 3.32 | Milestone-driven development with `dev_plan.md`, milestone files, `current_task.md` and history files, sub-agent steps scaled to the size of the work, a simplicity-first review and fast, focused testing. |
+| [development-workflow-local](development-workflow-local/) | 3.32 | Variant of development-workflow (based on 3.9) for local models with a 120k-token context: a step-by-step project start, small leaves only and full (never summarised) hand-offs between sub-agents. |
 | [llm-module](llm-module/) | 2.9.2 | The shared LLM module that apps copy unchanged for their own calls to an OpenAI-compatible model server such as llama.cpp, plus the rules for AI tasks and prompts and ready-made tools (questions card, titles, compaction, routing, …). |
 | [comfyui](comfyui/) | 6.1 | Images, image edits (one to three input images), LTX-2.3 image-to-video and YuE2 music through a local ComfyUI server. Includes an app module (TypeScript and Python) for apps that call ComfyUI themselves. |
 
@@ -24,7 +24,7 @@ idea ──► napkin-sparring ──► napkin ──► napkin-promotion ─�
 ```
 
 1. **Spar** about the idea with `napkin-sparring` until it holds up. Then say *"let's write a napkin on what we have learned"*. The napkin is saved as `<slug>-napkin.md`.
-2. **Promote** the napkin with `napkin-promotion`. You go through five steps (Idea, Questions, Name & Pitch, Type/Stack/Scope, Documents) and get the planning package.
+2. **Promote** the napkin with `napkin-promotion`. You go through five steps (Idea, Questions, Name & Pitch, Type/Stack/Scope, Documents) and get the planning package. Until the project starts, asking for an addition or change updates the specs.
 3. **Build** with `development-workflow` or `development-workflow-local`. Put the package in the project root and give the orchestrator agent the start prompt.
 4. **Call a model from the app** through `llm-module`: the app copies its module once and writes only its own tasks and prompts. Both development workflows say when the copy happens and audit it.
 5. **Generate media** with `comfyui`, either directly or inside the app through its app module. Both development workflows explain how a project adopts the module (`references/comfyui.md`).

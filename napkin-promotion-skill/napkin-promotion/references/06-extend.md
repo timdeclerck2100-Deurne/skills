@@ -8,7 +8,7 @@ Use this when the user already has an MVP spec (and maybe extension specs) and w
 2. **Existing files are read-only.** Never edit, reformat, rename, move or delete any existing file: not the MVP spec, other extension specs, `AGENTS.md`, `start-prompt.md`, or anything else in the folder or repository. This holds even when an existing spec looks wrong or out of date. Mention the issue to the user instead.
 3. **No other files anywhere.** No Napkin project in `$NAPKIN_HOME`, no drafts, notes, backups or exports. Don't run `new`, `set`, `set-name`, `plan-docs`, `doc`, `version`, `export`, `banned add/remove` or `workflow-version <v>`. The only helper commands allowed in this mode are `scan-specs`, `slug`, `check-doc` and `verify-specs`.
 4. **Changes to existing behaviour go in the new spec only.** If the new extension changes what earlier features do, describe that in the new spec's *Changes to existing behaviour* section. Never patch the earlier spec.
-5. If the user asks for something outside this mode (editing an existing spec, updating `AGENTS.md`), say that extend mode only creates the new spec. Ask whether they want to leave extend mode for that.
+5. If the user asks for something outside this mode (editing an existing spec, updating `AGENTS.md`), say that extend mode only creates the new spec. Offer update mode (`references/07-update.md`) for the rest.
 6. The ground rules in `SKILL.md` still apply: AI proposes and the user decides, the questions tool, counts as targets, review before you show.
 
 Everything gathered during this mode (questions, answers, the proposal) lives in the conversation only.

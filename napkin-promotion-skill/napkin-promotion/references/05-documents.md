@@ -13,7 +13,7 @@ Read before writing any document:
 | `AGENTS.md` | Project rules for the agent team | `agents.md` |
 | `start-prompt.md` | Planning-session prompt + continue prompt | `start-prompt.md` |
 
-The file list comes from `napkin status <id>` (set by `plan-docs` at scope confirmation). In `AGENTS.md`, replace `<workflow-version>` with the output of `napkin workflow-version`.
+The file list comes from `napkin status <id>` (set by `plan-docs` at scope confirmation). In `AGENTS.md`, replace `<workflow-version>` with the output of `napkin workflow-version`, and keep the *Specification phase* section word for word.
 
 ## Context per document
 
@@ -58,7 +58,7 @@ After the run, show the package as a list: file, state, and any format warning o
 ## Export
 
 - **One document:** give the path, or print its content when the user wants to copy it.
-- **All:** `napkin export <id>` writes `<slug>-plan.zip` in the project folder with the files under their package names. `napkin export <id> --to <dir>` copies them into a repository folder instead. It skips existing files unless you pass `--force`; ask the user before using it.
+- **All:** `napkin export <id>` writes `<slug>-plan.zip` in the project folder with the files under their package names. `napkin export <id> --to <dir>` copies them into a repository folder instead. It skips existing files unless you pass `--force`; ask the user before using it. After an export, the files in the repository are the leading ones: `--force` overwrites spec updates made there and puts the *Specification phase* section back in `AGENTS.md`, also in a project that has already started. Say so when you ask.
 - Exports always use the current version. The helper lists outdated documents, format warnings and missing documents first. Tell the user, but don't block the export.
 
-Finish by telling the user the next move: start their coding agent in the target repository and paste the planning-session part of `start-prompt.md`.
+Finish by telling the user the next move: start their coding agent in the target repository and paste the planning-session part of `start-prompt.md`. Mention that until then they can simply ask for changes to the specs in that repository (update mode).

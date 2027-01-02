@@ -56,13 +56,16 @@ If you notice yourself about to write a file, run a command, read beyond the rou
 ## Start of every session
 
 1. Load the `development-workflow-local` skill. Read `AGENTS.md`. If it's missing, check with a file listing whether it exists under another spelling (`agents.md`): then ask the user to rename it to `AGENTS.md`, and stop until that's done. An existing file is never replaced or rewritten.
-2. Pick the flow with this table. Use the **first** row that matches:
+2. **Specification phase.** If `AGENTS.md` has a `## Specification phase` section, and either the user asks to plan, start or continue the project or `dev_plan.md` or `project_start.md` already exists: first call the **documenter**. TASK: "The project starts: remove the Specification phase section from `AGENTS.md` (`references/spec-updates.md` → The specification phase)." PREVIOUS OUTPUT: NONE. Tell the user in one line that the specification phase has ended, then go on in this session. On `FAILED`: tell the user which section to remove and go on.
+3. Pick the flow with this table. Use the **first** row that matches. If you can't tell whether the user wants to change the specs or the app, ask one question: update the specs, or change the app?
 
 | Situation | Flow |
 |---|---|
+| The user asks to change the specs or specifications ("update the specifications with …") | **S. Spec update** |
+| The user asks for an addition or change, specs exist (`*-mvp.md`, `*-extension-*.md`), and `project_start.md` and `dev_plan.md` are both missing | **S. Spec update** |
 | `project_start.md` is missing and `dev_plan.md` is missing | **P. Project start**, step 1 |
 | `project_start.md` exists and "Project start complete" is not "Yes" | **P. Project start**, the step under "Next step" |
-| The user reports a bug or asks for a change | **G. Bug or change request** |
+| The user reports a bug or asks for a change to the app | **G. Bug or change request** |
 | `AGENTS.md` is missing, `dev_plan.md` and `current_task.md` exist, the user didn't say to skip it, and Active Constraints doesn't say "No `AGENTS.md` (user's decision)" | **A. Missing AGENTS.md** |
 | The upcoming leaf in `current_task.md` is `M<n>.V` | **V. Verification leaf** |
 | The upcoming leaf belongs to the release-gate milestone | **R. Release gate leaf** |
@@ -86,7 +89,7 @@ An argument written after a long prompt can be read as part of the prompt and ge
 Every brief, in this order:
 
 ```text
-FLOW: <P step <n> | A | L | V | R | G> — <step or leaf ID and title>
+FLOW: <P step <n> | A | S | L | V | R | G> — <step or leaf ID and title>
 TASK: <exactly what this agent does now>
 READ: <file paths this agent needs; for long files, the sections>
 CONSTRAINTS: risk level and network target from AGENTS.md (missing: from dev_plan.md); "How a result is checked" and the Test instance command, if the project has one (for checks); relevant Active Constraints
@@ -159,8 +162,26 @@ Steps, in order (the exact list after step 1 is in `project_start.md`):
      4. Back to 5. After **three** rounds without `APPROVED`: ask the user what to do (show the open REQUIRED_ACTIONS as options) and stop.
    - **`APPROVED`:** go to 6.
    - **`BLOCKED`** or a `QUESTION:` → **Questions from sub-agents**, then continue.
-6. **documenter.** TASK: "Step <n> approved. Add the review line to `<file>`; in `project_start.md` set the step to Approved <date>, clear Current step and set Next step." Step 1 adds: "Fill in the step rows from the milestone list in `dev_plan.md`." Step 7 adds: "Set Project start complete: Yes." PREVIOUS OUTPUT: the reviewer's complete answer.
+6. **documenter.** TASK: "Step <n> approved. Add the review line to `<file>`; in `project_start.md` set the step to Approved <date>, clear Current step and set Next step." Step 1 adds: "Fill in the step rows from the milestone list in `dev_plan.md`." Step 7 adds: "Set Project start complete: Yes. Move the lines under Specs ahead of the plan that the approved plan files don't cover to `current_task.md` → Known Issues." PREVIOUS OUTPUT: the reviewer's complete answer.
 7. **Stop.** Tell the user in two or three lines: which file was approved, how many review rounds it took, and the next step ("start a new session to continue"). After step 7: "Project start complete; the next session starts leaf M0.1", or, when `AGENTS.md` is missing, "the next session creates `AGENTS.md`, then M0.1 starts".
+
+---
+
+## S. Spec update (one session)
+
+The user wants the **specs** changed. The result is changed specs: no change request, leaf, plan or code. Name `references/spec-updates.md` in every brief.
+
+1. **planner.** TASK: "Spec update: work out the changes to the specs for the user's request, following `references/spec-updates.md` → The flow, step 1. Return them in its Change format." READ: every spec file, `AGENTS.md`, `start-prompt.md` if it exists. PREVIOUS OUTPUT: the user's request, word for word.
+2. A `QUESTION:` → **Questions from sub-agents**, then back to 1 in the same planner session.
+3. **Ask the user.** Show the planner's changes in full, then ask with the questions tool: **Apply** / **Keep editing**. On **Keep editing**: back to 1 in the same planner session with the user's remarks, word for word. If the user dismisses it: stop; nothing is written.
+4. **documenter.** TASK: "The user approved this spec update. Apply every change exactly as given." PREVIOUS OUTPUT: the planner's complete answer.
+5. **reviewer.** TASK: "Review the spec update against `references/spec-updates.md` → Review checklist." READ: every spec file. PREVIOUS OUTPUT: the user's request, and the planner's and the documenter's complete answers.
+6. `CHANGES_REQUIRED` → **planner** returns corrections in the same format; back to 3 if they change what the user approved, otherwise **documenter**, then **reviewer** checks only the fixes. After **three** rounds without `APPROVED`: ask the user and stop.
+7. **Does a plan exist?**
+   - **No `project_start.md` and no `dev_plan.md`:** go to 8.
+   - **Project start not complete:** **documenter.** TASK: "Add one line per changed spec section to `project_start.md` → Specs ahead of the plan (add the section if it's missing)." PREVIOUS OUTPUT: the planner's complete answer.
+   - **Otherwise:** tell the user that the plan and app don't have this change yet and ask: create a change request now, or later? **Now** → flow **G**, with the planner's complete answer as the request. **Later** → **documenter.** TASK: "Add one row per changed spec section to `current_task.md` → Known Issues: spec changed <date>, not in the plan yet." PREVIOUS OUTPUT: the planner's complete answer.
+8. **Stop.** Tell the user which spec files changed, one line each.
 
 ---
 
@@ -237,4 +258,4 @@ Like **L**, with TASK "Run release-gate leaf <id>; record results in `.tmp/M<n>/
 0. **researcher**, unless the request already names the affected files and behaviour precisely. TASK: "Research: where and why <the reported behaviour> happens / what <the requested change> touches (files, specs sections, existing behaviour, external facts)." PREVIOUS OUTPUT: the user's request, word for word.
 1. **planner.** TASK: "Turn this into S leaves (`references/change-requests.md`): a small change as leaves in the relevant milestone, a large one as `changes/CR-<id>.md`. Return the complete content between FILE markers." READ: the research package, if step 0 ran. PREVIOUS OUTPUT: the user's request, word for word, and the researcher's complete answer if step 0 ran. Design sources that appear or change (sha256 differs from `design_contract.md`) are always a change request that re-derives the contract.
 2. **documenter** writes it; **reviewer** checks it; on `CHANGES_REQUIRED` the same loop as **P** steps 5–6.
-3. After approval the documenter makes the first new leaf upcoming when it is next in priority. **Stop.**
+3. After approval the documenter makes the first new leaf upcoming when it is next in priority, and removes a "specs ahead of the plan" reminder the new leaves cover. **Stop.**

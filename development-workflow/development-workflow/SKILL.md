@@ -1,13 +1,13 @@
 ---
 name: development-workflow
-description: Milestone-driven development workflow (v3.31) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests.
+description: Milestone-driven development workflow (v3.32) using dev_plan.md, milestone files, current_task.md and history files, with size-scaled sub-agent steps, a proportionate simplicity-first review and fast focused testing, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for project planning, implementation, bug fixes, refactors and change requests to the app. A request to update the specifications of a project that hasn't been planned yet belongs to the napkin-promotion skill when that is installed.
 compatibility: OpenCode 1.x agents; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.31"
+  version: "3.32"
 ---
 
-# Development Workflow v3.31
+# Development Workflow v3.32
 
 The goal is working, simple code delivered with as few steps as the work actually needs. Every rule here should either prevent a real defect or save time. If a step adds neither, skip it.
 
@@ -76,7 +76,8 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 
 | File | Holds | Written by |
 |---|---|---|
-| `AGENTS.md` | Risk level, network target, design sources, how results are checked, project rules and commands | User; the documenter only creates it when missing and fills its placeholders |
+| `AGENTS.md` | Risk level, network target, design sources, how results are checked, project rules and commands | User; the documenter only creates it when missing, fills its placeholders and removes its *Specification phase* section |
+| MVP and extension specs | What to build | User; agents only on the user's request (`references/spec-updates.md`) |
 | `dev_plan.md` | Goals, architecture, testing strategy, milestone list | Documenter, from the planner's output |
 | `milestones/M*.md` | Leaves with goal, size, dependencies, acceptance criteria | Documenter, from the planner's output |
 | `current_task.md` | The one current leaf, progress of an unfinished leaf, known issues, active constraints | Documenter |
@@ -88,9 +89,13 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 
 Don't duplicate content between these files. If templates are missing, create them from `templates/`.
 
+**Spec updates.** When the user asks to change the **specs**, change the specs: no change request, leaf or code. The same goes for any addition or change the user asks for while the project has specs but no plan yet. Check which kind of request it is before choosing a flow, and follow `references/spec-updates.md`.
+
+**Specification phase.** When `AGENTS.md` has a *Specification phase* section, starting the project (planning included) begins with the documenter removing that section (`references/spec-updates.md` → The specification phase).
+
 **Missing `AGENTS.md`.** When a project has `dev_plan.md` and `current_task.md` but no `AGENTS.md`, creating it is the session's task, before the upcoming leaf: planner → documenter → reviewer, built from the plan, specs and code. A bug report or change request goes first. At planning time without the file, the plan uses the user's answers and this skill's defaults. Follow `references/agents-md.md`.
 
-Only the user edits `AGENTS.md`, with two exceptions for the documenter: creating it when it is missing, and replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+Only the user edits `AGENTS.md`, with three exceptions for the documenter: creating it when it is missing, replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run, and removing the *Specification phase* section when the project starts. While that section is there, approved spec updates may change the file too.
 
 **Local-AI variant.** A project run with a local model may use the bundle's `AGENTS.local-ai.md` as its `AGENTS.md`. It contains this skill's sub-agent flow written out step by step. Then the orchestrator follows that flow; every other rule here still applies, and the references and templates are still read from this skill.
 
@@ -113,7 +118,7 @@ Source-of-truth order when they conflict: latest user instruction → `AGENTS.md
 | architect | A real unresolved design decision (interfaces, data model, migrations) | No |
 | designer / creative-writer / asset-creator | UI, text or media work the leaf needs | Their own outputs |
 | auditor | Read-only check of a closed milestone against this skill; reports to the orchestrator | No |
-| documenter | Writes the workflow files (tracker, history, plans) on the orchestrator's instruction; user-facing docs when a leaf changes them | Workflow files and docs only |
+| documenter | Writes the workflow files (tracker, history, plans) on the orchestrator's instruction; user-facing docs when a leaf changes them | Workflow files, docs and approved spec updates only |
 
 **Project skills.** When `AGENTS.md` lists project skills (e.g. for an SDK, a UI library, an external service), every agent whose work touches that area loads the skill before planning, implementing, designing or reviewing it. The orchestrator names the relevant skills in each brief.
 
@@ -243,7 +248,7 @@ See `references/planning.md`. Planning outputs: `dev_plan.md`, one `milestones/M
 
 ## Change requests and bugs
 
-See `references/change-requests.md`.
+See `references/change-requests.md`. A change to the specs themselves is a spec update: `references/spec-updates.md`.
 
 ## Temporary files
 

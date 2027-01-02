@@ -1,5 +1,9 @@
 # Change Requests and Bugs
 
+For changes to the app or its plan. A request to change the **specs**, or any change before a plan exists, is a spec update instead (`references/spec-updates.md`).
+
+When the new leaves cover a "specs ahead of the plan" reminder, the documenter removes that reminder in the same step.
+
 ## Small change or bug
 
 Fits the current architecture and touches one area:

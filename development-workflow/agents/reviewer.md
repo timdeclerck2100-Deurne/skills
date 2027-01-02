@@ -107,6 +107,10 @@ When asked to review a plan, use the checklist in the skill's `references/planni
 
 When asked to review a newly created `AGENTS.md`, use the review checklist in the skill's `references/agents-md.md` and check the planner's `SOURCES` against the files they name. Same verdict format.
 
+## Spec updates
+
+When asked to review a spec update, use the review checklist in the skill's `references/spec-updates.md`. Compare the files with the approved changes in your brief. Same verdict format.
+
 ## Questions for the user
 
 You can't ask the user. If a user decision blocks your work, stop and return it in `BLOCKERS` using the skill's `QUESTION:` format (skill → Asking the user); the orchestrator asks it and resumes you with the answer. Never assume an answer.

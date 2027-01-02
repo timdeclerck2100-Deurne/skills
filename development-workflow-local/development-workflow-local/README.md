@@ -1,4 +1,4 @@
-# development-workflow-local (v3.31)
+# development-workflow-local (v3.32)
 
 Development workflow for local AI models with a 120k-token context, based on `development-workflow` v3.9. For new projects started from Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `AGENTS.md`).
 
@@ -27,6 +27,7 @@ What's different from `development-workflow`:
 - `SKILL.md`: the rules and the overview
 - `references/project-start.md`: each project-start step's content and review checklist
 - `references/agents-md.md`: creating a missing `AGENTS.md` from the plan, specs and code
+- `references/spec-updates.md`: changing the specs on the user's request, and ending the specification phase
 - `references/planning.md`: small leaves, designing to the risk level, testing strategy, leaf splits
 - `references/design.md`: design sources (design document, visual reference): the design contract, screen map, measures, baselines, comparison and review
 - `references/llm.md`: how this workflow uses the llm-module skill (Foundation copies the module, checks per milestone, planning, review checklist); the module and the LLM rules are in the llm-module skill

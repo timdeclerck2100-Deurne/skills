@@ -1,3 +1,25 @@
+# development-workflow-local v3.32
+
+## Why
+
+Asked in a new session to "update the specifications with …", the agents created a change request instead of changing the specs. `AGENTS.md` sent every request to this skill, and this skill knew only changes to the app (in a project without a plan, the request could even start the project start).
+
+## What changed
+
+- **Spec update or app change?** The orchestrator checks this before it chooses a flow. A request to change the specs changes the specs. So does any addition or change while the project has specs but no plan yet. Otherwise it is a bug or change request, as before.
+- **Spec updates** (new `references/spec-updates.md`) have flow **S**: planner → the user approves the changes → documenter → reviewer. No change request, leaf or code. When a plan exists, the orchestrator asks whether to create a change request now or later; for later it leaves a reminder that the specs are ahead of the plan.
+- **Specification phase:** Napkin Promotion 1.8 puts this section in `AGENTS.md` for projects that haven't started. When the user has the project planned or started, the documenter removes it first.
+- **`workflow-audit.mjs`** reports the section when it is still there after the start.
+- **`templates/project_start.md`:** new section *Specs ahead of the plan*.
+
+## Migrating from the previous version
+
+Replace the skill folder and agent files. Existing projects work as they are: an explicit request to change the specs ranks above the old line in `AGENTS.md`. To update that line, replace "User-owned; agents read them but never edit them:" with:
+
+> User-owned; agents edit them only when the user asks for a spec change:
+
+---
+
 # development-workflow-local v3.31
 
 ## Why

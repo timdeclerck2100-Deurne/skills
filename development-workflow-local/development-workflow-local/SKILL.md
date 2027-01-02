@@ -1,14 +1,14 @@
 ---
 name: development-workflow-local
-description: Development workflow for local AI models with a 120k-token context (v3.31, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests.
+description: Development workflow for local AI models with a 120k-token context (v3.32, based on development-workflow v3.9). A step-by-step project start that creates dev_plan.md, every milestone file and current_task.md one file per session, only small leaves, full (never summarised) hand-offs between sub-agents, and one shared module for every app's own local-AI calls, and design-fidelity gates whenever a design document or visual reference exists. Use for new projects started from Napkin Promotion files and for all their later planning, implementation, bug fixes and change requests to the app. A request to update the specifications of a project that hasn't been started yet belongs to the napkin-promotion skill when that is installed.
 compatibility: OpenCode 1.x agents with local models; portable to Agent Skills compatible tools
 metadata:
   opencode/slash: "true"
-  version: "3.31"
+  version: "3.32"
   based-on: "development-workflow 3.9"
 ---
 
-# Development Workflow — Local AI v3.31
+# Development Workflow — Local AI v3.32
 
 The goal is working, simple code delivered by local models that have a limited context (about 120k tokens). Three rules make that work and override anything else in this skill:
 
@@ -79,9 +79,9 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 
 | File | Holds | Written by |
 |---|---|---|
-| `AGENTS.md` | Risk level, network target, project sources, skills, how results are checked, commands, rules | User (created by Napkin Promotion); the documenter only creates it when missing and fills its placeholders |
+| `AGENTS.md` | Risk level, network target, project sources, skills, how results are checked, commands, rules | User (created by Napkin Promotion); the documenter only creates it when missing, fills its placeholders and removes its *Specification phase* section |
 | `start-prompt.md` | The user's start instructions for the project | User (created by Napkin Promotion) |
-| MVP and extension specs | What to build | User (created by Napkin Promotion); agents never edit them |
+| MVP and extension specs | What to build | User (created by Napkin Promotion); agents only on the user's request (`references/spec-updates.md`) |
 | Design document and visual reference | Presentation authority (optional); produced by external tools | User; agents never edit them |
 | `design_contract.md` | The design contract (only when design sources exist; `references/design.md`) | Documenter, from the planner's output |
 | `project_start.md` | Progress of the project start: steps, status, open review findings | Documenter |
@@ -93,9 +93,13 @@ A project may come with a design document (e.g. `design.md`), a visual reference
 | `.tmp/research/R-*.md` | Research packages (temporary; deleted with the milestone's `.tmp/` content) | Researcher |
 | `src/lib/llm/` | The shared LLM module (when the app calls a model) | Copied from the llm-module skill's `templates/app-ts/` in Foundation; never edited |
 
+**Spec updates.** When the user asks to change the **specs**, change the specs: no change request, leaf or code. The same goes for any addition or change the user asks for while the project has specs but no plan yet. Check which kind of request it is before choosing a flow, and follow `references/spec-updates.md`.
+
+**Specification phase.** When `AGENTS.md` has a *Specification phase* section, starting the project (planning included) begins with the documenter removing that section (`references/spec-updates.md` → The specification phase).
+
 **Missing `AGENTS.md`.** When the plan files exist but `AGENTS.md` doesn't, creating it is the session's task, before the upcoming leaf: researcher (when there is code) → planner → documenter → reviewer, built from the plan, specs and code. A bug report or change request goes first. At project start without the file, the plan uses the user's answers and this skill's defaults. Follow `references/agents-md.md`.
 
-Only the user edits `AGENTS.md`, with two exceptions for the documenter: creating it when it is missing, and replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+Only the user edits `AGENTS.md`, with three exceptions for the documenter: creating it when it is missing, replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run, and removing the *Specification phase* section when the project starts. While that section is there, approved spec updates may change the file too.
 
 **Keep them small; agents read them every session.** `current_task.md` under about 60 lines; a history entry under about 15 lines. No session IDs, hashes, disclaimers or pointers to `.tmp/`.
 
@@ -112,7 +116,7 @@ User instructions given in a session apply to that session unless the user says 
 | orchestrator (primary) | Picks the step or leaf from the routing files, briefs agents, passes full outputs on, asks the user | Edits files, runs commands, investigates (reads code, specs, history or the web), summarises an agent's output |
 | researcher | All research and fact finding for the orchestrator; writes one research package per question to `.tmp/research/` | Writes anything else, runs commands, makes decisions |
 | planner | Writes the content of plan files (`dev_plan.md`, milestone files, `current_task.md` at project start, change requests); plans splits | Writes files, writes code |
-| documenter | Writes every workflow file, exactly as given; creates a missing `AGENTS.md` and fills its placeholders | Adds its own content, touches code or specs, changes anything else in `AGENTS.md` |
+| documenter | Writes every workflow file, exactly as given; creates a missing `AGENTS.md`, fills its placeholders and removes its *Specification phase* section; applies approved spec updates | Adds its own content, touches code, changes specs without an approved spec update, changes anything else in `AGENTS.md` |
 | reviewer | Reviews a plan file, a diff or a verification ledger | Writes files or scripts |
 | developer | Implements one S leaf, tests it, runs focused checks, cleans `.tmp/` | Tests copies or harnesses |
 | architect | Settles one open design decision | Writes code |

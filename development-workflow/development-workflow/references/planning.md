@@ -6,6 +6,8 @@ A plan good enough that a fresh developer can implement the next leaf from `AGEN
 
 ## Steps
 
+If `AGENTS.md` has a *Specification phase* section, the documenter removes it first (`references/spec-updates.md`).
+
 1. **Constraints.** The orchestrator asks the user (questions tool) only about decisions that materially change implementation: goal and non-goals, platform, stack, persistence, integrations, design requirements, test tools actually available, the **risk level** if the default in the skill doesn't fit, and the **network target** (default for web apps: plain HTTP on a trusted LAN). One decision per question, in plain language (skill → Asking the user). Don't invent requirements. Without an `AGENTS.md`, use `references/agents-md.md` → Before the plan for these choices; the file itself is created after the plan.
 2. **Design contract** (only when design sources exist). If `AGENTS.md` → Design sources names a design document or visual reference, or one exists at the usual paths (`references/design.md` §1), the planner builds the design contract (`references/design.md` §2) before breaking down leaves: screen map, measures, components, device rules, interpretations, and one `QUESTION:` per conflict. The documenter writes `design_contract.md`; it is reviewed with the plan.
 3. **`dev_plan.md`.** Overview, goals and non-goals, risk level, architecture, important contracts, testing strategy, milestone list. Keep it short; it's read often.

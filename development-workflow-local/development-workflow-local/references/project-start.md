@@ -6,8 +6,10 @@ Turns Napkin Promotion's files (`start-prompt.md`, MVP spec, extension specs, `A
 
 - `AGENTS.md`: risk level, network target, project sources (spec file names), project skills, environment, rules.
 - `start-prompt.md`: what the user wants and any wishes for the start.
-- The specs named in `AGENTS.md` → Project sources (or in `start-prompt.md`). Agents never edit them.
+- The specs named in `AGENTS.md` → Project sources (or in `start-prompt.md`). The project start never edits them; a spec change the user asks for is a spec update (`references/spec-updates.md`).
 - Design sources, when they exist: `AGENTS.md` → Design sources if that section is present; otherwise the usual paths (`references/design.md` §1). Agents never edit them. A dataset that needs live services and isn't allowed in `AGENTS.md` is a `QUESTION:`.
+
+**`AGENTS.md` has a *Specification phase* section:** the documenter removes it before the planner starts step 1 (`references/spec-updates.md` → The specification phase).
 
 **`AGENTS.md` is missing:** the project start still runs. Before step 1 the orchestrator confirms the risk level and, for an app used over a network, the network target (`references/agents-md.md` → Before the plan); the planner takes the stack, services and sources from the specs and the user's answers. Wherever a step or checklist below names `AGENTS.md`, use the user's answers in step 1 and `dev_plan.md` after it. The file is created in the session after step 7.
 
@@ -48,7 +50,7 @@ The exact list of steps 3–6 comes from the milestone list in the approved `dev
    - adds the review line to the file (`dev_plan.md` → Plan review; milestone files → the `Review:` line under the title);
    - marks the step approved in `project_start.md`, clears Current step and names the next step;
    - in step 1 only: fills in the step list from the approved milestone list;
-   - in step 7 only: marks the project start complete.
+   - in step 7 only: marks the project start complete, and moves the lines under Specs ahead of the plan that the approved plan files don't cover to `current_task.md` → Known Issues.
 
    The orchestrator stops the session.
 

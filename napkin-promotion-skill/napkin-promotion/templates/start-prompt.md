@@ -3,7 +3,9 @@
 
 Plan **<Name>** using the `development-workflow` skill. This session is planning only: create the plan, get it reviewed, then stop. Don't write application code yet.
 
-Read `AGENTS.md` first. It holds the risk level, network target, project skills, environment and testing rules; it wins over the plan.
+First remove the whole *Specification phase* section from `AGENTS.md`, if it's there: this prompt starts the project. Change nothing else in that file.
+
+Then read `AGENTS.md`. It holds the risk level, network target, project skills, environment and testing rules; it wins over the plan.
 
 ## Specifications
 These files are the requirements; they win over the plan. Reference their sections from `dev_plan.md` and the milestone files instead of copying text across.

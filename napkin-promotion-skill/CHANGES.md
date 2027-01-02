@@ -1,5 +1,27 @@
 # Napkin Promotion — changes
 
+## 1.8: update existing specs
+
+### Why
+
+Asking in a new session to "update the specifications with …" led to a change request instead of changed specs. The generated `AGENTS.md` sent every request to the development workflow and said that agents never edit the specs, and this skill had no mode for changing specs in a repository.
+
+### What changed
+
+- **`templates/agents.md`:** a new *Specification phase* section. While it's there, requests for additions or changes update the specs and the development workflow isn't loaded. The workflow removes the section when the project starts. Agents may edit the specs when the user asks for a spec change.
+- **`templates/start-prompt.md`:** starting the project begins with removing that section.
+- **Update mode** (`references/07-update.md`): propose the changes per file, including knock-on changes in other specs, write them after approval, then check that nothing else changed.
+- **`scripts/napkin.mjs`:** `scan-specs` and `verify-specs` take `--changed a.md,b.md`. Existing calls work as before.
+- **Skill description:** names updating existing specifications, so agents find the skill without the user naming it.
+
+### Migrating
+
+Replace the `napkin-promotion` folder. Needs development-workflow or development-workflow-local 3.32 or newer.
+
+For a project that hasn't been started yet, copy the *Specification phase* section from `templates/agents.md` into its `AGENTS.md`, directly after the opening paragraph. In any existing `AGENTS.md` you can replace "User-owned; agents read them but never edit them:" with:
+
+> User-owned; agents edit them only when the user asks for a spec change:
+
 ## 1.7: agents may fill in the Foundation placeholders
 
 ### Why

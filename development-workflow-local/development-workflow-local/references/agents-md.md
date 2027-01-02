@@ -6,12 +6,13 @@ The file records decisions; it doesn't make them. Everything in it comes from th
 
 ## Who may change it
 
-Only the user edits `AGENTS.md`, with two exceptions for the documenter:
+Only the user edits `AGENTS.md`, with three exceptions for the documenter:
 
 1. creating it when it is missing (this file);
-2. replacing a placeholder with a value the developer has run (**Placeholders**).
+2. replacing a placeholder with a value the developer has run (**Placeholders**);
+3. removing the *Specification phase* section when the project starts (`references/spec-updates.md`).
 
-An existing `AGENTS.md` is never replaced, rewritten or restructured.
+While that section is there, approved spec updates may change the file too. Otherwise an existing `AGENTS.md` is never replaced, rewritten or restructured.
 
 ## When it runs
 

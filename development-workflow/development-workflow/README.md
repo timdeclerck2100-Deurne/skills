@@ -1,4 +1,4 @@
-# development-workflow (v3.31)
+# development-workflow (v3.32)
 
 OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.md`, a lean `current_task.md`, append-only `history/M*.md`, one leaf per session by default, size-scaled sub-agent steps, a proportionate simplicity-first review, fast focused testing and a fixed milestone verification checklist.
 
@@ -21,10 +21,11 @@ OpenCode skill for milestone-driven development: `dev_plan.md`, `milestones/M*.m
 - `references/comfyui.md` — apps that use ComfyUI: the comfyui skill's app module copied unchanged, prompt tasks, prompt-ID persistence, review checklist
 - `scripts/workflow-audit.mjs` — read-only milestone audit used by the auditor agent (`node <skill-dir>/scripts/workflow-audit.mjs <milestone-id>` from the project root); also flags edits to the shared LLM module (against its `MANIFEST.json`, or the frozen 2.8.0 hashes in `scripts/llm-module-legacy.json` for older copies), model calls outside it, and AI tasks without a prompt template or examples
 - `references/change-requests.md` — bugs and change requests
+- `references/spec-updates.md` — changing the specs on the user's request, and ending the specification phase
 - `references/design.md` — design sources (design document, visual reference): the design contract, screen map, measures, baselines, comparison and review
 - `references/agents-md.md` — creating a missing `AGENTS.md` from the plan, specs and code
 - `templates/project_agents.md` — the project's `AGENTS.md`
 - `templates/design_contract.md` — the design contract skeleton
 - `templates/` — starting files for a project
 
-See `CHANGES.md` in the bundle root for what changed from v2, v3, v3.5 and later versions (latest: v3.31), and how to migrate.
+See `CHANGES.md` in the bundle root for what changed from v2, v3, v3.5 and later versions (latest: v3.32), and how to migrate.

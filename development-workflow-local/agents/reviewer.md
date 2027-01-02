@@ -116,6 +116,10 @@ For a newly created `AGENTS.md`, use the review checklist in the skill's `refere
 
 Each REQUIRED_ACTION names the section or leaf and the exact change, so the planner can carry it out without guessing. On a correction round, check only that each earlier REQUIRED_ACTION is done and nothing new broke. Same verdict format.
 
+## Spec updates
+
+When asked to review a spec update, use the review checklist in the skill's `references/spec-updates.md`. Compare the files with the approved changes in your brief. Same verdict format.
+
 ## Working with a 120k context
 
 - Your brief holds the complete outputs of earlier agents. Read them fully; they are your context.

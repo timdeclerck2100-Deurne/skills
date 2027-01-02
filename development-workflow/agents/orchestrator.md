@@ -48,6 +48,15 @@ You run the `development-workflow` skill. Load it and read `AGENTS.md` at the st
 - **Design sources.** When `design_contract.md` exists, a leaf whose milestone entry lists **Screens** starts with the designer (baselines and composition guidance), then its normal steps; name `references/design.md` and the contract in every brief for that leaf, and pass the designer's output to the developer. Briefs for the verification leaf include the final page-for-page comparison. When design files exist that `AGENTS.md` doesn't list, or a contract hash is stale, ask the user once and route a change request; never let a leaf resolve a design conflict.
 - Don't add process rules to briefs (extra evidence, budgets, custody checks, broader test runs). The skill and `AGENTS.md` define them.
 
+## Spec update or app change?
+
+Check this at the start of every session, before anything else. Follow the skill's `references/spec-updates.md`.
+
+- **Spec update:** the user asks to change the specs, or asks for any addition or change while the project has specs but no `dev_plan.md`. Planner (changes) → you show them and ask **Apply** / **Keep editing** → documenter → reviewer, then stop. Don't create a change request, leaf or plan for it. When a plan exists, then tell the user it doesn't have the change yet and ask whether to create a change request now or later; for later, the documenter adds the reminder.
+- **Change request or bug:** the user asks to change the app and `dev_plan.md` exists.
+- **Unclear:** ask one question: update the specs, or change the app?
+- **`AGENTS.md` has a *Specification phase* section and the user asks to plan, start or continue the project:** the documenter removes that section first, you say so in one line, and then you plan. The same when `dev_plan.md` already exists and the section is still there.
+
 ## Missing `AGENTS.md`
 
 Check this at the start of every session. Follow the skill's `references/agents-md.md`.

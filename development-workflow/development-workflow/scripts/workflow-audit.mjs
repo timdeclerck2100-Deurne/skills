@@ -156,6 +156,9 @@ if (!agentsNames.length) {
 } else if (!metrics.agentsFile) {
   add("info", "agents-md-name", `${agentsNames[0]} should be named AGENTS.md; ask the user to rename it`);
 } else {
+  // Napkin Promotion's section for projects that haven't started; removed at the start.
+  if (/^## Specification phase\s*$/m.test(read("AGENTS.md") || "") && (exists("dev_plan.md") || exists("project_start.md")))
+    add("mechanical", "agents-md-spec-phase", "AGENTS.md still has the Specification phase section although the project has started; the documenter removes that section (references/spec-updates.md)");
   // Placeholders the agents fill in. The opening paragraph only explains them.
   const open = (read("AGENTS.md") || "").split("\n")
     .filter((l) => !/^This project uses the /.test(l) && /<set when known:|filled in during Foundation|fill in during Foundation/i.test(l));

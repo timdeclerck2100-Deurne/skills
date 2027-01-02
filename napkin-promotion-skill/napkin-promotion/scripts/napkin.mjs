@@ -343,10 +343,20 @@ function makeZip(entries) {
 }
 
 
-// ---------- extend mode ----------
-function folderEntries(dir, exclude) {
+// ---------- extend and update mode ----------
+function changedFiles(dir) {
+  if (flags.changed === undefined) return [];
+  const names = typeof flags.changed === 'string' ? flags.changed.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  if (!names.length) die('--changed needs one or more file names, e.g. --changed 01-app-mvp.md,AGENTS.md');
+  for (const n of names) {
+    if (path.basename(n) !== n) die(`--changed takes file names inside ${dir}, not paths: ${n}`);
+    if (!fs.existsSync(path.join(dir, n))) die(`No file ${n} in ${dir}.`);
+  }
+  return names;
+}
+function folderEntries(dir, exclude = []) {
   return fs.readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isFile() && e.name !== exclude)
+    .filter((e) => e.isFile() && !exclude.includes(e.name))
     .map((e) => e.name)
     .sort()
     .map((name) => ({ name, hash: crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, name))).digest('hex') }));
@@ -416,12 +426,14 @@ Documents
   export <id> [--to <dir>] [--force] [--out <zip>]
                                          Zip as <slug>-plan.zip, or copy files into <dir>
 
-Extend mode (read-only on existing files; creates exactly one new extension spec)
-  scan-specs <spec-dir> [--title "<Extension title>"]
+Extend and update mode (both commands only read)
+  scan-specs <spec-dir> [--title "<Extension title>"] [--changed a.md,b.md]
                                          Existing MVP/extension specs, next numbers,
                                          target file name, folder fingerprint
-  verify-specs <spec-dir> <fingerprint> --new <file>
-                                         Confirms only <file> was added; nothing else changed
+                                         (--changed leaves those files out of it)
+  verify-specs <spec-dir> <fingerprint> [--new <file>] [--changed a.md,b.md]
+                                         Confirms that no other file changed. Pass the
+                                         same --changed list as to scan-specs
 
 Names and settings
   check-names <id> [--typed] "<Name>"... KEEP / DROP / WARN per name (§8.3)
@@ -749,7 +761,8 @@ switch (cmd) {
     const dir = path.resolve(rest[0] || '.');
     if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) die(`No folder ${dir}`);
     const { mvp, extInfo, appName, nextFileNo, nextExtNo } = scanSpecs(dir);
-    if (!mvp.length) die(`No MVP spec (NN-<slug>-mvp.md) in ${dir}. Extend mode needs an existing MVP spec.`);
+    if (!mvp.length) die(`No MVP spec (NN-<slug>-mvp.md) in ${dir}. Extend and update mode need an existing MVP spec.`);
+    const changed = changedFiles(dir);
     if (mvp.length > 1) console.log(`Warning: more than one MVP spec: ${mvp.join(', ')}. Ask the user which one applies.`);
     console.log(`Folder:      ${dir}`);
     console.log(`App name:    ${appName || '(could not read from the MVP heading — ask the user)'}`);
@@ -768,7 +781,7 @@ switch (cmd) {
       console.log(`Heading:     # ${appName || '<Name>'} — Extension ${nextExtNo}: ${flags.title}`);
       if (exists) process.exitCode = 2;
     }
-    console.log(`Fingerprint: ${fingerprint(folderEntries(dir))}   (pass to verify-specs when done)`);
+    console.log(`Fingerprint: ${fingerprint(folderEntries(dir, changed))}   (pass to verify-specs when done${changed.length ? `; leaves out ${changed.join(', ')}` : ''})`);
     break;
   }
 
@@ -776,12 +789,14 @@ switch (cmd) {
     const dir = path.resolve(rest[0] || '.');
     const fp = rest[1];
     const created = typeof flags.new === 'string' ? path.basename(flags.new) : null;
-    if (!fp || !created) die('Usage: verify-specs <spec-dir> <fingerprint> --new <file>');
-    if (!fs.existsSync(path.join(dir, created))) die(`New file ${created} not found in ${dir}.`);
-    const now = fingerprint(folderEntries(dir, created));
-    if (now === fp) console.log(`OK — only ${created} was added; every other file in ${dir} is unchanged.`);
+    const changed = changedFiles(dir);
+    if (!fp || (!created && !changed.length)) die('Usage: verify-specs <spec-dir> <fingerprint> [--new <file>] [--changed a.md,b.md]');
+    if (created && !fs.existsSync(path.join(dir, created))) die(`New file ${created} not found in ${dir}.`);
+    const now = fingerprint(folderEntries(dir, [...changed, ...(created ? [created] : [])]));
+    const what = [created && `only ${created} was added`, changed.length && `changes allowed in ${changed.join(', ')}`].filter(Boolean).join('; ');
+    if (now === fp) console.log(`OK — ${what}; every other file in ${dir} is unchanged.`);
     else {
-      console.log(`CHANGED — files in ${dir} other than ${created} differ from the scan (edited, added or removed). Tell the user and suggest checking git status / git diff.`);
+      console.log(`CHANGED — files in ${dir} other than ${[created, ...changed].filter(Boolean).join(', ')} differ from the scan (edited, added or removed). Tell the user and suggest checking git status / git diff.`);
       process.exitCode = 2;
     }
     break;

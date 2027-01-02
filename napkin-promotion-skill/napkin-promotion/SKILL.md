@@ -1,8 +1,8 @@
 ---
 name: napkin-promotion
-description: Turns an app idea into a ready-to-build planning package for the development-workflow skill (AGENTS.md, start prompt, MVP spec, extension specs) through five steps - Idea, Questions, Name & Pitch, Type/Stack/Scope, Documents. Also has an extend mode that adds one new extension spec to an existing MVP/extension spec set without touching any existing file. Use when the user wants to plan a new app from an idea, "promote a napkin idea", add a new extension spec to existing specs, or list, continue, duplicate, rename, delete or export a Napkin project, or regenerate, edit or restore one of its results.
+description: Turns an app idea into a ready-to-build planning package for the development-workflow skill (AGENTS.md, start prompt, MVP spec, extension specs) through five steps - Idea, Questions, Name & Pitch, Type/Stack/Scope, Documents. Also has an extend mode that adds one new extension spec to an existing MVP/extension spec set without touching any existing file, and an update mode that changes existing specs in a repository. Use when the user wants to plan a new app from an idea, "promote a napkin idea", update, change or add something to existing specifications (also when they name no skill, e.g. "update the specifications with …"), add a new extension spec to existing specs, or list, continue, duplicate, rename, delete or export a Napkin project, or regenerate, edit or restore one of its results.
 metadata:
-  version: "1.7"
+  version: "1.8"
 ---
 
 # Napkin Promotion
@@ -24,6 +24,8 @@ This file holds the flow and the rules for every step. Each step's procedure liv
 | 5 | Documents | Promoted | `references/05-documents.md` (+ `templates/`, `references/writing-rules.md`) | `docs/*.md`, export |
 
 **Extend mode** is separate from the five steps: it adds **one new extension spec** to an existing set of specs and changes nothing else. It has no Napkin project and follows `references/06-extend.md` only (plus `templates/extension.md` and `references/writing-rules.md`).
+
+**Update mode** is also separate: it changes specs that are **already in a repository**, after the user approves the changes. It has no Napkin project and follows `references/07-update.md`.
 
 Always applicable (to the five steps):
 - `references/project-files.md`: the project folder layout and the format of every result file. Read it before you write any project file.
@@ -65,7 +67,7 @@ The `references/` files write `napkin` as shorthand for this command. Run `napki
 | Rename / duplicate / delete | `napkin rename <id> "<title>"`, `napkin duplicate <id>`, `napkin delete <id> --yes` |
 | Documents | `plan-docs`, `doc`, `check-doc`, `version`, `history`, `restore`, `export` (see step 5) |
 | Names and settings | `check-names`, `banned …`, `workflow-version`, `slug` |
-| Extend mode (read-only scan, verify) | `scan-specs <dir> [--title "<Title>"]`, `verify-specs <dir> <fingerprint> --new <file>` |
+| Extend and update mode (read-only scan, verify) | `scan-specs <dir> [--title "<Title>"] [--changed a.md,b.md]`, `verify-specs <dir> <fingerprint> [--new <file>] [--changed a.md,b.md]` |
 
 `set` clears the step's own *outdated* mark and marks the existing later results outdated. Results that don't exist yet are left alone, so it's always safe to call `set` after a save. Never edit `napkin.json` by hand.
 
@@ -78,6 +80,8 @@ The `references/` files write `napkin` as shorthand for this command. Run `napki
 **Idea given in the message (or a path to a file with one):** start a new project right away and follow `references/01-idea.md`.
 
 **Extend an existing plan:** the user asks to add an extension to existing specs (e.g. `/napkin-promotion extend <spec-folder>`, or "add an extension spec to the specs in ~/code/my-app"). Follow `references/06-extend.md` and nothing else. Its hard rules win over everything in this file: exactly one new file, every existing file read-only, no Napkin project. If no folder is given, ask for it.
+
+**Update existing specs:** the user asks to change or add something and the working folder (or the folder they name) holds the exported specs (`NN-<slug>-mvp.md`, `NN-extension-<slug>.md`). Follow `references/07-update.md`. Don't run `napkin list` and don't start a new project. To change a document of a Napkin project that wasn't exported yet, open that project instead.
 
 **Opening a project:** run `napkin status <id>`. Report the current step and rank in one line, plus any *Outdated* items with their reasons. Then continue at the current step, or at the step the user asks for.
 

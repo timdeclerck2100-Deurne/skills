@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This project uses the `development-workflow` skill (v3.31). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` placeholder with a value the developer has run.
+This project uses the `development-workflow` skill (v3.32). Load it before planning, implementing, fixing, refactoring or handling a change request. A request to change the specs changes the specs (the skill's `references/spec-updates.md`), not the app. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` placeholder with a value the developer has run.
 
 ## Risk level
 
@@ -32,7 +32,7 @@ Single user, trusted local network. A crash, restart or backend outage may fail 
 
 ## Project sources
 
-<Only if the project has specs.> User-owned; agents read them but never edit them:
+<Only if the project has specs.> User-owned; agents edit them only when the user asks for a spec change:
 
 - `<spec file>` — <what it covers>
 

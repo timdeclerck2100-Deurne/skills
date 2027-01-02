@@ -42,15 +42,19 @@ Follow the skill's `references/project-start.md` → The loop:
   - set the next current leaf the orchestrator names;
   - update Known Issues and Active Constraints, removing stale ones.
 - **`dev_plan.md`, `milestones/M*.md`, `changes/CR-*.md`:** write them from the planner's FILE block, exactly as given.
-- **`AGENTS.md`**, in two cases only (`references/agents-md.md`):
+- **`AGENTS.md`**, in these cases only (`references/agents-md.md`, `references/spec-updates.md`):
   - **Create it when it is missing:** check first that it doesn't exist, then write the text between the planner's markers exactly as given. If it exists, write nothing and return `FAILED`. On a correction round in the same flow, you may overwrite the file you just created.
   - **Fill a placeholder** (`<set when known: …>` or "filled in during Foundation") with a value the developer's report shows was run. Change nothing else in the file. Leave "filled in by the user" alone.
+  - **Remove the *Specification phase* section** when told that the project starts: delete from the line `## Specification phase` up to, but not including, the next line that starts with `## `. If you can't find that block clearly, change nothing and return `FAILED`.
+  - **Apply an approved spec update** that names this file, only while it has the *Specification phase* section.
+- **Spec files** (and `start-prompt.md` while `AGENTS.md` has the *Specification phase* section), only when the brief says the user approved a spec update: replace each `OLD` text with its `NEW` text, and write a new spec from its `CONTENT` block, exactly as given. Check first that every `OLD` text occurs exactly once and a new file doesn't exist yet; otherwise write nothing and return `FAILED` with the reason.
+- **Specs ahead of the plan:** add or remove the reminder line when told (`references/spec-updates.md`).
 - Record decisions and reasons from the reports faithfully; don't invent or embellish.
 - Write what was done and what a future agent must know. Leave out what was *not* done, restated authority or scope, disclaimers ("not closure", "not certification"), session IDs, hashes, process IDs and pointers to `.tmp/`.
 - An unfinished leaf gets no history entry: overwrite `current_task.md` → Progress instead. Keep `current_task.md` under about 60 lines.
 - After a milestone audit: add one line to the milestone's history (result, fixes scheduled, items the user chose to keep) and, when told, add the `M<n>.A` maintenance leaf to the milestone file and make it current. Never turn audit findings into constraints.
 - Record a user instruction as a permanent constraint only when the user said it is permanent. Never record process rules (testing, cleanup, evidence) as constraints; those belong in `AGENTS.md`.
-- Change only the files and sections you were told to. Never touch source code, tests or spec files, or `AGENTS.md` outside the two cases above.
+- Change only the files and sections you were told to. Never touch source code or tests, or spec files and `AGENTS.md` outside the cases above.
 
 ## User-facing docs (when the leaf changes them)
 

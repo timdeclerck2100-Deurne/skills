@@ -3,7 +3,13 @@ File name: `AGENTS.md`. Replace `<workflow-version>` with the output of `napkin 
 ```markdown
 # AGENTS.md — <Name>
 
-This project uses the `development-workflow` skill (v<workflow-version>). Load it before planning, implementing, fixing, refactoring or handling a change request. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file, with one exception: the documenter replaces a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+This project uses the `development-workflow` skill (v<workflow-version>). Load it before planning, implementing, fixing, refactoring or handling a change request, except while this file has a *Specification phase* section: then follow that section. The skill holds the process; this file holds only rules specific to this project, and wins when the two disagree. Only the user edits this file, with these exceptions: the changes the *Specification phase* section allows, its removal when the project starts, and the documenter replacing a `<set when known: …>` or "filled in during Foundation" placeholder with a value the developer has run.
+
+## Specification phase
+This project hasn't been started yet: it only has specifications. Until this section is removed, it wins over the rest of this file.
+- When the user asks for an addition or change, update the specs, and this file and `start-prompt.md` where they're affected. Use the `napkin-promotion` skill's update mode if it's available. Show the changes and get the user's approval before writing.
+- Don't load the development workflow, and don't create a change request, a plan or code.
+- When the user asks to plan or start the project, load the development workflow. Its first step is to remove this whole section; from then on the rest of this file applies.
 
 ## Risk level
 <The confirmed risk level, as 3–5 bullets: what must never be lost, what may fail and how the user recovers, what is out of scope (e.g. no cross-process coordination, exactly-once delivery or recovery protocols). If the app uses an AI model: one request at a time per model server, unless decided otherwise.>
@@ -21,7 +27,7 @@ This project uses the `development-workflow` skill (v<workflow-version>). Load i
 - No git commit, tag, push, release or deploy without explicit user approval for that action.
 
 ## Project sources
-User-owned; agents read them but never edit them:
+User-owned; agents edit them only when the user asks for a spec change:
 - `01-<slug>-mvp.md` — MVP specification
 - `NN-extension-<slug>.md` — Extension <n>
   (one line per extension)
@@ -51,3 +57,5 @@ User-owned; agents read them but never edit them:
 ```
 
 Placeholders like `<web: …>`, `<other types: …>`, `<App uses AI: …>` and `<No AI: …>` are conditional: keep the text that matches the confirmed app type and drop the other. Keep the `<filled in …>` placeholders as clearly marked placeholders for values the app can't know yet.
+
+Copy the *Specification phase* section word for word into every generated `AGENTS.md`. The development workflow removes it when the project starts.

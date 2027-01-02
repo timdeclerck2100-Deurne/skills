@@ -24,6 +24,10 @@ Written by the documenter. One step per session. The rows between Foundation and
 
 <Only while a step is in review: round number and the reviewer's REQUIRED_ACTIONS, copied word for word. Cleared when the step is approved.>
 
+## Specs ahead of the plan
+
+<One line per spec change made after the step that covers it was approved: date, file and section. Otherwise "None".>
+
 ## Project start complete
 
 <No | Yes — <date>; implementation starts with M0.1>
